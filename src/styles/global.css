@@ -150,6 +150,9 @@ body {
 p {
 	@apply mb-6 last:mb-0;
 }
+.text-lead {
+	@apply text-[21px] font-light leading-9;
+}
 h1,
 h2,
 h3,
