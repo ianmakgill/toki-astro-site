@@ -1,0 +1,25 @@
+---
+// Components
+// - Layout
+import Section from '../../ui/Section.astro'
+import Row from '../../ui/Row.astro'
+import Col from '../../ui/Col.astro'
+// - UI
+import Decoration from '../../ui/Decor.astro'
+---
+
+<Section>
+	<Row>
+		<Col span="12">
+			<div class="relative border border-neutral-100 dark:border-neutral-600">
+				<video autoplay controls class="max-h-[830px] w-full object-cover">
+					<source
+						src="https://oxygenna-themes.b-cdn.net/toki-astro/videos/home-video.mp4"
+						type="video/mp4"
+					/>
+				</video>
+				<Decoration mode="all" />
+			</div>
+		</Col>
+	</Row>
+</Section>
