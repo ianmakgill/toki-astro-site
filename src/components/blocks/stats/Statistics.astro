@@ -13,9 +13,7 @@ import statsData from '../../../data/json-files/statsData.json'
 		{
 			statsData.map(({ number, suffix, title, description }, index) => (
 				<Col span="3">
-					<!-- Each stat block with spacing -->
 					<div class="flex flex-col gap-12 px-[30px]">
-						<!-- Animated counter element, starts at 0 -->
 						<h3 class="counter !text-7xl" data-target={number} data-suffix={suffix}>
 							0
 						</h3>
