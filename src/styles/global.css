@@ -2,6 +2,28 @@
 @custom-variant dark (&:where(.dark, .dark *));
 @plugin "@tailwindcss/typography";
 
+@font-face {
+	font-family: 'Synonym-Variable';
+	src:
+		url('/fonts/synonym/Synonym-Variable.woff2') format('woff2'),
+		url('/fonts/synonym/Synonym-Variable.woff') format('woff'),
+		url('/fonts/synonym/Synonym-Variable.ttf') format('truetype');
+	font-weight: 200 700;
+	font-display: swap;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'Chillax-Variable';
+	src:
+		url('/fonts/chillax/Chillax-Variable.woff2') format('woff2'),
+		url('/fonts/chillax/Chillax-Variable.woff') format('woff'),
+		url('/fonts/chillax/Chillax-Variable.ttf') format('truetype');
+	font-weight: 200 700;
+	font-display: swap;
+	font-style: normal;
+}
+
 @source inline("{lg:,}col-{span-{1,2,3,4,5,6,7,8,9,10,11,12},span-mobile-{1,2,3,4,5,6,7,8,9,10,11,12}}");
 @source inline("{lg:,}col-span-{1,2,3,4,5,6,7,8,9,10,11,12}");
 @source inline("{lg:,}h-{0,2,3,4,6,8,12,16,24,32}");
@@ -37,8 +59,8 @@
 	--color-neutral-950: #020617;
 
 	/* Fonts */
-	--font-headings: 'Outfit', sans-serif;
-	--font-body: 'Inter', sans-serif;
+	--font-headings: 'Chillax-Variable', sans-serif;
+	--font-body: 'Synonym-Variable', sans-serif;
 
 	/* Animations */
 	--animate-dropdown: dropdown 300ms ease-in-out forwards;
@@ -127,6 +149,9 @@ body {
 /* Main typography */
 p {
 	@apply mb-6 last:mb-0;
+}
+.text-lead {
+	@apply text-[21px] font-light leading-9;
 }
 h1,
 h2,
