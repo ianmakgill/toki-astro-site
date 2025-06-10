@@ -143,7 +143,7 @@ html {
 	@apply scroll-smooth antialiased;
 }
 body {
-	@apply bg-size-[200px] bg-[#F9FAFB] bg-[url('/bgs/light.webp')] text-neutral-500 has-[.header\_\_menu--open]:overflow-hidden lg:has-[.header\_\_menu--open]:overflow-auto dark:bg-[#030712] dark:bg-[url('/bgs/dark.webp')] dark:text-neutral-400 [.dark_&]:text-neutral-400 [.light_&]:text-neutral-500;
+	@apply bg-size-[200px] font-body bg-[#F9FAFB] bg-[url('/bgs/light.webp')] text-neutral-500 has-[.header\_\_menu--open]:overflow-hidden lg:has-[.header\_\_menu--open]:overflow-auto dark:bg-[#030712] dark:bg-[url('/bgs/dark.webp')] dark:text-neutral-400 [.dark_&]:text-neutral-400 [.light_&]:text-neutral-500;
 }
 
 /* Main typography */
