@@ -13,6 +13,10 @@
 // - BgHeight: the height of the background
 // - classes: additional classes
 
+// Components
+// - UI
+import Decorations from '../../components/ui/Decor.astro'
+
 // Props
 type BgProps = {
 	src: string
@@ -31,6 +35,8 @@ type Props = {
 	bgPosition?: string
 	bgHeight?: string
 	bgSize?: string
+	bgColor?: 'transparent' | 'white' | 'gray' | 'black' | 'none'
+	decoration?: 'corners' | 'all' | 'none'
 	classes?: string
 }
 const {
@@ -44,6 +50,8 @@ const {
 	bgPosition = 'center',
 	bgHeight = '100%',
 	bgSize = 'cover',
+	bgColor = 'none',
+	decoration = 'none',
 	classes
 } = Astro.props
 
@@ -71,7 +79,7 @@ const bgStyle = bg
 		{ 'section--padded-b': padding === 'bottom' },
 		{ [`section--v-allign-${vAlign}`]: vAlign },
 		{ 'section--fullwidth': fullWidth },
-		{ [`${mode}`]: mode },
+		{ [`section--${bgColor}`]: bgColor },
 		{ [`${classes}`]: classes }
 	]}
 >
@@ -79,12 +87,13 @@ const bgStyle = bg
 	<div class="container">
 		<slot />
 	</div>
+	{decoration !== 'none' && <Decorations mode={decoration} />}
 </section>
 
 <style>
 	@reference '../../styles/global.css';
 	.section {
-		@apply text-primary-500 dark:text-primary-400 [&.dark:not([class*='bg-'])]:bg-primary-950 [&.dark]:text-primary-400 [&.light]:text-primary-500 relative [&.light:not([class*='bg-'])]:bg-white [&.light]:bg-white [&.section--sticky-col_.container]:h-full [&:not(.section--sticky-col)]:overflow-hidden;
+		@apply text-primary-500 dark:text-primary-400 [&.dark:not([class*='bg-'])]:bg-primary-950 [&.dark]:text-primary-400 [&.light]:text-primary-500 relative !overflow-visible [&.light:not([class*='bg-'])]:bg-white [&.light]:bg-white [&.section--sticky-col_.container]:h-full [&:not(.section--sticky-col)]:overflow-hidden;
 	}
 	.section--padded {
 		@apply py-12 lg:py-24;
@@ -109,5 +118,21 @@ const bgStyle = bg
 	}
 	.container {
 		@apply relative z-[1] mx-auto px-6 [.section--fullwidth_&]:max-w-full [.section--fullwidth_&]:md:px-0;
+	}
+
+	.section--transparent {
+		@apply dark:hover:bg-primary-950 bg-transparent hover:bg-white;
+	}
+	.section--white {
+		@apply bg-white;
+	}
+	.section--gray {
+		@apply bg-size-[200px] bg-neutral-100 bg-[url('/bgs/lines.webp')];
+	}
+	.section--black {
+		@apply bg-primary-950;
+	}
+	.section--none {
+		@apply bg-none;
 	}
 </style>
