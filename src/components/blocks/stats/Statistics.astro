@@ -1,0 +1,88 @@
+---
+// Components
+// - Layout
+import Section from '../../ui/Section.astro'
+import Row from '../../ui/Row.astro'
+import Col from '../../ui/Col.astro'
+// - Data
+import statsData from '../../../data/json-files/statsData.json'
+---
+
+<Section decoration="all" bgColor="gray" padding="none" classes="mx-6 [&_.container]:!px-0">
+	<Row classes="divide-x divide-neutral-200 py-[80px]">
+		{
+			statsData.map(({ number, suffix, title, description }, index) => (
+				<Col span="3">
+					<!-- Each stat block with spacing -->
+					<div class="flex flex-col gap-12 px-[30px]">
+						<!-- Animated counter element, starts at 0 -->
+						<h3 class="counter !text-7xl" data-target={number} data-suffix={suffix}>
+							0
+						</h3>
+						<!-- Title and description of the stat -->
+						<div class="flex flex-col gap-2">
+							<h4 class="!text-3xl !leading-9">{title}</h4>
+							<p>{description}</p>
+						</div>
+					</div>
+				</Col>
+			))
+		}
+	</Row>
+</Section>
+
+<script>
+	// Initialize Intersection Observer to animate counters when visible
+	function initializeObserver() {
+		// Select all elements with class "counter"
+		const counters = document.querySelectorAll('.counter')
+
+		// Create Intersection Observer with callback when elements intersect viewport
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						const counter = entry.target as HTMLElement
+						// Get the target number and suffix from data attributes
+						const target = parseInt(counter.dataset.target || '0', 10)
+						const suffix = counter.dataset.suffix || ''
+
+						let current = 0
+						const duration = 4000 // Animation duration in ms
+						const increment = target / (duration / 16) // Increment per frame (~60fps)
+
+						// Recursive function to update the counter value smoothly
+						const updateCounter = () => {
+							current += increment
+							if (current >= target) {
+								counter.textContent = target + suffix
+							} else {
+								counter.textContent = Math.floor(current) + suffix
+								requestAnimationFrame(updateCounter)
+							}
+						}
+
+						updateCounter()
+						// Stop observing once animated
+						observer.unobserve(counter)
+					}
+				})
+			},
+			{ threshold: 0.5 } // Trigger when 50% of element is visible
+		)
+
+		// Observe each counter element
+		counters.forEach((counter) => observer.observe(counter as HTMLElement))
+	}
+
+	// Run observer initialization on page load and Astro navigation events
+	document.addEventListener('DOMContentLoaded', () => {
+		initializeObserver()
+	})
+	document.addEventListener('astro:page-loaded', () => {
+		initializeObserver()
+	})
+	document.addEventListener('astro:after-swap', () => {
+		initializeObserver()
+	})
+</script>

@@ -44,7 +44,7 @@ const { background = 'white', decoration = 'corners', link, classes } = Astro.pr
 		@apply border-primary-100 text-primary-500 dark:border-primary-600 dark:text-primary-50 relative flex flex-col border;
 	}
 	.card--transparent {
-		@apply dark:hover:bg-primary-950 bg-transparent hover:bg-white;
+		@apply dark:hover:bg-primary-950 bg-transparent transition-colors delay-300 hover:bg-white;
 	}
 	.card--white {
 		@apply bg-white;
