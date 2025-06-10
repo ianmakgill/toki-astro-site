@@ -105,8 +105,7 @@ const savedNavActions = navActions.map((action: any) => ({
 									class:list={[
 										'header__submenu',
 										{ [`header__submenu--${item.align}`]: item.align }
-									]
-								}
+									]}
 								>
 									{item.submenu.map((subItem) => (
 										<li role="none" class="header__submenu-item group/submenuItem">
@@ -175,7 +174,7 @@ const savedNavActions = navActions.map((action: any) => ({
 <style>
 	@reference '../../styles/global.css';
 	.header {
-		@apply sticky top-0 z-20 w-full animate-fadeInShadowLight [animation-range:0%_20rem] [animation-timeline:scroll()] before:absolute after:absolute after:left-0 after:top-full after:z-10 after:block after:h-px after:w-full lg:after:hidden dark:animate-fadeInShadowDark dark:[animation-range:0%_20rem] dark:[animation-timeline:scroll()];
+		@apply animate-fadeInShadowLight dark:animate-fadeInShadowDark sticky top-0 z-20 w-full [animation-range:0%_20rem] [animation-timeline:scroll()] before:absolute after:absolute after:left-0 after:top-full after:z-10 after:block after:h-px after:w-full lg:after:hidden dark:[animation-range:0%_20rem] dark:[animation-timeline:scroll()];
 	}
 	.header:before {
 		@apply block h-full w-full bg-white/90 lg:backdrop-blur-sm dark:bg-neutral-900/90;
@@ -184,13 +183,13 @@ const savedNavActions = navActions.map((action: any) => ({
 		@apply fixed;
 	}
 	.header--transparent:before {
-		@apply animate-fadeInColorTransparentLight bg-transparent [animation-range:0%_20rem] [animation-timeline:scroll()] lg:backdrop-blur-none dark:animate-fadeInColorTransparentDark dark:[animation-range:0%_20rem] dark:[animation-timeline:scroll()];
+		@apply animate-fadeInColorTransparentLight dark:animate-fadeInColorTransparentDark bg-transparent [animation-range:0%_20rem] [animation-timeline:scroll()] lg:backdrop-blur-none dark:[animation-range:0%_20rem] dark:[animation-timeline:scroll()];
 	}
 	.header__container {
 		@apply container relative mx-auto px-6;
 	}
 	.header__logo {
-		@apply flex flex-auto items-center gap-2 whitespace-nowrap py-3 font-headings text-2xl font-black tracking-wider focus:outline-hidden;
+		@apply font-headings focus:outline-hidden flex flex-auto items-center gap-2 whitespace-nowrap py-3 text-2xl font-black tracking-wider;
 	}
 	.header__nav {
 		@apply flex h-[5.5rem] items-stretch gap-6 font-medium text-neutral-700 lg:justify-between dark:text-neutral-50;
@@ -205,13 +204,13 @@ const savedNavActions = navActions.map((action: any) => ({
 		@apply relative flex cursor-pointer flex-col items-stretch lg:flex-row;
 	}
 	.header__menu-link {
-		@apply relative flex items-center gap-1 py-4 transition-colors duration-300 hover:text-primary-500 focus:text-primary-600 focus:outline-hidden focus-visible:outline-hidden lg:px-6 [&.active]:text-primary-500;
+		@apply hover:text-primary-500 focus:text-primary-600 focus:outline-hidden focus-visible:outline-hidden [&.active]:text-primary-500 relative flex items-center gap-1 py-4 transition-colors duration-300 lg:px-6;
 	}
 	.header__menu-chevron {
 		@apply h-4 w-4 transition-transform group-[.open]/menuItem:rotate-180;
 	}
 	.header__submenu {
-		@apply left-0 top-full hidden animate-dropdown flex-col rounded-sm bg-neutral-300/10 py-2 lg:absolute lg:flex-row lg:rounded-t-none lg:bg-white/90 lg:shadow-lg lg:shadow-neutral-700/5 lg:backdrop-blur-sm dark:bg-neutral-500/10 lg:dark:bg-neutral-900/90 lg:dark:shadow-neutral-950/50 [&>.header\_\_submenu-item:last-child]:pb-0 [&>.header\_\_submenu-item]:pb-6 lg:[&>.header\_\_submenu-item]:pb-0 group-[.open]/menuItem:flex;
+		@apply animate-dropdown left-0 top-full hidden flex-col rounded-sm bg-neutral-300/10 py-2 group-[.open]/menuItem:flex lg:absolute lg:flex-row lg:rounded-t-none lg:bg-white/90 lg:shadow-lg lg:shadow-neutral-700/5 lg:backdrop-blur-sm dark:bg-neutral-500/10 lg:dark:bg-neutral-900/90 lg:dark:shadow-neutral-950/50 [&>.header\_\_submenu-item:last-child]:pb-0 [&>.header\_\_submenu-item]:pb-6 lg:[&>.header\_\_submenu-item]:pb-0;
 	}
 	.header__submenu--center {
 		@apply lg:left-1/2 lg:-translate-x-1/2;
@@ -230,9 +229,9 @@ const savedNavActions = navActions.map((action: any) => ({
 	}
 	.header__submenu-item {
 		@apply hidden text-sm group-[.open]/menuItem:block;
-	} 
+	}
 	.header__submenu-link {
-		@apply px-6 py-3 text-neutral-500 hover:text-primary-500 dark:text-neutral-300 [&.active]:text-primary-500 group-[.open]/menuItem:flex group-has-[svg]/submenuItem:pl-12;
+		@apply hover:text-primary-500 [&.active]:text-primary-500 px-6 py-3 text-neutral-500 group-[.open]/menuItem:flex group-has-[svg]/submenuItem:pl-12 dark:text-neutral-300;
 	}
 	.header__toggle {
 		@apply relative order-10 block h-10 w-10 self-center lg:hidden [&--open]:visible [&--open]:opacity-100;
@@ -253,6 +252,6 @@ const savedNavActions = navActions.map((action: any) => ({
 		@apply w-1/2 origin-top-left translate-y-2 group-[.toggle--open]/toggle:w-0;
 	}
 	.header__actions {
-		@apply fixed bottom-0 left-0 hidden w-full items-center justify-between gap-4 border-t border-neutral-100 bg-white px-6 py-4 lg:relative lg:ml-auto lg:flex lg:w-auto lg:border-none lg:bg-transparent lg:px-0 lg:py-0 dark:border-neutral-800 dark:bg-neutral-950 lg:dark:bg-transparent peer-[.menu--open]/menu:flex;
+		@apply fixed bottom-0 left-0 hidden w-full items-center justify-between gap-4 border-t border-neutral-100 bg-white px-6 py-4 peer-[.menu--open]/menu:flex lg:relative lg:ml-auto lg:flex lg:w-auto lg:border-none lg:bg-transparent lg:px-0 lg:py-0 dark:border-neutral-800 dark:bg-neutral-950 lg:dark:bg-transparent;
 	}
 </style>
