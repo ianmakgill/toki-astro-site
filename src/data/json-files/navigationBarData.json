@@ -1,8 +1,7 @@
 {
 	"logo": {
 		"src": "/logo.svg",
-		"alt": "The tailwind astro theme",
-		"text": "Astro Starter Pro."
+		"alt": "The tailwind astro theme"
 	},
 	"navItems": [
 		{
