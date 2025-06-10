@@ -674,11 +674,11 @@ button.swiper-pagination-bullet {
 /* Theme */
 .swiper-button-prev,
 .swiper-button-next {
-	@apply flex !size-14 rounded-full bg-neutral-900/10 backdrop-blur-sm [&:after]:!text-2xl [&:after]:text-white;
+	@apply bg-primary-900/10 flex !size-14 rounded-full backdrop-blur-sm [&:after]:!text-2xl [&:after]:text-white;
 }
 .swiper-cube-shadow {
 	@apply !opacity-20;
 }
 .swiper-pagination-bullet {
-	@apply !mx-3 !size-3 !bg-neutral-900/20 !opacity-100 [&.swiper-pagination-bullet-active]:!bg-primary-500;
+	@apply !bg-primary-900/20 [&.swiper-pagination-bullet-active]:!bg-primary-500 !mx-3 !size-3 !opacity-100;
 }

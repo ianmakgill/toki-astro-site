@@ -41,10 +41,10 @@ const { background = 'white', decoration = 'corners', link, classes } = Astro.pr
 <style>
 	@reference '../../../../styles/global.css';
 	.card {
-		@apply relative flex flex-col border border-neutral-100 text-neutral-500 dark:border-neutral-600 dark:text-neutral-50;
+		@apply border-primary-100 text-primary-500 dark:border-primary-600 dark:text-primary-50 relative flex flex-col border;
 	}
 	.card--transparent {
-		@apply bg-transparent hover:bg-white dark:hover:bg-neutral-950;
+		@apply dark:hover:bg-primary-950 bg-transparent hover:bg-white;
 	}
 	.card--white {
 		@apply bg-white;
