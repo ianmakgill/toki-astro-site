@@ -1,0 +1,26 @@
+---
+type Props = {
+	mode: 'corners' | 'all'
+}
+const { mode } = Astro.props
+
+const positions =
+	mode === 'corners'
+		? ['-top-[24px] -left-[25px]', '-bottom-[25px] -right-[24px]']
+		: [
+				'-top-[24px] -left-[25px]',
+				'-top-[24px] -right-[24px]',
+				'-bottom-[25px] -left-[25px]',
+				'-bottom-[25px] -right-[24px]'
+			]
+---
+
+<div class="pointer-events-none absolute inset-0 z-0">
+	{
+		positions.map((pos) => (
+			<span
+				class={`absolute ${pos} h-[48px] w-[48px] bg-[url('/decorations/cross.svg')] bg-contain bg-no-repeat`}
+			/>
+		))
+	}
+</div>
