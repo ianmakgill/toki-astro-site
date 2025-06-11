@@ -143,7 +143,7 @@ html {
 	@apply scroll-smooth antialiased;
 }
 body {
-	@apply bg-size-[200px] font-body bg-[#F9FAFB] bg-[url('/bgs/light.webp')] text-neutral-500 has-[.header\_\_menu--open]:overflow-hidden lg:has-[.header\_\_menu--open]:overflow-auto dark:bg-[#030712] dark:bg-[url('/bgs/dark.webp')] dark:text-neutral-400 [.dark_&]:text-neutral-400 [.light_&]:text-neutral-500;
+	@apply bg-size-[200px] font-body bg-[#F9FAFB] bg-[url('/bgs/light.webp')] text-base leading-7 text-neutral-500 has-[.header\_\_menu--open]:overflow-hidden lg:has-[.header\_\_menu--open]:overflow-auto dark:bg-[#030712] dark:bg-[url('/bgs/dark.webp')] dark:text-neutral-400 [.dark_&]:text-neutral-400 [.light_&]:text-neutral-500;
 }
 
 /* Main typography */
@@ -217,6 +217,33 @@ blockquote,
 .blockquote {
 	@apply leading-12 text-3xl font-light;
 }
+ul,
+ol {
+	@apply mb-12;
+}
+ul li,
+ol li {
+	@apply text-primary-700 dark:text-primary-50 marker:text-primary-500 dark:marker:text-primary-300 mb-2 ml-4;
+}
+ul li {
+	@apply list-disc;
+}
+ol li {
+	@apply list-decimal;
+}
+form input {
+	@apply focus:border-primary-500 relative mb-6 h-12 w-full border border-neutral-200 px-4 text-neutral-700 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-red-500 invalid:text-red-500 focus:outline-none invalid:focus:border-red-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:text-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:autofill:bg-neutral-900 dark:disabled:bg-neutral-600;
+}
+form textarea {
+	@apply focus:border-primary-500 relative mb-6 w-full border border-neutral-200 px-4 text-neutral-700 placeholder-transparent outline-none -backdrop-hue-rotate-30 transition-all autofill:bg-white invalid:border-red-500 invalid:text-red-500 focus:outline-none invalid:focus:border-red-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:text-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:autofill:bg-neutral-800 dark:disabled:bg-neutral-600;
+}
+form label {
+	@apply font-headings text-sm;
+}
+form button {
+	@apply bg-size-[200px] bg-primary-900 hover:bg-primary-950 focus:bg-primary-950 disabled:border-primary-300 disabled:bg-primary-300 inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap bg-[url('/bgs/dark.webp')] px-6 text-sm font-medium tracking-wide text-white transition duration-300 focus-visible:outline-none disabled:cursor-not-allowed disabled:shadow-none;
+}
+
 /* Global basic styling */
 .basic-text {
 	@apply [&_li]:marker:text-primary-500 [&_pre]:outline-hidden [&_blockquote]:leading-12 [&_blockquote]:relative [&_blockquote]:mb-6 [&_blockquote]:rounded-sm [&_blockquote]:border [&_blockquote]:border-neutral-100 [&_blockquote]:bg-neutral-50 [&_blockquote]:p-6 [&_blockquote]:text-3xl [&_blockquote]:text-neutral-700 [&_blockquote]:before:absolute [&_blockquote]:before:left-0 [&_blockquote]:before:top-0 [&_blockquote]:before:z-[0] [&_blockquote]:before:block [&_blockquote]:before:text-9xl [&_blockquote]:before:italic [&_blockquote]:before:text-neutral-200 [&_blockquote]:before:opacity-50 [&_blockquote]:before:content-['"'] lg:[&_blockquote]:-mx-12 dark:[&_blockquote]:border-neutral-600 dark:[&_blockquote]:bg-neutral-700 dark:[&_blockquote]:text-neutral-50 dark:[&_blockquote]:before:text-neutral-600 [&_blockquote_p]:relative [&_blockquote_p]:z-[1] [&_blockquote_p]:px-6 [&_h1:not(:first-child)]:mt-24 [&_h2:not(:first-child)]:mt-24 [&_h3:not(:first-child)]:mt-24 [&_h4:not(:first-child)]:mt-12 [&_img]:rounded-sm [&_img]:border [&_img]:border-neutral-100 dark:[&_img]:border-neutral-600 [&_li]:mb-2 [&_li]:ml-4 [&_li]:list-disc lg:[&_p:has(img)]:-mx-12 [&_pre]:mb-6 [&_pre]:rounded-sm [&_pre]:border [&_pre]:border-neutral-950 [&_pre]:!bg-neutral-800 [&_pre]:p-6 [&_pre]:text-base lg:[&_pre]:-mx-12 [&_pre]:dark:!border-neutral-800 [&_pre]:dark:!bg-neutral-900;
