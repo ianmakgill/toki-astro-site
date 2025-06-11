@@ -24,7 +24,7 @@
 		{
 			"name": "Pages",
 			"link": "#",
-			"align": "center",
+			"align": "full",
 			"submenu": [
 				{
 					"name": "Home",

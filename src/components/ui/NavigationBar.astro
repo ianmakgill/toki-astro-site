@@ -197,8 +197,9 @@ const savedNavActions = navActions.map((action: any) => ({
 		@apply visible opacity-100 backdrop-blur-sm;
 	}
 	.header__menu-item {
-		@apply relative m-0 flex cursor-pointer flex-col items-stretch lg:min-w-32 lg:flex-row;
+		@apply static m-0 flex cursor-pointer flex-col items-stretch justify-center has-[>.header\_\_submenu_col]:relative lg:min-w-32 lg:flex-row;
 	}
+
 	.header__menu-link {
 		@apply text-primary-500 dark:text-primary-50 hover:text-primary-950 focus:text-primary-950 focus:outline-hidden focus-visible:outline-hidden [&.active]:text-primary-950 relative flex items-center gap-1 transition-colors duration-300 lg:px-6;
 	}
@@ -213,6 +214,9 @@ const savedNavActions = navActions.map((action: any) => ({
 	}
 	.header__submenu--right {
 		@apply lg:left-auto lg:right-0;
+	}
+	.header__submenu--full {
+		@apply lg:left-0 lg:right-0 lg:w-full;
 	}
 	.header__submenu-title {
 		@apply flex cursor-default items-center gap-2 px-6 py-4 text-base font-medium;
