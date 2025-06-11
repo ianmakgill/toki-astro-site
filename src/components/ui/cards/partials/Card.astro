@@ -10,28 +10,22 @@
 import Decorations from '../../Decor.astro'
 
 type Props = {
-	background?: string
 	decoration?: string
 	link?: string
 	classes?: string
 }
 
-const { background = 'base', decoration = 'all', link, classes } = Astro.props
+const { decoration = 'all', link, classes } = Astro.props
 ---
 
 {
 	link ? (
-		<a
-			href={link}
-			class:list={['card', { [`${classes}`]: classes }, { [`card--${background}`]: background }]}
-		>
+		<a href={link} class:list={['card', { [`${classes}`]: classes }]}>
 			<slot />
 			{decoration !== 'none' && <Decorations type={decoration} />}
 		</a>
 	) : (
-		<div
-			class:list={['card', { [`${classes}`]: classes }, { [`card--${background}`]: background }]}
-		>
+		<div class:list={['card', { [`${classes}`]: classes }]}>
 			<slot />
 			{decoration !== 'none' && <Decorations type={decoration} />}
 		</div>
@@ -41,12 +35,6 @@ const { background = 'base', decoration = 'all', link, classes } = Astro.props
 <style>
 	@reference '../../../../styles/global.css';
 	.card {
-		@apply border-primary-100 dark:border-primary-800 relative flex flex-col border;
-	}
-	.card--transparent {
-		@apply bg-transparent transition-colors delay-300;
-	}
-	.card--base {
-		@apply dark:bg-primary-900 bg-white;
+		@apply border-primary-100 dark:border-primary-800 dark:bg-primary-900 relative flex flex-col border bg-white transition-colors delay-300;
 	}
 </style>
