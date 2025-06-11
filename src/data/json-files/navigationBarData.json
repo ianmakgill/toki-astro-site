@@ -10,11 +10,8 @@
 			"submenu": [
 				{
 					"links": [
-						{ "name": "Video Popup", "link": "/#", "badge": "new!" },
-						{ "name": "Animated Hero", "link": "/#" },
-						{ "name": "Slider", "link": "/#" },
-						{ "name": "Split Image", "link": "/#", "badge": "new!" },
-						{ "name": "App image", "link": "/#" }
+						{ "name": "Home", "link": "/", "badge": "new!" },
+						{ "name": "Home 2", "link": "/home" }
 					]
 				}
 			]
