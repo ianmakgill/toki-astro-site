@@ -22,14 +22,14 @@ import CardBody from './partials/CardBody.astro'
 
 // Props
 type Props = {
-	decoration?: 'corners' | 'all' | 'none'
+	decoration?: string
 	title?: string
 	subtitle?: string
 	image?: any
 	icon?: string
 	link?: string
 	type?: 'image-top' | 'image-bottom'
-	background?: 'transparent' | 'white' | 'gray' | 'black' | 'none'
+	background?: string
 	classes?: string
 }
 const {
@@ -40,8 +40,8 @@ const {
 	link,
 	type,
 	classes,
-	decoration = 'corners',
-	background = 'transparent'
+	decoration = 'all',
+	background = 'base'
 } = Astro.props
 ---
 
