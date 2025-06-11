@@ -1,123 +1,60 @@
 ---
-// Slider
-// ------------
-// Description: the slider component is a ui element that allows users to browse through a series of images or content.
-// Properties:
-// - imageList: An array of images
-// - delay: The delay of the slider
-// - effect: The effect of the slider
-// - slidesPerView: The number of slides per view
-// - showPagination: Whether to show the pagination
-// - showNavigation: Whether to show the navigation
-// - centeredSlides: Whether to center the slides
-// - spaceBetween: The space between the slides
-// - initialSlide: The initial slide
-// - id: The id of the slider
-// - classes: Additional classes to be added to the slider
-// - slideClasses: Additional classes to be added to the slide
-// Reference: https://swiperjs.com/swiper-api
-
-// Components
-// - UI
-import { Image } from 'astro:assets'
-import '../../../styles/swiper.css'
-
-// Props
+// Content
+// - Props
 type Props = {
-	imageList: Array<any>
-	delay?: number
-	effect?: string
-	slidesPerView?: number
-	showPagination?: boolean
-	showNavigation?: boolean
-	centeredSlides?: boolean
-	spaceBetween?: number
-	initialSlide?: number
-	id?: string
-	classes?: string
-	slideClasses?: string
+	images: { src: string }[]
+	interval?: number
 }
-const {
-	imageList,
-	delay,
-	effect = 'slide',
-	slidesPerView = 1,
-	showPagination = true,
-	showNavigation = true,
-	centeredSlides = false,
-	spaceBetween = 16,
-	initialSlide = 0,
-	id,
-	classes = '',
-	slideClasses = ''
-} = Astro.props
+
+const { images = [], interval = 3000 } = Astro.props
+
+// Generate a unique ID for the slider instance
+const id = `slider-${Math.random().toString(36).slice(2, 9)}`
 ---
 
-<div class:list={['swiper', { [`swiper-${id}`]: id }, classes]}>
-	<div class="swiper-wrapper">
-		{
-			imageList.map((image) => (
-				<div class:list={['swiper-slide', slideClasses]}>
-					<Image src={image} alt="Slider Image" width={140} height={24} />
-				</div>
-			))
-		}
+<div class="slider-container" data-id={id} data-interval={interval}>
+	<div class="slider-track">
+		{images.map((image, i) => <img src={image.src} alt={`Slide ${i + 1}`} class="slide" />)}
 	</div>
-	{showPagination && <div class="swiper-pagination" />}
-	{
-		showNavigation && (
-			<>
-				<div class="swiper-button-prev" />
-				<div class="swiper-button-next" />
-			</>
-		)
-	}
 </div>
 
-<script
-	is:inline
-	define:vars={{ id, delay, slidesPerView, effect, spaceBetween, centeredSlides, initialSlide }}
->
-	document.addEventListener('astro:page-load', () => {
-		const swiperScript = document.createElement('script')
-		swiperScript.src = 'https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js'
-		document.head.appendChild(swiperScript)
+<style>
+	@reference '../../../styles/global.css';
+	.slider-container {
+		@apply relative h-[80px] w-full overflow-hidden;
+	}
 
-		swiperScript.onload = () => {
-			const slidesID = id
-			const swiperDelay = delay
-			const swiperSlidesPerView = slidesPerView
-			const swiperEffect = effect
-			const swiperSpaceBetween = spaceBetween
-			const swiperCenteredSlides = centeredSlides
-			const swiperInitialSlide = initialSlide
-			const pagination = document.querySelector(`.swiper-${slidesID} .swiper-pagination`)
-			const next = document.querySelector(`.swiper-${slidesID} .swiper-button-next`)
-			const prev = document.querySelector(`.swiper-${slidesID} .swiper-button-prev`)
+	.slider-track {
+		@apply flex flex-col;
+		transition: transform 0.5s ease-in-out;
+	}
 
-			const swiperConfig = {
-				loop: true,
-				pagination: {
-					el: pagination,
-					clickable: true
-				},
-				navigation: {
-					nextEl: next,
-					prevEl: prev
-				},
-				autoplay: swiperDelay
-					? {
-							delay: swiperDelay
-						}
-					: false,
-				effect: swiperEffect,
-				slidesPerView: swiperSlidesPerView,
-				centeredSlides: swiperCenteredSlides,
-				initialSlide: swiperInitialSlide,
-				spaceBetween: parseInt(swiperSpaceBetween)
+	.slide {
+		@apply h-[80px] w-full flex-shrink-0 object-contain;
+	}
+</style>
+
+<script is:inline>
+	document.addEventListener('DOMContentLoaded', () => {
+		// Get all slider containers (in case there are multiple instances)
+		const containers = document.querySelectorAll('.slider-container')
+
+		containers.forEach((container) => {
+			const track = container.querySelector('.slider-track') // Track element to slide
+			const slides = container.querySelectorAll('.slide') // All slides
+			const totalSlides = slides.length // Total number of slides
+			const interval = parseInt(container.dataset.interval, 10) || 3000 // Get interval from data attribute
+
+			let currentIndex = 0 // Start from first slide
+
+			// Move to the next slide by updating the transform
+			function moveToNextSlide() {
+				currentIndex = (currentIndex + 1) % totalSlides
+				track.style.transform = `translateY(-${currentIndex * 80}px)`
 			}
 
-			new Swiper(`.swiper-${slidesID}`, swiperConfig)
-		}
+			// Automatically cycle through slides at the given interval
+			setInterval(moveToNextSlide, interval)
+		})
 	})
 </script>

@@ -1,17 +1,4 @@
 ---
-// Basic Slider Section
-// ------------
-// Description: A section with an image slider.
-// Properties:
-// - imageList: An array of images
-// - delay: The delay of the slider
-// - effect: The effect of the slider
-// - slidesPerView: The number of slides per view
-// - showPagination: Whether to show the pagination
-// - showNavigation: Whether to show the navigation
-// - spaceBetween: The space between the slides
-// - id: The id of the slider
-
 // Components
 // - Layout
 import Section from '../../ui/Section.astro'
@@ -23,27 +10,8 @@ import Card from '../../ui/cards/partials/Card.astro'
 import CardBody from '../../ui/cards/partials/CardBody.astro'
 
 // Content
-// - Props
-type Props = {
-	delay?: number
-	effect?: string
-	slidesPerView?: number
-	showPagination?: boolean
-	showNavigation?: boolean
-	spaceBetween?: number
-	id?: string
-}
-const {
-	delay,
-	effect = 'slide',
-	slidesPerView = 1,
-	showPagination = true,
-	showNavigation = true,
-	spaceBetween = 16,
-	id
-} = Astro.props
-
-// - Slider Images
+// - Assets
+// Import images (SVGs or PNGs)
 import group01Logo01 from '../../../assets/slider/logos/group-01-logo-01.svg'
 import group01Logo02 from '../../../assets/slider/logos/group-01-logo-02.svg'
 import group01Logo03 from '../../../assets/slider/logos/group-01-logo-03.svg'
@@ -60,38 +28,50 @@ import group05Logo01 from '../../../assets/slider/logos/group-05-logo-01.svg'
 import group05Logo02 from '../../../assets/slider/logos/group-05-logo-02.svg'
 import group05Logo03 from '../../../assets/slider/logos/group-05-logo-03.svg'
 
+// Combine all images
 const group01 = [group01Logo01, group01Logo02, group01Logo03]
 const group02 = [group02Logo01, group02Logo02, group02Logo03]
 const group03 = [group03Logo01, group03Logo02, group03Logo03]
 const group04 = [group04Logo01, group04Logo02, group04Logo03]
 const group05 = [group05Logo01, group05Logo02, group05Logo03]
-
-const allGroups = [group01, group02, group03, group04, group05]
 ---
 
 <Section>
-	<Row>
-		<Col span="12">
-			<div class="flex w-full flex-col gap-6 lg:flex-row">
-				{
-					allGroups.map((imageList, index) => (
-						<Card classes="w-full">
-							<CardBody>
-								<Slider
-									imageList={imageList}
-									id={`slider-${index + 1}`}
-									delay={3000 + index * 100}
-									effect="fade"
-									showNavigation={false}
-									showPagination={false}
-									centeredSlides={true}
-									slideClasses="!w-fit"
-								/>
-							</CardBody>
-						</Card>
-					))
-				}
-			</div>
+	<Row flex classes="justify-center gap-[1.875rem] flex-col lg:flex-row">
+		<Col classes="w-full flex-1">
+			<Card>
+				<CardBody>
+					<Slider images={group01} interval={2000} />
+				</CardBody>
+			</Card>
+		</Col>
+		<Col classes="w-full flex-1">
+			<Card>
+				<CardBody>
+					<Slider images={group02} interval={3500} />
+				</CardBody>
+			</Card>
+		</Col>
+		<Col classes="w-full flex-1">
+			<Card>
+				<CardBody>
+					<Slider images={group03} interval={3500} />
+				</CardBody>
+			</Card>
+		</Col>
+		<Col classes="w-full flex-1">
+			<Card>
+				<CardBody>
+					<Slider images={group04} interval={2500} />
+				</CardBody>
+			</Card>
+		</Col>
+		<Col classes="w-full flex-1">
+			<Card>
+				<CardBody>
+					<Slider images={group05} interval={3100} />
+				</CardBody>
+			</Card>
 		</Col>
 	</Row>
 </Section>
