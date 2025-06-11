@@ -9,6 +9,11 @@ import statsData from '../../../data/json-files/statsData.json'
 ---
 
 <Section decoration="all" bgColor="gray" padding="none" classes="mx-6 [&_.container]:!px-0">
+	<Row classes="sr-only">
+		<Col span="12">
+			<h2>Statistics</h2>
+		</Col>
+	</Row>
 	<Row classes="divide-x divide-neutral-200 py-[80px]">
 		{
 			statsData.map(({ number, suffix, title, description }, index) => (
