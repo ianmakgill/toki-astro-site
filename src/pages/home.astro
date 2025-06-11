@@ -3,9 +3,10 @@
 // - Layout
 import Layout from '../layouts/Layout.astro'
 // - Blocks
-import HomeCTA from '../components/blocks/hero/HomeCTA.astro'
-import HomeVideo from '../components/blocks/video/HomeVideo.astro'
+import Hero from '../components/blocks/hero/HomeCTA.astro'
+import Video from '../components/blocks/video/HomeVideo.astro'
 import Statistics from '../components/blocks/stats/Statistics.astro'
+import Services from '../components/blocks/services/ServicesBasic.astro'
 
 // Content
 // - SEO
@@ -16,7 +17,8 @@ const SEO = {
 ---
 
 <Layout title={SEO.title} description={SEO.description}>
-	<HomeCTA />
-	<HomeVideo />
+	<Hero />
+	<Video />
 	<Statistics />
+	<Services />
 </Layout>

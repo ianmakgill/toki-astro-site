@@ -1,0 +1,66 @@
+---
+// Components
+// - Layout
+import Section from '../../ui/Section.astro'
+import Row from '../../ui/Row.astro'
+import Col from '../../ui/Col.astro'
+// - UI
+import BasicCard from '../../ui/cards/BasicCard.astro'
+// - Assets
+import feature01 from '../../../assets/services/image-01.png'
+import feature02 from '../../../assets/services/image-02.png'
+import feature03 from '../../../assets/services/image-03.png'
+import feature04 from '../../../assets/services/image-04.png'
+---
+
+<Section>
+	<Row classes="mb-[3.75rem]">
+		<Col span="6">
+			<h2>Stuff we’re good at and love doing too.</h2>
+			<p>
+				Our services blend bold design, smart UX, and clean builds into experiences that feel good
+				and perform even better. Custom, scalable, never boring.
+			</p>
+		</Col>
+	</Row>
+	<Row>
+		<Col span="4">
+			<BasicCard
+				title="Design That Flows"
+				subtitle="Good design should feel invisible. We craft user experiences that just make sense and look awesome — no extra thinking required. From intuitive flows to pixel-perfect interactions, we make sure every tap, click, and scroll feels effortless."
+				image={feature01}
+				link="/services"
+				type="image-bottom"
+				classes=" lg:[&_img]:absolute [&_img]:bottom-0 [&_img]:w-full [&_img]:z-0 [&>div]:z-10 h-full justify-between lg:pb-[30rem]"
+			/>
+		</Col>
+		<Col span="8" classes="flex flex-col gap-[1.875rem]">
+			<div class="flex flex-col gap-[1.875rem] lg:flex-row">
+				<BasicCard
+					title="Brands That Stick."
+					subtitle="Logos, colors, type — we craft the DNA of your brand so it shows up sharp, scroll-stopping, and unmistakably you."
+					image={feature02}
+					link="/services"
+					type="image-bottom"
+					classes="flex-1 lg:[&_img]:absolute [&_img]:bottom-0 [&_img]:w-full [&_img]:z-0 [&>div]:z-10 h-full justify-between lg:pb-[12.5rem]"
+				/>
+				<BasicCard
+					title="Code That Behaves."
+					subtitle="From quick-launch sites to fully custom builds, we make sure what you see is what actually works."
+					image={feature03}
+					link="/services"
+					type="image-bottom"
+					classes="flex-1 lg:[&_img]:absolute [&_img]:bottom-0 [&_img]:w-full [&_img]:z-0 [&>div]:z-10 h-full justify-between lg:pb-[12.5rem]"
+				/>
+			</div>
+			<BasicCard
+				title="Motion That Moves You."
+				subtitle="Animation brings brands to life — literally. We use motion to grab attention, tell stories, and make every experience feel like magic."
+				image={feature04}
+				link="/services"
+				type="image-bottom"
+				classes=" lg:[&_img]:absolute [&_img]:bottom-0 [&_img]:w-full [&_img]:z-0 [&>div]:z-10 [&>div]:max-w-[22.5rem] h-full justify-between lg:pb-[12.5rem]"
+			/>
+		</Col>
+	</Row>
+</Section>

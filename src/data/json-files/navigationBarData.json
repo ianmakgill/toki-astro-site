@@ -17,6 +17,10 @@
 				}
 			]
 		},
+		{ "name": "Work", "link": "/#" },
+		{ "name": "Services", "link": "/#" },
+		{ "name": "Culture", "link": "/#" },
+		{ "name": "Journal", "link": "/#" },
 		{
 			"name": "Pages",
 			"link": "#",
@@ -51,8 +55,7 @@
 					]
 				}
 			]
-		},
-		{ "name": "Contact", "link": "/#" }
+		}
 	],
-	"navActions": [{ "name": "Try it now", "style": "primary", "size": "lg", "modal": "signup" }]
+	"navActions": [{ "name": "lets talk!", "style": "primary", "size": "lg", "modal": "signup" }]
 }
