@@ -32,10 +32,6 @@ export interface NavItem {
 export interface NavAction {
 	name: string
 	link?: string
-	style: string
-	size: string
-	variation?: 'outline' | 'link'
-	modal?: string
 }
 
 export interface NavData {

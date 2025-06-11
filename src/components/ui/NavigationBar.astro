@@ -13,7 +13,7 @@
 // Components
 // - UI
 import { Icon } from 'astro-icon/components'
-import Button from './Button.astro'
+import Decorations from './Decor.astro'
 import Switcher from './ModeSwitcher.astro'
 import Badge from './Badge.astro'
 
@@ -83,6 +83,7 @@ const savedNavActions = navActions.map((action: any) => ({
 									{item.badge && (
 										<Badge name={item.badge} size="sm" classes="translate-x-1 -translate-y-1" />
 									)}
+									<Decorations type="bottom-left" size="sm" extraClasses="!hidden lg:!block" />
 								</a>
 							) : (
 								<span
@@ -99,6 +100,7 @@ const savedNavActions = navActions.map((action: any) => ({
 										/>
 									)}
 									<Icon name="plus" class="header__menu-chevron" size="sm" />
+									<Decorations type="bottom-left" size="sm" extraClasses="!hidden lg:!block" />
 								</span>
 							)}
 							{item.submenu && (
@@ -138,6 +140,7 @@ const savedNavActions = navActions.map((action: any) => ({
 														</a>
 													</li>
 												))}
+												<Decorations type="all" size="sm" />
 											</ul>
 										</li>
 									))}
@@ -152,16 +155,9 @@ const savedNavActions = navActions.map((action: any) => ({
 			<div class="header__actions">
 				{
 					savedNavActions.map((action) => (
-						<Button
-							classes="flex-auto"
-							link={action.link}
-							size={action.size}
-							style={action.style}
-							modal={action.modal}
-							variation={action.variation}
-						>
+						<a href={action.link} class="header__action">
 							{action.name}
-						</Button>
+						</a>
 					))
 				}
 			</div>
@@ -175,7 +171,7 @@ const savedNavActions = navActions.map((action: any) => ({
 <style>
 	@reference '../../styles/global.css';
 	.header {
-		@apply border-primary-100 dark:border-primary-800 bg-size-[200px] dark:bg-primary-900 bg-primary-50/60 dark:bg-primary-950/60 relative top-0 z-20 w-full border-b bg-[url('/bgs/light.webp')] backdrop-blur-sm dark:bg-[url('/bgs/dark.webp')];
+		@apply border-primary-100 dark:border-primary-800 bg-size-[200px] bg-primary-50/60 dark:bg-primary-950/60 relative top-0 z-20 w-full border-b bg-[url('/bgs/light.webp')] lg:backdrop-blur-sm dark:bg-[url('/bgs/dark.webp')];
 	}
 	.header--sticky {
 		@apply sticky;
@@ -185,13 +181,13 @@ const savedNavActions = navActions.map((action: any) => ({
 		@apply container relative mx-auto max-w-full px-0;
 	}
 	.header__logo {
-		@apply font-headings focus:outline-hidden bg-size-[200px] border-primary-100 dark:border-primary-800 dark:bg-primary-900 flex items-center gap-2 whitespace-nowrap border-r bg-[#ffffff] bg-[url('/bgs/light.webp')] p-5 text-2xl font-black tracking-wider dark:bg-[url('/bgs/dark.webp')];
+		@apply font-headings focus:outline-hidden bg-size-[200px] border-primary-100 dark:border-primary-800 dark:bg-primary-900 flex items-center gap-2 whitespace-nowrap border-r bg-[#ffffff] bg-[url('/bgs/light.webp')] p-3 text-2xl font-black tracking-wider lg:p-5 dark:bg-[url('/bgs/dark.webp')];
 	}
 	.header__nav {
-		@apply flex h-[6.25rem] items-stretch font-medium lg:justify-between;
+		@apply flex h-[5.5rem] items-stretch justify-between font-medium lg:h-[6.25rem];
 	}
 	.header__menu {
-		@apply lg:divide-x-1 lg:divide-primary-100 dark:lg:divide-primary-800 lg:border-primary-100 dark:lg:border-primary-800 dark:bg-primary-900 bg-size-[200px] invisible absolute left-0 top-0 z-[-1] m-0 h-dvh w-full justify-center overflow-hidden overflow-y-auto overscroll-contain bg-[#ffffff] bg-white px-8 py-[6rem] text-lg font-medium leading-none opacity-0 transition-[opacity,visibility] duration-300 lg:visible lg:relative lg:top-0 lg:z-0 lg:ml-auto lg:flex lg:h-full lg:w-auto lg:items-stretch lg:overflow-visible lg:border-x lg:bg-[url('/bgs/light.webp')] lg:px-0 lg:py-0 lg:pt-0 lg:opacity-100 lg:dark:bg-[url('/bgs/dark.webp')];
+		@apply lg:border-primary-100 dark:lg:border-primary-800 dark:bg-primary-900 bg-size-[200px] border-primary-100 dark:border-primary-800 invisible absolute left-0 top-0 z-[-1] m-0 mt-[5.5rem] h-[calc(100vh-5.5rem)] w-full justify-center overflow-hidden overflow-y-auto overscroll-contain border-t bg-white bg-[url('/bgs/light.webp')] px-6 py-6 text-lg font-medium leading-none opacity-0 transition-[opacity,visibility] duration-300 lg:visible lg:relative lg:top-0 lg:z-0 lg:ml-auto lg:mt-0 lg:flex lg:h-full lg:w-auto lg:items-stretch lg:overflow-visible lg:border-x lg:border-b-0 lg:border-t-0 lg:px-0 lg:py-0 lg:pt-0 lg:opacity-100 dark:bg-[url('/bgs/dark.webp')];
 	}
 	.menu--open {
 		@apply visible opacity-100 backdrop-blur-sm;
@@ -201,13 +197,13 @@ const savedNavActions = navActions.map((action: any) => ({
 	}
 
 	.header__menu-link {
-		@apply text-primary-500 dark:text-primary-400 hover:text-primary-950 focus:text-primary-950 focus:outline-hidden focus-visible:outline-hidden [&.active]:text-primary-950 dark:[&.active]:text-primary-50 dark:hover:text-primary-50 dark:focus:text-primary-50 relative flex items-center gap-1 transition-colors duration-300 lg:px-7;
+		@apply text-primary-500 dark:text-primary-400 hover:text-primary-950 focus:text-primary-950 focus:outline-hidden focus-visible:outline-hidden [&.active]:text-primary-950 dark:[&.active]:text-primary-50 dark:hover:text-primary-50 dark:focus:text-primary-50 lg:border-primary-100 dark:lg:border-primary-800 relative flex w-full items-center gap-1 py-4 transition-colors duration-300 lg:border-l lg:px-7 lg:py-0;
 	}
 	.header__menu-chevron {
 		@apply h-4 w-4 transition-transform group-[.open]/menuItem:rotate-45;
 	}
 	.header__submenu {
-		@apply animate-dropdown bg-primary-50/60 dark:bg-primary-950/60 bg-size-[200px] border-primary-100 dark:border-primary-800 divide-primary-100 dark:divide-primary-800 left-0 top-full mb-0 hidden flex-col divide-x border-l bg-[url('/bgs/light.webp')] backdrop-blur-sm group-[.open]/menuItem:flex lg:absolute lg:flex-row lg:border lg:bg-white/90 lg:bg-[url('/bgs/light.webp')] lg:backdrop-blur-sm dark:bg-[url('/bgs/dark.webp')] lg:dark:bg-[url('/bgs/dark.webp')];
+		@apply animate-dropdown dark:bg-primary-950 lg:dark:bg-primary-900 bg-size-[200px] border-primary-100 dark:border-primary-800 divide-primary-100 dark:divide-primary-800 bg-primary-50 left-0 top-full mb-0 hidden flex-col divide-x border bg-[url('/bgs/light.webp')] py-4 backdrop-blur-sm group-[.open]/menuItem:flex lg:absolute lg:flex-row lg:border lg:border-l lg:bg-white lg:bg-[url('/bgs/light.webp')] lg:py-0 dark:bg-[url('/bgs/dark.webp')] lg:dark:bg-[url('/bgs/dark.webp')];
 	}
 	.header__submenu--center {
 		@apply lg:left-1/2 lg:-translate-x-1/2;
@@ -225,7 +221,7 @@ const savedNavActions = navActions.map((action: any) => ({
 		@apply size-4;
 	}
 	.header__submenu-col {
-		@apply mb-0 w-full py-6 lg:min-w-56;
+		@apply mb-0 w-full py-0 lg:min-w-56 lg:py-6;
 	}
 	.header__submenu-item {
 		@apply m-0 hidden group-[.open]/menuItem:block;
@@ -234,13 +230,13 @@ const savedNavActions = navActions.map((action: any) => ({
 		@apply text-primary-500 hover:text-primary-950 focus:text-primary-950 dark:text-primary-400 dark:hover:text-primary-50 dark:focus:text-primary-50 px-7 py-4 transition-colors duration-300 group-[.open]/menuItem:flex group-has-[svg]/submenuItem:pl-12;
 	}
 	.header__toggle {
-		@apply relative order-10 block h-10 w-10 self-center lg:hidden [&--open]:visible [&--open]:opacity-100;
+		@apply bg-size-[200px] border-primary-100 dark:border-primary-800 dark:bg-primary-900 relative order-10 block h-full w-[5.5rem] self-center border-l bg-[#ffffff] bg-[url('/bgs/light.webp')] lg:hidden dark:bg-[url('/bgs/dark.webp')] [&--open]:visible [&--open]:opacity-100;
 	}
 	.header__toggle-inner {
 		@apply absolute left-1/2 top-1/2 w-6 -translate-x-1/2 -translate-y-1/2 transform;
 	}
 	.header__toggle-inner span {
-		@apply bg-primary-900 absolute block h-0.5 transform rounded-full transition-all duration-300 dark:bg-white;
+		@apply bg-primary-900 absolute block h-[1.5px] transform rounded-full transition-all duration-300 dark:bg-white;
 	}
 	.header__toggle-inner span:nth-child(1) {
 		@apply w-9/12 -translate-y-2 group-[.toggle--open]/toggle:w-6 group-[.toggle--open]/toggle:translate-y-0 group-[.toggle--open]/toggle:rotate-45;
@@ -252,6 +248,12 @@ const savedNavActions = navActions.map((action: any) => ({
 		@apply w-1/2 origin-top-left translate-y-2 group-[.toggle--open]/toggle:w-0;
 	}
 	.header__actions {
-		@apply border-primary-100 dark:border-primary-800 dark:bg-primary-950 fixed bottom-0 left-0 hidden items-center justify-between gap-4 border-t bg-white px-6 py-4 peer-[.menu--open]/menu:flex lg:relative lg:flex lg:w-auto lg:border-none lg:bg-transparent lg:px-0 lg:py-0 lg:dark:bg-transparent;
+		@apply invisible fixed bottom-0 right-0 z-50 order-4 flex w-full p-6 text-center opacity-0 transition-opacity lg:visible lg:static lg:z-0 lg:w-auto lg:p-0 lg:opacity-100;
+	}
+	.header__action {
+		@apply bg-primary-950 bg-size-[200px] hover:bg-primary-900 dark:hover:bg-primary-100 dark:text-primary-950 border-primary-100 dark:border-primary-800 h-full w-full items-center border bg-[url('/bgs/dark.webp')] px-12 py-4 text-lg font-medium text-white transition-colors duration-300 lg:flex lg:border-0 lg:border-l dark:bg-white dark:bg-[url('/bgs/light.webp')];
+	}
+	.menu--open ~ .header__actions {
+		@apply visible opacity-100 delay-500 duration-700;
 	}
 </style>

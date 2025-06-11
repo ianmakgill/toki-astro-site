@@ -53,5 +53,5 @@
 			]
 		}
 	],
-	"navActions": [{ "name": "lets talk!", "style": "primary", "size": "lg", "modal": "signup" }]
+	"navActions": [{ "name": "lets talk!", "link": "#" }]
 }

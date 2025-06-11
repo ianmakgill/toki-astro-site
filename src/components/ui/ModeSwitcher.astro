@@ -3,16 +3,18 @@
 // ------------
 // Description: the theme switcher component is a ui element that allows users to switch between light and dark mode.
 import { Icon } from 'astro-icon/components'
+import Decorations from './Decor.astro'
 ---
 
 <div id="theme-selector">
-	<Icon name="moon" class="hidden size-5 stroke-current dark:block" />
-	<Icon name="sun" class="block size-5 stroke-current dark:hidden" />
+	<Icon name="moon" class="hidden size-6 dark:block" />
+	<Icon name="sun" class="block size-6 dark:hidden" />
+	<Decorations type="bottom-left" size="sm" />
 </div>
 
 <style>
 	@reference '../../styles/global.css';
 	#theme-selector {
-		@apply order-3 flex h-full w-12 cursor-pointer items-center justify-center;
+		@apply dark:bg-primary-900 bg-size-[200px] border-primary-100 dark:border-primary-800 text-primary-500 dark:text-primary-400 hover:text-primary-950 dark:hover:text-primary-50 focus:text-primary-950 focus:outline-hidden focus-visible:outline-hidden relative order-3 ml-auto flex h-full w-[5.5rem] cursor-pointer items-center justify-center bg-white bg-[url('/bgs/light.webp')] transition-colors duration-300 lg:ml-0 lg:w-[6.25rem] dark:bg-[url('/bgs/dark.webp')];
 	}
 </style>

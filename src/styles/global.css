@@ -64,11 +64,7 @@
 
 	/* Animations */
 	--animate-dropdown: dropdown 300ms ease-in-out forwards;
-	--animate-fadeInShadowLight: fadeInShadowLight 500ms ease-in-out forwards;
-	--animate-fadeInShadowDark: fadeInShadowDark 500ms ease-in-out forwards;
 	--animate-fadeUp: fadeUp 500ms ease-in-out forwards;
-	--animate-fadeInColorTransparentLight: fadeInColorTransparentLight 500ms ease-in-out forwards;
-	--animate-fadeInColorTransparentDark: fadeInColorTransparentDark 500ms ease-in-out forwards;
 	--animate-marquee: marquee 500ms ease-in-out forwards;
 	--animate-marqueeFollowup: marqueefollowup 500ms ease-in-out forwards;
 
@@ -82,16 +78,7 @@
 			opacity: 1;
 		}
 	}
-	@keyframes fadeInShadowLight {
-		'100%' {
-			boxshadow: '0 20px 25px -5px rgba(15, 23, 42, .025), 0 8px 10px -6px rgba(15, 23, 42, .025);';
-		}
-	}
-	@keyframes fadeInShadowDark {
-		'100%' {
-			boxshadow: '0 20px 25px -5px rgba(2, 6, 23, .25), 0 8px 10px -6px rgba(2, 6, 23, .25);';
-		}
-	}
+
 	@keyframes fadeInColorTransparentLight {
 		'100%' {
 			backdropfilter: 'blur(4px)';
