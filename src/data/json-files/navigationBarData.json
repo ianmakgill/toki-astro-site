@@ -5,7 +5,19 @@
 		"alt": "The tailwind astro theme"
 	},
 	"navItems": [
-		{ "name": "Work", "link": "/#" },
+		{
+			"name": "Work",
+			"link": "#",
+			"submenu": [
+				{
+					"links": [
+						{ "name": "Working with us", "link": "/#" },
+						{ "name": "Case Studies", "link": "/#" },
+						{ "name": "Portfolio", "link": "/#" }
+					]
+				}
+			]
+		},
 		{ "name": "Services", "link": "/#" },
 		{ "name": "Culture", "link": "/#" },
 		{ "name": "Journal", "link": "/#" },
