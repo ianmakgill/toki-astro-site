@@ -159,7 +159,7 @@ h3,
 h4,
 h5,
 h6 {
-	@apply font-headings [&>strong]:text-primary-500 text-primary-700 dark:text-primary-50 [.dark_&]:text-primary-50 [.light_&]:text-primary-700 last:mb-0;
+	@apply font-headings text-primary-950 dark:text-primary-50 [.dark_&]:text-primary-50 [.light_&]:text-primary-950 last:mb-0;
 }
 h1 strong,
 h2 strong,
