@@ -87,13 +87,13 @@ const bgStyle = bg
 	<div class="container">
 		<slot />
 	</div>
-	{decoration !== 'none' && <Decorations mode={decoration} />}
+	{decoration !== 'none' && <Decorations type={decoration} />}
 </section>
 
 <style>
 	@reference '../../styles/global.css';
 	.section {
-		@apply text-primary-500 dark:text-primary-400 [&.dark:not([class*='bg-'])]:bg-primary-950 [&.dark]:text-primary-400 [&.light]:text-primary-500 relative !overflow-visible [&.light:not([class*='bg-'])]:bg-white [&.light]:bg-white [&.section--sticky-col_.container]:h-full [&:not(.section--sticky-col)]:overflow-hidden;
+		@apply [&.dark:not([class*='bg-'])]:bg-primary-950 relative !overflow-visible [&.light:not([class*='bg-'])]:bg-white [&.light]:bg-white [&.section--sticky-col_.container]:h-full [&:not(.section--sticky-col)]:overflow-hidden;
 	}
 	.section--padded {
 		@apply py-12 lg:py-20;
