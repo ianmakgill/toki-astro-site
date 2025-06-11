@@ -26,26 +26,14 @@ type Props = {
 	title?: string
 	subtitle?: string
 	image?: any
-	icon?: string
 	link?: string
 	type?: 'image-top' | 'image-bottom'
-	background?: string
 	classes?: string
 }
-const {
-	title = '',
-	subtitle,
-	image,
-	icon,
-	link,
-	type,
-	classes,
-	decoration = 'all',
-	background = 'base'
-} = Astro.props
+const { title = '', subtitle, image, link, type, classes, decoration = 'all' } = Astro.props
 ---
 
-<Card classes={classes} link={link} decoration={decoration} background={background}>
+<Card classes={classes} link={link} decoration={decoration}>
 	{
 		image && (
 			<Image
@@ -66,9 +54,6 @@ const {
 <style>
 	@reference '../../../styles/global.css';
 
-	.card__icon {
-		@apply text-primary-500 inline-block size-6 shrink-0;
-	}
 	.card__title {
 		@apply text-3xl font-medium leading-9;
 	}
