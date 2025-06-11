@@ -20,7 +20,7 @@ import Badge from './Badge.astro'
 // Content
 // - Props
 type Props = {
-	type?: 'none' | 'transparent' | 'sticky'
+	type?: 'none' | 'sticky'
 }
 // -- Page Metadata
 const { type = 'sticky' } = Astro.props
@@ -49,8 +49,9 @@ const savedNavActions = navActions.map((action: any) => ({
 		<nav aria-label="main navigation" role="navigation" class="header__nav">
 			{/* Logo */}
 			<a href={`/`} class="header__logo">
-				<img src={logo.src} alt={logo.alt} width="48" height="48" />
-				<span>{logo.text}</span>
+				<img src={logo.src} alt={logo.alt} width="60" height="60" class="block dark:hidden" />
+				<img src={logo.srcDark} alt={logo.alt} width="60" height="60" class="hidden dark:block" />
+				{logo.text && <span>{logo.text}</span>}
 			</a>
 
 			{/* Menu toggle */}
@@ -97,7 +98,7 @@ const savedNavActions = navActions.map((action: any) => ({
 											classes="translate-x-1 -translate-y-1"
 										/>
 									)}
-									<Icon name="chevron-down" class="header__menu-chevron" />
+									<Icon name="plus" class="header__menu-chevron" size="sm" />
 								</span>
 							)}
 							{item.submenu && (
@@ -174,40 +175,35 @@ const savedNavActions = navActions.map((action: any) => ({
 <style>
 	@reference '../../styles/global.css';
 	.header {
-		@apply animate-fadeInShadowLight dark:animate-fadeInShadowDark sticky top-0 z-20 w-full [animation-range:0%_20rem] [animation-timeline:scroll()] before:absolute after:absolute after:left-0 after:top-full after:z-10 after:block after:h-px after:w-full lg:after:hidden dark:[animation-range:0%_20rem] dark:[animation-timeline:scroll()];
+		@apply border-primary-100 dark:border-primary-800 top-0 z-20 w-full border-b;
 	}
-	.header:before {
-		@apply dark:bg-primary-900/90 block h-full w-full bg-white/90 lg:backdrop-blur-sm;
-	}
-	.header--transparent {
-		@apply fixed;
-	}
+
 	.header--transparent:before {
 		@apply animate-fadeInColorTransparentLight dark:animate-fadeInColorTransparentDark bg-transparent [animation-range:0%_20rem] [animation-timeline:scroll()] lg:backdrop-blur-none dark:[animation-range:0%_20rem] dark:[animation-timeline:scroll()];
 	}
 	.header__container {
-		@apply container relative mx-auto px-6;
+		@apply container relative mx-auto max-w-full px-0;
 	}
 	.header__logo {
-		@apply font-headings focus:outline-hidden flex flex-auto items-center gap-2 whitespace-nowrap py-3 text-2xl font-black tracking-wider;
+		@apply font-headings focus:outline-hidden bg-size-[200px] border-primary-100 dark:border-primary-800 dark:bg-primary-900 flex items-center gap-2 whitespace-nowrap border-r bg-[#ffffff] bg-[url('/bgs/light.webp')] p-5 text-2xl font-black tracking-wider dark:bg-[url('/bgs/dark.webp')];
 	}
 	.header__nav {
-		@apply text-primary-700 dark:text-primary-50 flex h-[5.5rem] items-stretch gap-6 font-medium lg:justify-between;
+		@apply text-primary-700 dark:text-primary-50 flex h-[6.25rem] items-stretch font-medium lg:justify-between;
 	}
 	.header__menu {
-		@apply dark:bg-primary-900/90 invisible absolute left-0 top-0 z-[-1] ml-auto h-dvh w-full justify-center overflow-hidden overflow-y-auto overscroll-contain bg-white/90 px-8 py-[6rem] font-medium opacity-0 transition-[opacity,visibility] duration-300 lg:visible lg:relative lg:top-0 lg:z-0 lg:flex lg:h-full lg:w-auto lg:items-stretch lg:overflow-visible lg:bg-white/0 lg:px-0 lg:py-0 lg:pt-0 lg:opacity-100 dark:lg:bg-transparent;
+		@apply dark:bg-primary-900/90 invisible absolute left-0 top-0 z-[-1] ml-auto h-dvh w-full justify-center overflow-hidden overflow-y-auto overscroll-contain bg-white/90 px-8 py-[6rem] text-lg font-medium leading-none opacity-0 transition-[opacity,visibility] duration-300 lg:visible lg:relative lg:top-0 lg:z-0 lg:flex lg:h-full lg:w-auto lg:items-stretch lg:overflow-visible lg:bg-white/0 lg:px-0 lg:py-0 lg:pt-0 lg:opacity-100 dark:lg:bg-transparent;
 	}
 	.menu--open {
 		@apply visible opacity-100 backdrop-blur-sm;
 	}
 	.header__menu-item {
-		@apply relative flex cursor-pointer flex-col items-stretch lg:flex-row;
+		@apply relative m-0 flex cursor-pointer flex-col items-stretch lg:min-w-32 lg:flex-row;
 	}
 	.header__menu-link {
-		@apply hover:text-primary-500 focus:text-primary-600 focus:outline-hidden focus-visible:outline-hidden [&.active]:text-primary-500 relative flex items-center gap-1 py-4 transition-colors duration-300 lg:px-6;
+		@apply hover:text-primary-500 focus:text-primary-600 focus:outline-hidden focus-visible:outline-hidden [&.active]:text-primary-500 relative flex items-center gap-1 transition-colors duration-300 lg:px-6;
 	}
 	.header__menu-chevron {
-		@apply h-4 w-4 transition-transform group-[.open]/menuItem:rotate-180;
+		@apply h-4 w-4 transition-transform group-[.open]/menuItem:rotate-45;
 	}
 	.header__submenu {
 		@apply animate-dropdown bg-primary-300/10 lg:shadow-primary-700/5 dark:bg-primary-500/10 lg:dark:bg-primary-900/90 lg:dark:shadow-primary-950/50 left-0 top-full hidden flex-col rounded-sm py-2 group-[.open]/menuItem:flex lg:absolute lg:flex-row lg:rounded-t-none lg:bg-white/90 lg:shadow-lg lg:backdrop-blur-sm [&>.header\_\_submenu-item:last-child]:pb-0 [&>.header\_\_submenu-item]:pb-6 lg:[&>.header\_\_submenu-item]:pb-0;

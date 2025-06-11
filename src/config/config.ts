@@ -4,6 +4,7 @@
 
 export interface Logo {
 	src: string
+	srcDark: string
 	alt: string
 }
 
@@ -26,7 +27,8 @@ export const configData: Config = {
 		'Astro Starter is a design and development agency that specializes in creating beautiful and functional websites.',
 	ogImage: '/og.jpg',
 	logo: {
-		src: '/logo.svg',
+		src: '/logo-light.webp',
+		srcDark: '/logo-dark.webp',
 		alt: 'Astro Starter. logo'
 	},
 	canonical: true,

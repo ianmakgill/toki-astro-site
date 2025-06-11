@@ -1,6 +1,7 @@
 {
 	"logo": {
-		"src": "/logo.svg",
+		"src": "/logo-light.webp",
+		"srcDark": "/logo-dark.webp",
 		"alt": "The tailwind astro theme"
 	},
 	"navItems": [

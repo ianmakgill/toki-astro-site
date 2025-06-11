@@ -4,6 +4,7 @@
 
 export interface Logo {
 	src: string
+	srcDark: string
 	alt: string
 	text: string
 }
