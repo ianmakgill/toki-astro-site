@@ -15,7 +15,7 @@ import Kursor from '../../ui/kursor.astro'
 			<div
 				class="border-primary-100 dark:border-primary-600 animate-cursor relative border lg:cursor-none"
 			>
-				<video autoplay controls class="max-h-[830px] w-full object-cover">
+				<video loop class="max-h-[830px] w-full object-cover" id="promo">
 					<source
 						src="https://oxygenna-themes.b-cdn.net/toki-astro/videos/home-video.mp4"
 						type="video/mp4"
@@ -27,4 +27,15 @@ import Kursor from '../../ui/kursor.astro'
 	</Row>
 </Section>
 
-<!-- <Kursor client:load /> -->
+<Kursor client:load />
+<script is:inline>
+	const video = document.getElementById('promo')
+
+	video.addEventListener('click', () => {
+		if (video.paused) {
+			video.play()
+		} else {
+			video.pause()
+		}
+	})
+</script>
