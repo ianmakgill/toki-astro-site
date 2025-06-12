@@ -35,9 +35,10 @@ type Props = {
 	bgPosition?: string
 	bgHeight?: string
 	bgSize?: string
-	bgColor?: 'transparent' | 'white' | 'gray' | 'black' | 'none'
+	type?: 'alt' | 'none'
 	decoration?: 'corners' | 'all' | 'none'
 	classes?: string
+	bgClasses?: string
 }
 const {
 	id,
@@ -49,10 +50,11 @@ const {
 	bg,
 	bgPosition = 'center',
 	bgHeight = '100%',
-	bgSize = 'cover',
-	bgColor = 'none',
+	bgSize,
+	type = 'none',
 	decoration = 'none',
-	classes
+	classes,
+	bgClasses
 } = Astro.props
 
 const bgStyle = bg
@@ -60,7 +62,6 @@ const bgStyle = bg
 			backgroundImage: `url(${bg.src})`,
 			height: bgHeight,
 			backgroundPosition: bgPosition,
-			backgroundSize: bgSize,
 			backgroundRepeat: 'no-repeat'
 		}
 	: {
@@ -79,11 +80,19 @@ const bgStyle = bg
 		{ 'section--padded-b': padding === 'bottom' },
 		{ [`section--v-allign-${vAlign}`]: vAlign },
 		{ 'section--fullwidth': fullWidth },
-		{ [`section--${bgColor}`]: bgColor },
+		{ [`section--${type}`]: type },
 		{ [`${classes}`]: classes }
 	]}
 >
-	<div class="section__bg" style={bgStyle}></div>
+	<div
+		style={bgStyle}
+		class:list={[
+			'section__bg',
+			{ [`section__bg--${bgSize}`]: bgSize },
+			{ [`${bgClasses}`]: bgClasses }
+		]}
+	>
+	</div>
 	<div class="container">
 		<slot />
 	</div>
@@ -93,7 +102,7 @@ const bgStyle = bg
 <style>
 	@reference '../../styles/global.css';
 	.section {
-		@apply [&.dark:not([class*='bg-'])]:bg-primary-950 relative !overflow-visible [&.light:not([class*='bg-'])]:bg-white [&.light]:bg-white [&.section--sticky-col_.container]:h-full [&:not(.section--sticky-col)]:overflow-hidden;
+		@apply [&.dark:not([class*='bg-'])]:bg-primary-950 relative overflow-hidden [&.light:not([class*='bg-'])]:bg-white [&.light]:bg-white [&.section--sticky-col_.container]:h-full;
 	}
 	.section--padded {
 		@apply py-12 lg:py-20;
@@ -114,25 +123,14 @@ const bgStyle = bg
 		@apply flex flex-col justify-end;
 	}
 	.section__bg {
-		@apply absolute inset-0 bg-cover;
+		@apply absolute inset-0;
 	}
 	.container {
 		@apply relative z-[1] mx-auto px-6 [.section--fullwidth_&]:max-w-full [.section--fullwidth_&]:md:px-0;
 	}
 
-	.section--transparent {
-		@apply dark:hover:bg-primary-950 bg-transparent hover:bg-white;
-	}
-	.section--white {
-		@apply bg-white;
-	}
-	.section--gray {
-		@apply bg-size-[200px] bg-neutral-100 bg-[url('/bgs/lines.webp')];
-	}
-	.section--black {
-		@apply bg-primary-950;
-	}
-	.section--none {
-		@apply bg-none;
+	/* Section types */
+	.section--alt {
+		@apply bg-size-[240px] border-primary-100 dark:border-primary-800 overflow-hidden border bg-[url('/bgs/alt-light.webp')] lg:mx-12 lg:overflow-visible dark:bg-[url('/bgs/alt-dark.webp')];
 	}
 </style>

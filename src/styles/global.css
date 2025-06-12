@@ -141,11 +141,17 @@ p {
 	@apply text-[21px] font-light leading-9;
 }
 h1,
+.h1,
 h2,
+.h2,
 h3,
+.h3,
 h4,
+.h4,
 h5,
-h6 {
+.h5,
+h6,
+.h6 {
 	@apply font-headings text-primary-950 dark:text-primary-50 [.dark_&]:text-primary-50 [.light_&]:text-primary-950 last:mb-0;
 }
 h1 strong,
@@ -157,38 +163,50 @@ h6 strong {
 	font-weight: inherit;
 }
 h1,
+.h1,
 h2,
-h3 {
+.h2,
+h3,
+.h3 {
 	@apply mb-6 font-medium;
 }
 
 h4,
+.h4,
 h5,
-h6 {
+.h5,
+h6,
+.h6 {
 	@apply mb-4 font-medium;
 }
 
-h1 {
+h1,
+.h1 {
 	@apply text-5xl lg:text-9xl;
 }
 
-h2 {
+h2,
+.h2 {
 	@apply text-4xl lg:text-6xl lg:leading-[4.5rem];
 }
 
-h3 {
+h3,
+.h3 {
 	@apply text-2xl lg:text-3xl lg:leading-9;
 }
 
-h4 {
+h4,
+.h4 {
 	@apply text-xl lg:text-2xl;
 }
 
-h5 {
+h5,
+.h5 {
 	@apply text-lg lg:text-xl;
 }
 
-h6 {
+h6,
+.h6 {
 	@apply text-base lg:text-lg;
 }
 main a {

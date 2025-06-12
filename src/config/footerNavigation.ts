@@ -1,16 +1,8 @@
 // Footer Navigation
 // ------------
 // Description: The footer navigation data for the website.
-export interface Logo {
-	src: string
-	alt: string
-	text: string
-}
-
 export interface FooterAbout {
-	title: string
 	aboutText: string
-	logo: Logo
 }
 
 export interface SubCategory {
