@@ -1,6 +1,7 @@
 {
 	"footerAbout": {
-		"aboutText": "Tired of boring? Let’s talk. <a href=\"mailto:hello@toki.com\" target=\"_blank\" rel=\"noopener\">hello@toki.com</a>"
+		"aboutText": "Tired of boring? Let’s talk.",
+		"aboutLink": "hello@toki.com"
 	},
 	"footerColumns": [
 		{

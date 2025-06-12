@@ -3,6 +3,7 @@
 // Description: The footer navigation data for the website.
 export interface FooterAbout {
 	aboutText: string
+	aboutLink: string
 }
 
 export interface SubCategory {

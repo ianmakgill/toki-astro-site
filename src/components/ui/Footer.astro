@@ -11,7 +11,7 @@
 // Components
 // - UI
 import { Icon } from 'astro-icon/components'
-import Decorations from './Decor.astro'
+import Decor from './Decor.astro'
 import Row from './Row.astro'
 import Col from './Col.astro'
 
@@ -23,21 +23,22 @@ const footerNavigationData = await getFooterNavigationData()
 const { footerAbout, footerColumns, subFooter } = footerNavigationData
 ---
 
-<footer class="footer dark">
+<footer class="footer">
 	<!-- Main footer -->
-	<div class="footer__main">
+	<div class="footer__main dark">
 		<div class="container">
 			<Row>
 				<Col span="6">
-					<p
-						class="font-headings leading none text-8xl font-medium"
-						set:html={footerAbout.aboutText}
-					/>
+					<p class="footer__about h1 !text-8xl">
+						{footerAbout.aboutText}
+						<a href={footerAbout.aboutLink}>{footerAbout.aboutLink}</a>
+					</p>
 				</Col>
+				<Col span="3" />
 				{
 					footerColumns.map((column) => (
-						<Col span="6">
-							<ul>
+						<Col span="3" classes="content-end">
+							<ul class="footer__links">
 								{column.subCategories.map((subCategory) => (
 									<li>
 										<a href={subCategory.subCategoryLink}> {subCategory.subCategory} </a>
@@ -51,7 +52,7 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 		</div>
 	</div>
 	<!-- Sub Footer -->
-	<div class="footer__sub">
+	<div class="footer__sub hidden">
 		<div class="footer__container">
 			<div class="footer__sub-cols">
 				<div class="footer__sub-col">{subFooter.copywriteText}</div>
@@ -72,50 +73,28 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 			</div>
 		</div>
 	</div>
+	<!-- Decorations -->
+	<Decor type="all" />
 </footer>
 
 <style>
 	@reference '../../styles/global.css';
 	.footer {
-		@apply text-primary-500 dark:text-primary-300;
-	}
-	.footer a {
-		@apply hover:text-primary-500 focus:text-primary-600 transition-colors duration-300;
+		@apply border-primary-100 dark:border-primary-800 relative mb-[80px] overflow-hidden border md:mx-12 lg:mx-auto lg:max-w-[1700px] lg:overflow-visible;
 	}
 	.footer__main {
-		@apply border-primary-100 bg-primary-50 dark:border-primary-900 dark:bg-primary-950 border-t pb-12 pt-16 text-sm [&_li]:mb-2 [&_li]:leading-6;
+		@apply [&.dark:not([class*='bg-'])]:bg-primary-950 relative py-[80px] [&.light:not([class*='bg-'])]:bg-white [&.light]:bg-white [&.section--sticky-col_.container]:h-full;
 	}
-	.footer__main h3 {
-		@apply text-primary-700 dark:text-primary-50 mb-6 text-base font-medium leading-8;
+	.container {
+		@apply relative z-[1] mx-auto px-6 [.section--fullwidth_&]:max-w-full [.section--fullwidth_&]:md:px-0;
 	}
-	.footer__main-brand {
-		@apply font-headings text-primary-700 focus:outline-hidden dark:text-primary-50 mb-6 flex items-center gap-2 whitespace-nowrap text-xl font-bold leading-6;
+	.footer__about a {
+		@apply hover:underline-offset-12 underline decoration-wavy decoration-[0.1rem] underline-offset-8 transition-all;
 	}
-	.footer__container {
-		@apply container mx-auto px-6;
+	.footer__links {
+		@apply m-0 ml-auto flex flex-col p-0 text-xl;
 	}
-
-	.footer__cols {
-		@apply grid grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12;
-	}
-
-	.footer__col {
-		@apply col-span-2 first:col-span-4 md:col-span-4 md:first:col-span-8 lg:col-span-2 lg:first:col-span-6 lg:first:max-w-96;
-	}
-	.footer__sub {
-		@apply border-primary-200 bg-primary-100 text-primary-600 dark:border-primary-900 dark:bg-primary-800/50 dark:text-primary-400 border-t py-4 text-sm;
-	}
-	.footer__sub ul {
-		@apply flex items-center justify-end gap-6;
-	}
-	.footer__sub a {
-		@apply [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0;
-	}
-	.footer__sub-cols {
-		@apply grid grid-cols-4 items-center gap-6 md:grid-cols-8 lg:grid-cols-12;
-	}
-
-	.footer__sub-col {
-		@apply col-span-2 md:col-span-4 lg:col-span-6;
+	.footer__links li {
+		@apply list-none;
 	}
 </style>
