@@ -10,9 +10,10 @@ type Props = {
 	type?: string
 	size?: 'sm' | 'base' | 'lg'
 	extraClasses?: string
+	inverted?: boolean
 }
 
-const { type = '', size = 'base', extraClasses = '' }: Props = Astro.props
+const { type = '', size = 'base', extraClasses = '', inverted = false }: Props = Astro.props
 
 const ALL_POSITIONS = ['top-left', 'top-right', 'bottom-left', 'bottom-right']
 
@@ -32,7 +33,7 @@ if (type === 'all') {
 
 {
 	positions.length > 0 && (
-		<div class={`decor decor--${size} ${extraClasses}`}>
+		<div class={`decor decor--${size} ${extraClasses} ${inverted ? 'decor--inverted' : ''}`}>
 			{positions.map((pos) => (
 				<span class={`decor__${pos}`} />
 			))}
@@ -45,7 +46,7 @@ if (type === 'all') {
 	.decor {
 	}
 	span[class^='decor__'] {
-		@apply absolute size-12 before:absolute before:left-0 before:h-px before:w-12 before:bg-gradient-to-r before:from-neutral-200/0 before:via-neutral-200 before:to-neutral-200/0 after:absolute after:top-0 after:h-12 after:w-px after:bg-gradient-to-b after:from-neutral-200/0 after:via-neutral-200 after:to-neutral-200/0 dark:before:from-neutral-700/0 dark:before:via-neutral-700 dark:before:to-neutral-700/0 dark:after:from-neutral-700/0 dark:after:via-neutral-700 dark:after:to-neutral-700/0;
+		@apply absolute size-12 before:absolute before:left-0 before:h-px before:w-12 before:bg-gradient-to-r before:from-neutral-200/0 before:via-neutral-200 before:to-neutral-200/0 after:absolute after:top-0 after:h-12 after:w-px after:bg-gradient-to-b after:from-neutral-200/0 after:via-neutral-200 after:to-neutral-200/0 dark:before:from-neutral-700/0 dark:before:via-neutral-700 dark:before:to-neutral-700/0 dark:after:from-neutral-700/0 dark:after:via-neutral-700 dark:after:to-neutral-700/0 [.decor--inverted_&]:before:from-neutral-700/0 [.decor--inverted_&]:before:via-neutral-700 [.decor--inverted_&]:before:to-neutral-700/0 [.decor--inverted_&]:after:from-neutral-700/0 [.decor--inverted_&]:after:via-neutral-700 [.decor--inverted_&]:after:to-neutral-700/0 dark:[.decor--inverted_&]:before:from-neutral-200/0 dark:[.decor--inverted_&]:before:via-neutral-200 dark:[.decor--inverted_&]:before:to-neutral-200/0 dark:[.decor--inverted_&]:after:from-neutral-200/0 dark:[.decor--inverted_&]:after:via-neutral-200 dark:[.decor--inverted_&]:after:to-neutral-200/0;
 	}
 	.decor--sm span[class^='decor__'] {
 		@apply size-4 before:w-4 after:h-4;

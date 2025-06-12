@@ -26,7 +26,7 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 
 <footer class="footer">
 	<!-- Main footer -->
-	<div class="footer__inner dark">
+	<div class="footer__inner">
 		<div class="container">
 			<Row classes="mb-12">
 				<Col span="6">
@@ -52,14 +52,15 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 			</Row>
 			<Col>
 				<Col span="12">
-					<Card>
-						<div class="flex justify-between gap-7 text-sm text-white">
+					<div class="footer__copy">
+						<div class="footer__copy-text">
 							<p class="footer__copywrite">{subFooter.copywriteText}</p>
 							<div class="footer__social">
 								{socialLinks.map((social) => <a href={social.link}>{social.name}</a>)}
 							</div>
 						</div>
-					</Card>
+						<Decor type="all" inverted />
+					</div>
 				</Col>
 			</Col>
 		</div>
@@ -72,7 +73,7 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 <style>
 	@reference '../../styles/global.css';
 	.footer {
-		@apply border-primary-100 dark:border-primary-800 relative mb-[80px] overflow-hidden border md:mx-12 lg:mx-auto lg:max-w-[1700px] lg:overflow-visible;
+		@apply border-primary-100 dark:border-primary-800 bg-size-[200px] dark:text-primary-500 text-primary-400 [.light_&]:text-primary-400 [.dark_&]:text-primary-500 dark:bg-primary-50 bg-primary-950 relative mb-[80px] overflow-hidden border bg-[url('/bgs/dark.webp')] md:mx-12 lg:mx-auto lg:max-w-[1700px] lg:overflow-visible dark:bg-[url('/bgs/light.webp')];
 	}
 	.footer__inner {
 		@apply [&.dark:not([class*='bg-'])]:bg-primary-950 relative py-[80px] [&.light:not([class*='bg-'])]:bg-white [&.light]:bg-white [&.section--sticky-col_.container]:h-full;
@@ -80,14 +81,23 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 	.container {
 		@apply relative z-[1] mx-auto px-6 [.section--fullwidth_&]:max-w-full [.section--fullwidth_&]:md:px-0;
 	}
+	.footer__about {
+		@apply text-primary-50 dark:text-primary-950 [.dark_&]:text-primary-950 [.light_&]:text-primary-50;
+	}
 	.footer__about a {
-		@apply hover:underline-offset-12 decoration-primary-500 underline decoration-wavy decoration-[0.1rem] underline-offset-8 transition-all;
+		@apply hover:underline-offset-12 decoration-primary-500 dark:decoration-primary-400 underline decoration-wavy decoration-[0.1rem] underline-offset-8 transition-all;
 	}
 	.footer__links {
-		@apply m-0 ml-auto flex flex-col p-0 text-xl;
+		@apply text-primary-50 dark:text-primary-950 m-0 ml-auto flex flex-col p-0 text-xl;
 	}
 	.footer__links li {
-		@apply list-none;
+		@apply m-0 list-none py-1 text-inherit;
+	}
+	.footer__copy {
+		@apply dark:border-primary-100 border-primary-800 bg-primary-900 [.light_&]:bg-primary-950 relative border p-[30px] transition-colors delay-300 dark:bg-white [.dark_&]:bg-white;
+	}
+	.footer__copy-text {
+		@apply text-primary-50 dark:text-primary-950 flex justify-between gap-7 text-sm;
 	}
 	.footer__social {
 		@apply m-0 flex gap-4 p-0;
