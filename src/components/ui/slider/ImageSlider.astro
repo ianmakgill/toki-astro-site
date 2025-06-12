@@ -21,7 +21,7 @@ const id = `slider-${Math.random().toString(36).slice(2, 9)}`
 <style>
 	@reference '../../../styles/global.css';
 	.slider-container {
-		@apply relative h-[80px] w-full overflow-hidden;
+		@apply relative h-[24px] w-full overflow-hidden;
 	}
 
 	.slider-track {
@@ -29,7 +29,7 @@ const id = `slider-${Math.random().toString(36).slice(2, 9)}`
 	}
 
 	.slide {
-		@apply h-[80px] w-full flex-shrink-0 object-contain;
+		@apply h-[24px] w-full flex-shrink-0 object-contain;
 	}
 </style>
 
@@ -56,7 +56,7 @@ const id = `slider-${Math.random().toString(36).slice(2, 9)}`
 			// Function to move to the next slide
 			function moveToNextSlide() {
 				currentIndex = (currentIndex + 1) % totalSlides
-				track.style.transform = `translateY(-${currentIndex * 80}px)`
+				track.style.transform = `translateY(-${currentIndex * 24}px)`
 			}
 
 			// Start automatic sliding
