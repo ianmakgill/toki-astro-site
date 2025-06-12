@@ -35,26 +35,39 @@ const id = `slider-${Math.random().toString(36).slice(2, 9)}`
 </style>
 
 <script is:inline>
-	document.addEventListener('DOMContentLoaded', () => {
-		// Get all slider containers (in case there are multiple instances)
+	// Function to initialize all sliders on the page
+	function initializeSliders() {
 		const containers = document.querySelectorAll('.slider-container')
 
 		containers.forEach((container) => {
-			const track = container.querySelector('.slider-track') // Track element to slide
-			const slides = container.querySelectorAll('.slide') // All slides
-			const totalSlides = slides.length // Total number of slides
-			const interval = parseInt(container.dataset.interval, 10) || 3000 // Get interval from data attribute
+			// Skip if this slider has already been initialized
+			if (container.dataset.initialized === 'true') return
+			container.dataset.initialized = 'true'
 
-			let currentIndex = 0 // Start from first slide
+			// Get track and slide elements
+			const track = container.querySelector('.slider-track')
+			const slides = container.querySelectorAll('.slide')
+			const totalSlides = slides.length
 
-			// Move to the next slide by updating the transform
+			// Read interval from data attribute or fallback to 3000ms
+			const interval = parseInt(container.dataset.interval, 10) || 3000
+
+			let currentIndex = 0
+
+			// Function to move to the next slide
 			function moveToNextSlide() {
 				currentIndex = (currentIndex + 1) % totalSlides
 				track.style.transform = `translateY(-${currentIndex * 80}px)`
 			}
 
-			// Automatically cycle through slides at the given interval
+			// Start automatic sliding
 			setInterval(moveToNextSlide, interval)
 		})
-	})
+	}
+
+	// Run the initializer on first page load
+	document.addEventListener('DOMContentLoaded', initializeSliders)
+	// Run again when Astro loads a new page via client-side routing
+	document.addEventListener('astro:page-loaded', initializeSliders)
+	document.addEventListener('astro:after-swap', initializeSliders)
 </script>
