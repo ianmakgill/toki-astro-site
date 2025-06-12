@@ -5,23 +5,19 @@
 export interface SocialLink {
 	name: string
 	link: string
-	icon: string
 }
 
 export const socialLinks: SocialLink[] = [
 	{
-		name: 'facebook',
-		link: '/',
-		icon: 'fb-icon'
+		name: 'Instagram',
+		link: '/'
 	},
 	{
-		name: 'twitter',
-		link: '/',
-		icon: 'twitter-icon'
+		name: 'LinkedIn',
+		link: '/'
 	},
 	{
-		name: 'discord',
-		link: '/',
-		icon: 'discord-icon'
+		name: 'Threads',
+		link: '/'
 	}
 ]

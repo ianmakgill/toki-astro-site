@@ -14,6 +14,7 @@ import { Icon } from 'astro-icon/components'
 import Decor from './Decor.astro'
 import Row from './Row.astro'
 import Col from './Col.astro'
+import Card from './cards/BasicCard.astro'
 
 // Data
 import { socialLinks } from '../../config/socialLinks'
@@ -25,9 +26,9 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 
 <footer class="footer">
 	<!-- Main footer -->
-	<div class="footer__main dark">
+	<div class="footer__inner dark">
 		<div class="container">
-			<Row>
+			<Row classes="mb-12">
 				<Col span="6">
 					<p class="footer__about h1 !text-8xl">
 						{footerAbout.aboutText}
@@ -49,30 +50,21 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 					))
 				}
 			</Row>
+			<Col>
+				<Col span="12">
+					<Card>
+						<div class="flex justify-between gap-7 text-sm text-white">
+							<p class="footer__copywrite">{subFooter.copywriteText}</p>
+							<div class="footer__social">
+								{socialLinks.map((social) => <a href={social.link}>{social.name}</a>)}
+							</div>
+						</div>
+					</Card>
+				</Col>
+			</Col>
 		</div>
 	</div>
-	<!-- Sub Footer -->
-	<div class="footer__sub hidden">
-		<div class="footer__container">
-			<div class="footer__sub-cols">
-				<div class="footer__sub-col">{subFooter.copywriteText}</div>
-				<nav aria-labelledby="footer-social-links-dark" class="footer__sub-col text-right">
-					<h2 class="sr-only" id="footer-social-links-dark">Social Media Links</h2>
-					<ul>
-						{
-							socialLinks.map((social) => (
-								<li>
-									<a href={social.link} aria-label={social.name}>
-										<Icon name={social.icon} />
-									</a>
-								</li>
-							))
-						}
-					</ul>
-				</nav>
-			</div>
-		</div>
-	</div>
+
 	<!-- Decorations -->
 	<Decor type="all" />
 </footer>
@@ -82,19 +74,25 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 	.footer {
 		@apply border-primary-100 dark:border-primary-800 relative mb-[80px] overflow-hidden border md:mx-12 lg:mx-auto lg:max-w-[1700px] lg:overflow-visible;
 	}
-	.footer__main {
+	.footer__inner {
 		@apply [&.dark:not([class*='bg-'])]:bg-primary-950 relative py-[80px] [&.light:not([class*='bg-'])]:bg-white [&.light]:bg-white [&.section--sticky-col_.container]:h-full;
 	}
 	.container {
 		@apply relative z-[1] mx-auto px-6 [.section--fullwidth_&]:max-w-full [.section--fullwidth_&]:md:px-0;
 	}
 	.footer__about a {
-		@apply hover:underline-offset-12 underline decoration-wavy decoration-[0.1rem] underline-offset-8 transition-all;
+		@apply hover:underline-offset-12 decoration-primary-500 underline decoration-wavy decoration-[0.1rem] underline-offset-8 transition-all;
 	}
 	.footer__links {
 		@apply m-0 ml-auto flex flex-col p-0 text-xl;
 	}
 	.footer__links li {
 		@apply list-none;
+	}
+	.footer__social {
+		@apply m-0 flex gap-4 p-0;
+	}
+	.footer__copywrite {
+		@apply mb-0;
 	}
 </style>
