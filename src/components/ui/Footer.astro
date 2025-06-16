@@ -30,9 +30,9 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 		<div class="container">
 			<Row classes="mb-12">
 				<Col span="6">
-					<p class="footer__about h1 !text-8xl">
+					<p class="footer__about">
 						{footerAbout.aboutText}
-						<a href={footerAbout.aboutLink}>{footerAbout.aboutLink}</a>
+						<a href={`mailto:${footerAbout.aboutLink}`}>{footerAbout.aboutLink}</a>
 					</p>
 				</Col>
 				<Col span="3" />
@@ -73,7 +73,7 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 <style>
 	@reference '../../styles/global.css';
 	.footer {
-		@apply border-primary-100 dark:border-primary-800 bg-size-[200px] dark:text-primary-500 text-primary-400 [.light_&]:text-primary-400 [.dark_&]:text-primary-500 dark:bg-primary-50 bg-primary-950 relative mb-[80px] overflow-hidden border bg-[url('/bgs/dark.webp')] md:mx-12 lg:mx-auto lg:max-w-[1700px] lg:overflow-visible dark:bg-[url('/bgs/light.webp')];
+		@apply border-primary-100 dark:border-primary-800 bg-size-[200px] dark:text-primary-500 text-primary-400 [.light_&]:text-primary-400 [.dark_&]:text-primary-500 dark:bg-primary-50 bg-primary-950 relative mx-auto mb-[80px] w-[calc(100%-3rem)] overflow-hidden border bg-[url('/bgs/dark.webp')] lg:max-w-[1700px] lg:overflow-visible dark:bg-[url('/bgs/light.webp')];
 	}
 	.footer__inner {
 		@apply [&.dark:not([class*='bg-'])]:bg-primary-950 relative py-[80px] [&.light:not([class*='bg-'])]:bg-white [&.light]:bg-white [&.section--sticky-col_.container]:h-full;
@@ -82,7 +82,7 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 		@apply relative z-[1] mx-auto px-6 [.section--fullwidth_&]:max-w-full [.section--fullwidth_&]:md:px-0;
 	}
 	.footer__about {
-		@apply text-primary-50 dark:text-primary-950 [.dark_&]:text-primary-950 [.light_&]:text-primary-50;
+		@apply text-primary-50 dark:text-primary-950 [.dark_&]:text-primary-950 [.light_&]:text-primary-50 font-headings text-4xl font-medium md:text-6xl lg:text-8xl;
 	}
 	.footer__about a {
 		@apply hover:underline-offset-12 decoration-primary-500 dark:decoration-primary-400 underline decoration-wavy decoration-[0.1rem] underline-offset-8 transition-all;
@@ -97,7 +97,7 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 		@apply dark:border-primary-100 border-primary-800 bg-primary-900 [.light_&]:bg-primary-950 relative border p-[30px] transition-colors delay-300 dark:bg-white [.dark_&]:bg-white;
 	}
 	.footer__copy-text {
-		@apply text-primary-50 dark:text-primary-950 flex justify-between gap-7 text-sm;
+		@apply text-primary-50 dark:text-primary-950 flex flex-col justify-between gap-7 text-sm md:flex-row;
 	}
 	.footer__social {
 		@apply m-0 flex gap-4 p-0;
