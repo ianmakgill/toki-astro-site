@@ -1,32 +1,32 @@
 import { z, defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 
+const work = defineCollection({
+	loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/work' }),
+	schema: () =>
+		z.object({
+			title: z.string(),
+			subtitle: z.string(),
+			description: z.string(),
+			list: z.array(z.string()),
+			featuredImage: z.string()
+		})
+})
+
 const blog = defineCollection({
 	loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/blog' }),
 	schema: () =>
 		z.object({
 			title: z.string(),
-			description: z.string(),
+			subtitle: z.string(),
 			pubDate: z.date(),
-			image: z.string(),
 			author: z.string(),
-			badges: z.array(z.string())
-		})
-})
-
-const eguides = defineCollection({
-	loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/eguides' }),
-	schema: () =>
-		z.object({
-			title: z.string(),
 			description: z.string(),
-			image: z.string(),
-			readingTime: z.string(),
-			badges: z.array(z.string())
+			image: z.string()
 		})
 })
 
 export const collections = {
-	blog,
-	eguides
+	work,
+	blog
 }

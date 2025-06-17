@@ -1,0 +1,56 @@
+---
+// Components
+// - UI
+import { Image } from 'astro:assets'
+import Card from './partials/Card.astro'
+import CardBody from './partials/CardBody.astro'
+
+// Props
+interface Props {
+	link?: string
+	description: string
+	list: string[]
+	image: string
+	imageType?: 'hover' | 'side'
+}
+const { description, list, image, link, imageType = 'side' } = Astro.props
+---
+
+<Card
+	classes={`divide-x divide-primary-100 relative ${imageType === 'hover' ? '!grid !grid-cols-1 lg:!grid-cols-2 ' : 'lg:!flex-row'}`}
+	link={link}
+>
+	<CardBody
+		classes={`order-2 lg:order-1 col-span-1 ${imageType === 'hover' ? 'grid grid-cols-1 lg:grid-cols-2 divide-x divide-primary-100 !p-0 *:flex-1 *:!p-[30px] [&_p]:!m-0 col-span-2' : 'lg:flex-1'}`}
+	>
+		<p>{description}</p>
+		<ul>
+			{list.map((item: string) => <li>{item}</li>)}
+		</ul>
+	</CardBody>
+	{
+		image && (
+			<Image
+				src={image}
+				alt="Project image"
+				class={`card_image card_image--${imageType} order-1 col-span-1 lg:order-2 lg:flex-1`}
+				width={600}
+				height={400}
+			/>
+		)
+	}
+</Card>
+
+<style>
+	@reference '../../../styles/global.css';
+
+	.card_image {
+		@apply object-cover;
+	}
+	.card_image--hover {
+		@apply absolute right-0 top-0 h-full opacity-0 transition-all delay-300 hover:opacity-100;
+	}
+	.card_image--side {
+		@apply w-full;
+	}
+</style>

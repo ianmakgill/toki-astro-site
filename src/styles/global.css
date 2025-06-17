@@ -222,16 +222,13 @@ blockquote,
 .blockquote {
 	@apply leading-12 text-3xl font-light;
 }
-ul,
-ol {
-	@apply mb-12;
-}
+
 ul li,
 ol li {
-	@apply text-primary-700 dark:text-primary-50 marker:text-primary-500 dark:marker:text-primary-300 mb-2 ml-4;
+	@apply text-primary-700 dark:text-primary-50 marker:text-primary-700 dark:marker:text-primary-300 mb-2 ml-4 pl-2;
 }
 ul li {
-	@apply list-disc;
+	@apply list-['+'] marker:font-medium;
 }
 ol li {
 	@apply list-decimal;
