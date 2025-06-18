@@ -10,7 +10,7 @@ list:
     'Product filters & variant logic',
     'Mobile-first responsive system'
   ]
-featuredImage: '/collections/work/neonbyte.png'
+featuredImage: '/collections/work/atlaswear.jpg'
 ---
 
 ## Redefining Fashion-Forward E-Commerce

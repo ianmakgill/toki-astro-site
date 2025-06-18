@@ -10,7 +10,7 @@ list:
     'Product campaign landing pages',
     'Custom animated illustrations'
   ]
-featuredImage: '/collections/work/neonbyte.png'
+featuredImage: '/collections/work/bloom-agency.jpg'
 ---
 
 ## Bold Branding for a Fast-Moving SaaS Startup

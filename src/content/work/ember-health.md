@@ -11,7 +11,7 @@ list:
     'Lightweight component library in Figma'
  
   ]
-featuredImage: '/collections/work/neonbyte.png'
+featuredImage: '/collections/work/ember-health.jpg'
 ---
 
 ## Designing for Calm, Clarity, and Mental Wellness

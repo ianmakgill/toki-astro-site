@@ -9,7 +9,7 @@ list:
     'Bold layout system with intentional whitespace',
     'Animations that explain technical ideas visually'
   ]
-featuredImage: '/collections/work/neonbyte.png'
+featuredImage: '/collections/work/lunar-tech.jpg'
 ---
 
 ## Launching a Bold Presence for a Deep-Tech Innovator

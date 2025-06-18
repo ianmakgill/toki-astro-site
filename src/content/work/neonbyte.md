@@ -10,7 +10,7 @@ list:
     'Product campaign landing pages',
     'Custom animated illustrations'
   ]
-featuredImage: '/collections/work/neonbyte.png'
+featuredImage: '/collections/work/neonbyte.jpg'
 ---
 
 ## A Bold New Identity for a Bold New Generation
