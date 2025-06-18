@@ -12,16 +12,18 @@ interface Props {
 	list: string[]
 	image: string
 	imageType?: 'hover' | 'side'
+	classes?: string
+	imageClasses?: string
 }
-const { description, list, image, link, imageType = 'side' } = Astro.props
+const { description, list, image, link, imageType = 'side', classes, imageClasses } = Astro.props
 ---
 
 <Card
-	classes={`divide-x divide-primary-100 relative ${imageType === 'hover' ? '!grid !grid-cols-1 lg:!grid-cols-2 ' : 'lg:!flex-row'}`}
+	classes={`divide-x divide-primary-100 relative ${imageType === 'hover' ? '!grid !grid-cols-1 lg:!grid-cols-2 group' : 'lg:!flex-row'} ${classes}`}
 	link={link}
 >
 	<CardBody
-		classes={`order-2 lg:order-1 col-span-1 ${imageType === 'hover' ? 'grid grid-cols-1 lg:grid-cols-2 divide-x divide-primary-100 !p-0 *:flex-1 *:!p-[30px] [&_p]:!m-0 col-span-2' : 'lg:flex-1'}`}
+		classes={`order-2 lg:order-1 col-span-1 ${imageType === 'hover' ? 'grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-x divide-primary-100 !p-0 *:flex-1 *:!p-[30px] [&_p]:!m-0 col-span-2' : 'lg:flex-1'}`}
 	>
 		<p>{description}</p>
 		<ul>
@@ -33,7 +35,7 @@ const { description, list, image, link, imageType = 'side' } = Astro.props
 			<Image
 				src={image}
 				alt="Project image"
-				class={`card_image card_image--${imageType} order-1 col-span-1 lg:order-2 lg:flex-1`}
+				class={`card_image card_image--${imageType} order-1 col-span-1 lg:order-2 lg:flex-1 ${imageClasses}`}
 				width={600}
 				height={400}
 			/>
@@ -48,7 +50,7 @@ const { description, list, image, link, imageType = 'side' } = Astro.props
 		@apply object-cover;
 	}
 	.card_image--hover {
-		@apply absolute right-0 top-0 h-full opacity-0 transition-all delay-300 hover:opacity-100;
+		@apply absolute right-0 top-0 hidden h-full w-1/2 opacity-0 transition-opacity delay-300 group-hover:opacity-100 lg:block;
 	}
 	.card_image--side {
 		@apply w-full;
