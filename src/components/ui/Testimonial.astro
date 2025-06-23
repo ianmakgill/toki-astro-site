@@ -1,0 +1,69 @@
+---
+// Components
+// - UI
+import { Icon } from 'astro-icon/components'
+import Card from './cards/partials/Card.astro'
+import CardBody from './cards/partials/CardBody.astro'
+
+// Content
+// - Props
+type Props = {
+	blockquote: string
+	figcaption: string
+	classes?: string
+	quoteClasses?: string
+}
+const { blockquote, figcaption, classes, quoteClasses } = Astro.props
+---
+
+<Card classes="!bg-neutral-100 hover:!bg-white dark:hover:!bg-primary-900">
+	<CardBody classes="!p-12 !pb-[60px]">
+		<div class:list={['testimonial', { [`${classes}`]: classes }]}>
+			<div class="testimonial__container">
+				<figure class="testimonial__figure">
+					<Icon name="quotemark" class="testimonial__quote" size={60} width={60} height={60} />
+					<blockquote
+						class:list={['testimonial__blockquote', { [`${quoteClasses}`]: quoteClasses }]}
+					>
+						<p>
+							{blockquote}
+						</p>
+					</blockquote>
+					<figcaption class="testimonial__figcaption">
+						<div class="testimonial__figcaption-container">
+							<span class="testimonial__figcaption--credit">{figcaption}</span>
+						</div>
+					</figcaption>
+				</figure>
+			</div>
+		</div>
+	</CardBody>
+</Card>
+
+<style>
+	@reference '../../styles/global.css';
+	.testimonial {
+		@apply overflow-visible leading-relaxed;
+	}
+	.testimonial__quote {
+		@apply text-primary-400 dark:text-primary-400 z-0 size-8 md:size-12;
+	}
+	.testimonial__container {
+		@apply relative;
+	}
+	.testimonial__figure {
+		@apply relative z-10;
+	}
+	.testimonial__blockquote p {
+		@apply text-primary-950 dark:text-primary-50 leading-12 pb-6 text-3xl;
+	}
+	.testimonial__figcaption {
+		@apply text-primary-700 dark:text-primary-200;
+	}
+	.testimonial__figcaption-container {
+		@apply flex items-center gap-4 text-sm;
+	}
+	.testimonial__figcaption--credit {
+		@apply font-medium;
+	}
+</style>
