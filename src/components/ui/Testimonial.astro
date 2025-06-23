@@ -17,7 +17,7 @@ const { blockquote, figcaption, classes, quoteClasses } = Astro.props
 ---
 
 <Card classes="!bg-neutral-100 hover:!bg-white dark:hover:!bg-primary-900">
-	<CardBody classes="!p-12 !pb-[60px]">
+	<CardBody classes="lg:!p-12 lg:!pb-[60px]">
 		<div class:list={['testimonial', { [`${classes}`]: classes }]}>
 			<div class="testimonial__container">
 				<figure class="testimonial__figure">
@@ -43,7 +43,7 @@ const { blockquote, figcaption, classes, quoteClasses } = Astro.props
 <style>
 	@reference '../../styles/global.css';
 	.testimonial {
-		@apply overflow-visible leading-relaxed;
+		@apply w-full;
 	}
 	.testimonial__quote {
 		@apply text-primary-400 dark:text-primary-400 z-0 size-8 md:size-12;
@@ -55,7 +55,7 @@ const { blockquote, figcaption, classes, quoteClasses } = Astro.props
 		@apply relative z-10;
 	}
 	.testimonial__blockquote p {
-		@apply text-primary-950 dark:text-primary-50 leading-12 pb-6 text-3xl;
+		@apply text-primary-950 dark:text-primary-50 leading-12 pb-6 text-2xl lg:text-3xl;
 	}
 	.testimonial__figcaption {
 		@apply text-primary-700 dark:text-primary-200;
