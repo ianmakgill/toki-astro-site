@@ -5,7 +5,7 @@ import Section from '../../ui/Section.astro'
 import Row from '../../ui/Row.astro'
 import Col from '../../ui/Col.astro'
 // - UI
-import Testimonial from '../../ui/Testimonial.astro'
+import TestimonialCard from '../../ui/cards/TestimonialCard.astro'
 
 // Content
 // - Data
@@ -22,7 +22,7 @@ const { classes } = Astro.props
 		{
 			testimonialData.map((item: any) => (
 				<Col span={item.colSpan} start={item.colStart} classes="self-end">
-					<Testimonial
+					<TestimonialCard
 						blockquote={item.blockquote}
 						figcaption={item.figcaption}
 						classes={classes}
