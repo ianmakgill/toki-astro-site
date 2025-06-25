@@ -20,7 +20,7 @@ import Badge from './Badge.astro'
 // Content
 // - Props
 type Props = {
-	type?: 'none' | 'sticky'
+	type?: 'none' | 'transparent' | 'sticky'
 }
 // -- Page Metadata
 const { type = 'sticky' } = Astro.props
@@ -99,7 +99,7 @@ const savedNavActions = navActions.map((action: any) => ({
 											classes="translate-x-1 -translate-y-1"
 										/>
 									)}
-									<Icon name="plus" class="header__menu-chevron" size="sm" />
+									<Icon name="plus" class="header__menu-chevron size-sm" />
 									<Decorations type="bottom-left" size="sm" extraClasses="!hidden lg:!block" />
 								</span>
 							)}
