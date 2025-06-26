@@ -1,0 +1,91 @@
+---
+// Components
+import BlogCard from '../../ui/cards/BlogCard.astro'
+
+// Collection
+import { getCollection } from 'astro:content'
+const allBlogs = await getCollection('blog')
+const sorted = allBlogs.sort(
+	(a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
+)
+const posts = sorted.slice(0, 6) // grab as many as you want to rotate through
+
+// Settings
+const sliderId = `blog-slider-${Math.random().toString(36).slice(2, 9)}`
+const interval = 4000 // ms between slides
+const visible = 3 // how many cards to show at once
+---
+
+<div
+	class="blog-slider-container overflow- relative"
+	data-id={sliderId}
+	data-interval={interval}
+	data-visible={visible}
+>
+	<div class="blog-slider-track flex transition-transform duration-500 ease-in-out">
+		{
+			posts.map((post) => (
+				<div class="blog-slide box-border w-1/3 shrink-0 px-2">
+					<BlogCard
+						title={post.data.title}
+						image={post.data.image}
+						video={post.data.video}
+						link={`/blog/${post.id}`}
+						author={post.data.author}
+						date={new Date(post.data.pubDate).toLocaleDateString('en-US', {
+							year: 'numeric',
+							month: 'long',
+							day: 'numeric'
+						})}
+						featured={post.data.featured}
+						classes="h-full"
+					>
+						{post.data.description}
+					</BlogCard>
+				</div>
+			))
+		}
+	</div>
+</div>
+
+<style>
+	.blog-slider-container {
+		@apply w-full;
+	}
+	.blog-slider-track {
+		@apply flex;
+	}
+	.blog-slide {
+		/* each slide takes up exactly 1/3 of the container */
+		@apply w-1/3;
+	}
+</style>
+
+<script is:inline>
+	function initializeBlogSliders() {
+		document.querySelectorAll('.blog-slider-container').forEach((container) => {
+			if (container.dataset.initialized) return
+			container.dataset.initialized = 'true'
+
+			const track = container.querySelector('.blog-slider-track')
+			const slides = container.querySelectorAll('.blog-slide')
+			const total = slides.length
+			const interval = parseInt(container.dataset.interval, 10) || 4000
+			const visible = parseInt(container.dataset.visible, 10) || 3
+			let index = 0
+
+			function next() {
+				index = (index + 1) % (total - visible + 1)
+				// translate by percentage: each shift = 100% / visible
+				const shift = (index * 100) / visible
+				track.style.transform = `translateX(-${shift}%)`
+			}
+
+			setInterval(next, interval)
+		})
+	}
+
+	document.addEventListener('DOMContentLoaded', initializeBlogSliders)
+	document.addEventListener('astro:page-loaded', initializeBlogSliders)
+	document.addEventListener('astro:after-swap', initializeBlogSliders)
+</script>

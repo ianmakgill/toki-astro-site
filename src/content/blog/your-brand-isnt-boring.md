@@ -4,7 +4,7 @@ subtitle: 'Mediocre design is louder than you think — and not in a good way. H
 pubDate: 2024-07-05T05:00:00.000Z
 author: 'John Langan'
 description: 'Your brand may not be flashy, but that doesn’t mean it’s forgettable. Here’s how subtle, intentional design can help your brand stand out for the right reasons.'
-image: '/collections/blog/images/image-06.webp'
+video: '/collections/blog/videos/video-01.mp4'
 featured: true
 ---
 

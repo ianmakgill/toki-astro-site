@@ -1,0 +1,104 @@
+---
+// Blog Card
+// ------------
+// Description: The blog card component
+// Properties:
+// - Title: the title of the card
+// - Image: the main image of the card
+// - Icon: the icon of the card
+// - Link: The link to the blog post
+// - classes: extra classes
+// - Badges: the tags or categories of the blog post
+// - Author: the author of the blog post
+// - Date: the date of the blog post
+// Reference: https://wind-ui.com/components/cards/
+
+// Components
+// - UI
+import { Image } from 'astro:assets'
+import Card from './partials/Card.astro'
+import CardBody from './partials/CardBody.astro'
+
+// Content
+// - Props
+type Props = {
+	title?: string
+	image?: any
+	video?: any
+	link?: string
+	featured?: boolean
+	author?: string
+	date?: string
+	classes?: string
+}
+const { title = '', image, video, link, featured = false, classes, author, date } = Astro.props
+
+// Const function to format author name
+const formatAuthorName = (author: string): string => {
+	return author
+		.split('-')
+		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+		.join(' ')
+}
+---
+
+<Card classes={`!flex !flex-row gap-0 ${classes}`}>
+	{
+		featured && image && (
+			<Image
+				src={image}
+				alt={title}
+				width={600}
+				height={400}
+				class="max-h-[430px] w-full object-cover lg:min-w-[430px]"
+			/>
+		)
+	}
+	{
+		featured && video && (
+			<video
+				width="320"
+				height="240"
+				muted
+				autoplay
+				class="h-full max-h-[600px] w-full object-cover"
+			>
+				<source src={video} type="video/mp4" />
+			</video>
+		)
+	}
+	<CardBody>
+		<h3 class="post-title">
+			<a href={link}>{title}</a>
+		</h3>
+		{
+			author ? (
+				<h4 class="post-meta">
+					<a href={`/blog/authors/${author}`}>{formatAuthorName(author)}</a>
+					{date && ',' + ' ' + date}
+				</h4>
+			) : (
+				<h4 class="post-meta">{date}</h4>
+			)
+		}
+		<div class="post-body">
+			<slot />
+		</div>
+	</CardBody>
+</Card>
+
+<style>
+	@reference '../../../styles/global.css';
+	.post-title {
+		@apply mb-2 [&_a]:text-inherit;
+	}
+	.post-meta {
+		@apply text-primary-500 !text-sm font-light;
+	}
+	.post-badges {
+		@apply border-primary-100 dark:border-primary-800 flex gap-2 border-t px-6 py-4;
+	}
+	.post-body {
+		@apply text-primary-700 !text-base !leading-7;
+	}
+</style>

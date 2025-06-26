@@ -1,0 +1,72 @@
+---
+// Components
+// - Layout
+import Section from '../../ui/Section.astro'
+import Row from '../../ui/Row.astro'
+import Col from '../../ui/Col.astro'
+// - UI
+import BlogCard from '../../ui/cards/BlogCard.astro'
+import Button from '../../ui/Button.astro'
+import { Icon } from 'astro-icon/components'
+
+// - Collection
+import { getCollection } from 'astro:content'
+const allWorkProjects = await getCollection('blog', ({ id }) => {
+	return id
+})
+// Function to sort case studies by date
+const sortedBlogPosts = allWorkProjects.sort((a: any, b: any) => {
+	return new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
+})
+---
+
+<Section classes="!overflow-visible">
+	<Row classes="mb-[3.75rem]">
+		<Col span="6">
+			<h2>Stuff we think, and some times regret.</h2>
+			<p>
+				Tips, rants, and stories from the design side of the internet. Smart takes on branding,
+				digital, and creative work.
+			</p>
+		</Col>
+		<Col span="6" classes="self-end lg:justify-self-end">
+			<Button
+				size="lg"
+				variation="link"
+				link="/blog"
+				classes="!text-base !text-primary-950 !font-medium"
+			>
+				<Icon name="plus-bold" class="size-2" />
+				view all
+			</Button></Col
+		>
+	</Row>
+	<Row classes="!overflow-visible">
+		<Col span="12">
+			<div
+				class="relative flex w-full snap-x snap-proximity gap-6 overflow-x-auto overflow-y-hidden scroll-smooth pb-12"
+			>
+				{
+					sortedBlogPosts.slice(0, 6).map((post: any) => (
+						<BlogCard
+							title={post.data.title}
+							image={post.data.image}
+							video={post.data.video}
+							link={`/blog/${post.id}`}
+							author={post.data.author}
+							date={new Date(post.data.pubDate).toLocaleDateString('en-US', {
+								year: 'numeric',
+								month: 'long',
+								day: 'numeric'
+							})}
+							featured={post.data.featured}
+							classes="shrink-0 flex-auto snap-center w-fit max-h-[428px] max-w-[380px] first:max-w-[893px]"
+						>
+							{post.data.description}
+						</BlogCard>
+					))
+				}
+			</div>
+		</Col>
+	</Row>
+</Section>
