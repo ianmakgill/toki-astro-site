@@ -18,11 +18,13 @@ const blog = defineCollection({
 	schema: () =>
 		z.object({
 			title: z.string(),
-			subtitle: z.string(),
+			subtitle: z.string().optional(),
 			pubDate: z.date(),
 			author: z.string(),
 			description: z.string(),
-			image: z.string()
+			image: z.string().optional(),
+			video: z.string().optional(),
+			featured: z.boolean().optional()
 		})
 })
 

@@ -1,0 +1,65 @@
+---
+// Blog Page
+// ------------
+// Description: The blog page is a page that displays all the blog posts.
+
+// Components
+// - Layout
+import Layout from '../../layouts/Layout.astro'
+import Section from '../../components/ui/Section.astro'
+import Row from '../../components/ui/Row.astro'
+import Col from '../../components/ui/Col.astro'
+// - UI
+import BlogCard from '../../components/ui/cards/BlogCard.astro'
+import { getCollection } from 'astro:content'
+
+export async function getStaticPaths({ paginate }: any) {
+	const allPosts = await getCollection('blog', ({ id }) => {
+		return id
+	})
+	// Generate pages from our array of blog, with 6 to a page
+	return paginate(allPosts, { pageSize: 8 })
+}
+// All paginated data is passed on the "page" prop
+const { page } = Astro.props as any
+
+// Content
+// - SEO
+const SEO = {
+	title: 'Toki | Work Projects',
+	description:
+		"Explore Toki's latest work projects designed to enhance productivity, ensure top-notch security, and integrate seamlessly with your favorite tools. Join thousands of satisfied users and transform your workflow with Toki today!"
+}
+// Function to sort case studies by date
+const sortedBlogPosts = page.data.sort((a: any, b: any) => {
+	return new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
+})
+---
+
+<Layout title={SEO.title} description={SEO.description}>
+	<Section>
+		<Row>
+			{
+				sortedBlogPosts.map((post: any) => (
+					<Col span="4">
+						<BlogCard
+							title={post.data.title}
+							image={post.data.image}
+							video={post.data.video}
+							link={`/blog/${post.id}`}
+							date={new Date(post.data.pubDate).toLocaleDateString('en-US', {
+								year: 'numeric',
+								month: 'long',
+								day: 'numeric'
+							})}
+							author={post.data.author}
+							classes="h-full"
+						>
+							{post.data.description}
+						</BlogCard>
+					</Col>
+				))
+			}
+		</Row>
+	</Section>
+</Layout>
