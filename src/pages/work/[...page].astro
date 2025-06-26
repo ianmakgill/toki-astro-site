@@ -9,6 +9,10 @@ import Layout from '../../layouts/Layout.astro'
 import Section from '../../components/ui/Section.astro'
 import Row from '../../components/ui/Row.astro'
 import Col from '../../components/ui/Col.astro'
+// - Blocks
+import Hero from '../../components/blocks/hero/BasicHeroCTA.astro'
+import Testimonials from '../../components/blocks/testimonials/TestimonialsBasic.astro'
+import BrandSlider from '../../components/blocks/slider/BrandSlider.astro'
 // - UI
 import { getCollection } from 'astro:content'
 
@@ -38,6 +42,10 @@ const sortedWorkProjects = page.data.sort((a: any, b: any) => {
 ---
 
 <Layout title={SEO.title} description={SEO.description} navigation="sticky">
+	<Hero
+		title="Work we did and nailed."
+		text="From bold beginnings to finished builds — here’s what happens when design, dev, and caffeine align."
+	/>
 	<Section stickyCol classes="!overflow-visible">
 		{
 			sortedWorkProjects.map((post: any) => (
@@ -63,4 +71,9 @@ const sortedWorkProjects = page.data.sort((a: any, b: any) => {
 			))
 		}
 	</Section>
+	<Testimonials />
+	<BrandSlider
+		title="Brands we’ve teamed up with"
+		text="From future unicorns to up-and-coming legends, we work with brands that aren't afraid to make noise."
+	/>
 </Layout>

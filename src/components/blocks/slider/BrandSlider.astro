@@ -32,9 +32,26 @@ const group02 = [logo04, logo05]
 const group03 = [logo06, logo07, logo08]
 const group04 = [logo09, logo10, logo11]
 const group05 = [logo12, logo13]
+
+// - Props
+type Props = {
+	title?: string
+	text?: string
+}
+const { title = '', text = '' } = Astro.props
 ---
 
 <Section>
+	{
+		title && (
+			<Row classes="mb-[3.75rem]">
+				<Col span="6">
+					<h2>{title}</h2>
+					<p>{text}</p>
+				</Col>
+			</Row>
+		)
+	}
 	<Row flex classes="justify-center gap-[1.875rem] flex-col lg:flex-row">
 		<Col classes="w-full flex-1">
 			<Card>

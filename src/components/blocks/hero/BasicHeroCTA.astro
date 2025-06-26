@@ -6,19 +6,24 @@ import Row from '../../ui/Row.astro'
 import Col from '../../ui/Col.astro'
 // - UI
 import BasicCard from '../../ui/cards/BasicCard.astro'
+
+// Content
+// - Props
+type Props = {
+	title?: string
+	text?: string
+}
+const { title = '', text = '' } = Astro.props
 ---
 
 <Section classes="lg:!py-40">
 	<Row>
 		<Col span="6">
-			<h1 class="mb-6">We make things that click</h1>
+			<h1 class="mb-6">{title}</h1>
 		</Col>
 		<Col span="6" classes="relative self-end">
 			<BasicCard decoration="all">
-				<p class="text-lead">
-					Toki is a creative studio helping brands find their voice, shape their presence, and make
-					things people remember.
-				</p>
+				<p class="text-lead">{text}</p>
 			</BasicCard>
 		</Col>
 	</Row>
