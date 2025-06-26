@@ -1,0 +1,80 @@
+---
+// Components
+// - UI
+import { Image } from 'astro:assets'
+import Card from './partials/Card.astro'
+import CardBody from './partials/CardBody.astro'
+
+// Content
+// - Props
+type Props = {
+	title?: string
+	image?: any
+	video?: any
+	link?: string
+	featured?: boolean
+	author?: string
+	date?: string
+	classes?: string
+}
+const { title = '', image, video, link, featured = false, classes, author, date } = Astro.props
+---
+
+<div class="flex flex-col gap-[30px]">
+	{
+		image && (
+			<Card>
+				<Image
+					src={image}
+					alt={title}
+					width={470}
+					height={600}
+					class="max-h-[600px] w-full object-cover"
+				/>
+			</Card>
+		)
+	}
+	{
+		video && (
+			<Card>
+				<video width="470" height="600" muted autoplay class="max-h-[600px] w-full object-cover">
+					<source src={video} type="video/mp4" />
+				</video>
+			</Card>
+		)
+	}
+
+	<Card>
+		<CardBody>
+			<h3 class="post-title">
+				<a href={link}>{title}</a>
+			</h3>
+			{
+				author ? (
+					<h4 class="post-meta">
+						<a href={`/blog/authors/${author}`}>{author}</a>
+						{date && ',' + ' ' + date}
+					</h4>
+				) : (
+					<h4 class="post-meta">{date}</h4>
+				)
+			}
+		</CardBody>
+	</Card>
+</div>
+
+<style>
+	@reference '../../../styles/global.css';
+	.post-title {
+		@apply mb-2 [&_a]:text-inherit;
+	}
+	.post-meta {
+		@apply text-primary-500 !text-sm font-light;
+	}
+	.post-badges {
+		@apply border-primary-100 dark:border-primary-800 flex gap-2 border-t px-6 py-4;
+	}
+	.post-body {
+		@apply text-primary-700 !text-base !leading-7;
+	}
+</style>

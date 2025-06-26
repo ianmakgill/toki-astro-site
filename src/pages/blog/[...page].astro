@@ -9,8 +9,10 @@ import Layout from '../../layouts/Layout.astro'
 import Section from '../../components/ui/Section.astro'
 import Row from '../../components/ui/Row.astro'
 import Col from '../../components/ui/Col.astro'
+// - Blocks
+import Hero from '../../components/blocks/hero/BasicHeroCTA.astro'
 // - UI
-import BlogCard from '../../components/ui/cards/BlogCard.astro'
+import BlogCard from '../../components/ui/cards/BlogFloatingCard.astro'
 import { getCollection } from 'astro:content'
 
 export async function getStaticPaths({ paginate }: any) {
@@ -18,7 +20,7 @@ export async function getStaticPaths({ paginate }: any) {
 		return id
 	})
 	// Generate pages from our array of blog, with 6 to a page
-	return paginate(allPosts, { pageSize: 8 })
+	return paginate(allPosts, { pageSize: 6 })
 }
 // All paginated data is passed on the "page" prop
 const { page } = Astro.props as any
@@ -37,6 +39,10 @@ const sortedBlogPosts = page.data.sort((a: any, b: any) => {
 ---
 
 <Layout title={SEO.title} description={SEO.description}>
+	<Hero
+		title="What we’re thinking about."
+		text="Notes from the studio on work, process, and creative problem-solving. No fluff, just ideas we wanted to share."
+	/>
 	<Section>
 		<Row>
 			{
