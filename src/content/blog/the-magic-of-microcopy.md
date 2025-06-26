@@ -3,7 +3,7 @@ title: 'The Magic of Microcopy'
 pubDate: 2024-06-26T05:00:00.000Z
 author: 'Ayesha Khan'
 description: 'Microcopy is more than just helper text — it is your brands voice at its most precise. Here is why the little words make a big difference.'
-image: '/images/blog/9.jpg'
+image: '/collections/blog/images/image-05.webp'
 ---
 
 ## Every Word Counts

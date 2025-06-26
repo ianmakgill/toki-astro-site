@@ -3,7 +3,7 @@ title: 'Why Good Design Should Feel Invisible'
 pubDate: 2024-07-04T05:00:00.000Z
 author: 'Nina Ocampo'
 description: 'Design shouldn’t demand attention — it should guide it. Here’s why the best design often goes unnoticed.'
-image: '/images/blog/1.jpg'
+video: '/collections/blog/videos/video-01.mp4'
 ---
 
 ## Design That Serves, Not Shouts

@@ -3,7 +3,7 @@ title: 'Brands Are Built in Motion'
 pubDate: 2024-06-25T05:00:00.000Z
 author: 'Mateo Flores'
 description: 'Static logos are dead. In 2024, your brand needs to move. Here is how motion design makes modern brands feel alive.'
-image: '/images/blog/10.jpg'
+video: '/collections/blog/videos/video-03.mp4'
 ---
 
 ## Static Is Forgettable
