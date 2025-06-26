@@ -5,16 +5,24 @@
 <!-- Load the Kursor script -->
 <script src="https://cdn.jsdelivr.net/npm/kursor" is:inline></script>
 <script is:inline>
-	// Optionally disable on touch devices
-	if (!('ontouchstart' in window)) {
-		new kursor({
-			type: 4,
-			color: '#ff5500',
-
-			el: '.animate-cursor'
-		})
+	function initializeCursor() {
+		// Only initialize if not on a touch device
+		if (!('ontouchstart' in window)) {
+			new kursor({
+				type: 4,
+				color: '#ff5500',
+				el: '.animate-cursor'
+			})
+		}
 	}
+
+	// Run on initial page load
+	document.addEventListener('DOMContentLoaded', initializeCursor)
+	// Re-run on Astro client-side navigation
+	document.addEventListener('astro:page-loaded', initializeCursor)
+	document.addEventListener('astro:after-swap', initializeCursor)
 </script>
+
 <style is:inline>
 	.notCursor {
 		cursor: none;
