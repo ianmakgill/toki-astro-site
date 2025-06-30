@@ -5,9 +5,10 @@ import Section from '../../ui/Section.astro'
 import Row from '../../ui/Row.astro'
 import Col from '../../ui/Col.astro'
 // - UI
-import WorkCard from '../../ui/cards/WorkCard.astro'
+import Card from '../../ui/cards/MultipurposeCard.astro'
 import Button from '../../ui/Button.astro'
 import { Icon } from 'astro-icon/components'
+import { Image } from 'astro:assets'
 
 // - Collection
 import { getCollection } from 'astro:content'
@@ -30,12 +31,7 @@ const sortedWorkProjects = allWorkProjects.sort((a: any, b: any) => {
 			</p>
 		</Col>
 		<Col span="6" classes="self-end lg:justify-self-end">
-			<Button
-				size="lg"
-				variation="link"
-				link="/work"
-				classes="!text-base !text-neutral-950 !font-medium"
-			>
+			<Button size="lg" variation="link" link="/work" classes="!text-base !font-medium">
 				<Icon name="plus-bold" class="size-2" />
 				view all
 			</Button></Col
@@ -45,22 +41,44 @@ const sortedWorkProjects = allWorkProjects.sort((a: any, b: any) => {
 		sortedWorkProjects.slice(0, 5).map((post: any) => (
 			<Row classes="mb-12">
 				<Col span="3" classes="h-full">
-					<div class="mb- sticky top-32">
+					<div class="sticky top-32">
 						<a href={`/work/${post.id}`} class="h3 mb-2 !text-3xl lg:!text-5xl">
 							{post.data.title}
 						</a>
 					</div>
 				</Col>
 				<Col span="9">
-					<WorkCard
-						description={post.data.description}
-						list={post.data.list}
-						image={post.data.featuredImage}
+					<Card
 						link={`/work/${post.id}`}
-						imageType="hover"
-					/>
+						cardBodyClasses="order-2 text-neutral-700 lg:order-1 col-span-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-x divide-neutral-100 !p-0 *:flex-1 *:!p-[30px] [&_p]:!m-0 col-span-2"
+						classes="divide-x divide-neutral-100 min-h-[15rem] relative !grid !grid-cols-1 lg:!grid-cols-2 group"
+					>
+						<p>{post.data.description}</p>
+						<ul>
+							{post.data.list.map((item: string) => (
+								<li>{item}</li>
+							))}
+						</ul>
+						{post.data.featuredImage && (
+							<Image
+								src={post.data.featuredImage}
+								alt="Project image"
+								class="project-card__image"
+								width={600}
+								height={400}
+								slot="bottom"
+							/>
+						)}
+					</Card>
 				</Col>
 			</Row>
 		))
 	}
 </Section>
+
+<style>
+	@reference '../../../styles/global.css';
+	.project-card__image {
+		@apply absolute right-0 top-0 order-1 col-span-1 hidden h-full w-1/2 object-cover opacity-0 transition-opacity delay-300 group-hover:opacity-100 lg:order-2 lg:block lg:flex-1;
+	}
+</style>
