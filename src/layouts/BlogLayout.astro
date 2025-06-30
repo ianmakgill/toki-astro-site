@@ -19,9 +19,23 @@ import { Image } from 'astro:assets'
 				<h1>{frontmatter.title}</h1>
 				<p>{frontmatter.subtitle}</p>
 			</Col>
-			<Col span="6">
-				<Image src={frontmatter.image} alt={frontmatter.title} width={600} height={400} />
-			</Col>
+
+			{
+				frontmatter.image && (
+					<Col span="6">
+						<Image src={frontmatter.image} alt={frontmatter.title} width={600} height={400} />
+					</Col>
+				)
+			}
+			{
+				frontmatter.video && (
+					<Col span="6">
+						<video autoplay muted class="max-h-[400px] w-full object-cover">
+							<source src={frontmatter.video} type="video/mp4" />
+						</video>
+					</Col>
+				)
+			}
 		</Row>
 	</Section>
 	<Section>
