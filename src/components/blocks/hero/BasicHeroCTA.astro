@@ -21,8 +21,8 @@ const { title = '', text = '' } = Astro.props
 		<Col span="6">
 			<h1 class="mb-6">{title}</h1>
 		</Col>
-		<Col span="6" classes="relative self-end">
-			<BasicCard decoration="all">
+		<Col span="6" classes="self-end">
+			<BasicCard decoration="all" style="transparent">
 				<p class="text-lead">{text}</p>
 			</BasicCard>
 		</Col>

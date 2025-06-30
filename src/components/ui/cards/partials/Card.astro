@@ -4,6 +4,7 @@
 // Description: the basic card foundation. Contains the background, shadow and border radius
 // Properties:
 // - link: will allow the whole card to be linkable
+// - style: Normal or transparent (refers to the card background)
 // - classes: extra classes
 
 // Props
@@ -13,19 +14,23 @@ type Props = {
 	decoration?: string
 	link?: string
 	classes?: string
+	style?: 'normal' | 'transparent'
 }
 
-const { decoration = 'all', link, classes } = Astro.props
+const { decoration = 'all', link, classes, style = 'normal' } = Astro.props
 ---
 
 {
 	link ? (
-		<a href={link} class:list={['card', { [`${classes}`]: classes }]}>
+		<a
+			href={link}
+			class:list={['card', { [`${classes}`]: classes }, { [`card--${style}`]: style }]}
+		>
 			<slot />
 			{decoration !== 'none' && <Decorations type={decoration} />}
 		</a>
 	) : (
-		<div class:list={['card', { [`${classes}`]: classes }]}>
+		<div class:list={['card', { [`${classes}`]: classes }, { [`card--${style}`]: style }]}>
 			<slot />
 			{decoration !== 'none' && <Decorations type={decoration} />}
 		</div>
@@ -36,5 +41,8 @@ const { decoration = 'all', link, classes } = Astro.props
 	@reference '../../../../styles/global.css';
 	.card {
 		@apply relative flex flex-col border border-neutral-100 bg-white transition-colors delay-300 dark:border-neutral-800 dark:bg-neutral-900;
+	}
+	.card--transparent {
+		@apply bg-white/20 dark:bg-neutral-900/20;
 	}
 </style>

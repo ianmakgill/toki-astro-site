@@ -9,7 +9,7 @@
 // - Image: the main image of the card
 // - Icon: the icon of the card
 // - Link: If provided, the card will be a link
-// - Type: Image-top or Image-bottom (refers to the image position)
+// - Style: Normal or transparent (refers to the card background)
 // - classes: extra classes
 // Reference: https://wind-ui.com/components/cards/
 
@@ -26,24 +26,22 @@ type Props = {
 	subtitle?: string
 	image?: any
 	link?: string
-	type?: 'image-top' | 'image-bottom'
+	style?: 'normal' | 'transparent'
 	classes?: string
 }
-const { title = '', subtitle, image, link, type, classes, decoration = 'all' } = Astro.props
+const {
+	title = '',
+	subtitle,
+	image,
+	link,
+	style = 'normal',
+	classes,
+	decoration = 'all'
+} = Astro.props
 ---
 
-<Card classes={classes} link={link} decoration={decoration}>
-	{
-		image && (
-			<Image
-				src={image}
-				alt={title}
-				class={type === 'image-bottom' ? 'order-2' : ''}
-				width={600}
-				height={400}
-			/>
-		)
-	}
+<Card classes={classes} link={link} decoration={decoration} style={style}>
+	{image && <Image src={image} alt={title} width={600} height={400} />}
 	<CardBody>
 		{title && <h3 class="card__title">{title}</h3>}
 		{subtitle && <p class="card__subtitle">{subtitle}</p>}
