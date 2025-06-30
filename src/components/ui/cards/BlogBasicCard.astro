@@ -42,7 +42,7 @@ const formatAuthorName = (author: string): string => {
 				alt={title}
 				width={600}
 				height={400}
-				class="h-full max-h-[430px] w-full object-cover lg:min-w-[430px]"
+				class="h-full max-h-[430px] w-full object-cover lg:max-h-full lg:min-w-[430px]"
 			/>
 		)
 	}
@@ -53,7 +53,7 @@ const formatAuthorName = (author: string): string => {
 				height="240"
 				muted
 				autoplay
-				class="h-full max-h-[200px] w-full object-cover"
+				class="h-full max-h-[200px] w-full object-cover lg:max-h-full"
 			>
 				<source src={video} type="video/mp4" />
 			</video>
