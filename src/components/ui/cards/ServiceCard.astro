@@ -26,6 +26,7 @@ type Props = {
 	subtitle?: string
 	image?: any
 	link?: string
+	imageHeight?: string
 	classes?: string
 }
 const {
@@ -33,18 +34,21 @@ const {
 	subtitle,
 	image,
 	link,
+	imageHeight = '400px',
 	classes,
 	decoration = 'top-left bottom-right'
 } = Astro.props
 ---
 
 <Card classes={classes} link={link} decoration={decoration}>
-	{image && <Image src={image} alt={title} class="card__image" width={600} height={400} />}
 	<CardBody>
 		{title && <h3 class="card__title">{title}</h3>}
 		{subtitle && <p class="card__subtitle">{subtitle}</p>}
 		<slot />
 	</CardBody>
+	<div class="card__image-container" style={{ height: imageHeight }}>
+		{image && <Image src={image} alt={title} class="card__image" width={600} height={400} />}
+	</div>
 </Card>
 <style>
 	@reference '../../../styles/global.css';
@@ -52,8 +56,11 @@ const {
 	.card__title {
 		@apply relative z-[1] text-3xl font-medium leading-9;
 	}
+	.card__image-container {
+		@apply relative overflow-hidden;
+	}
 	.card__image {
-		@apply absolute bottom-0 left-0 z-0;
+		@apply absolute left-0 top-0 z-0;
 	}
 	.card__subtitle {
 		@apply relative z-[1] leading-7;
