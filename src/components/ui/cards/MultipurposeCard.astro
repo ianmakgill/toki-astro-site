@@ -1,0 +1,51 @@
+---
+// Multipurpose Card
+// ------------
+// Description: The Multipurpose Card component
+// Reference: https://wind-ui.com/components/cards/
+
+// Components
+// - UI
+import Card from './partials/Card.astro'
+import CardBody from './partials/CardBody.astro'
+
+// Props
+type Props = {
+	decoration?: string
+	title?: string
+	subtitle?: string
+	link?: string
+	style?: 'normal' | 'transparent'
+	cardBodyClasses?: string
+	classes?: string
+}
+const {
+	title = '',
+	subtitle,
+	link,
+	style = 'normal',
+	classes,
+	decoration = 'all',
+	cardBodyClasses
+} = Astro.props
+---
+
+<Card classes={classes} link={link} decoration={decoration} style={style}>
+	<slot name="top" />
+	<CardBody classes={cardBodyClasses}>
+		{title && <h3 class="card__title">{title}</h3>}
+		{subtitle && <p class="card__subtitle">{subtitle}</p>}
+		<slot />
+	</CardBody>
+	<slot name="bottom" />
+</Card>
+<style>
+	@reference '../../../styles/global.css';
+
+	.card__title {
+		@apply text-3xl font-medium leading-9;
+	}
+	.card__subtitle {
+		@apply leading-6 text-neutral-700 dark:text-neutral-200;
+	}
+</style>
