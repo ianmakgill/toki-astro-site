@@ -8,6 +8,9 @@ import Col from '../../ui/Col.astro'
 import ServiceCard from '../../ui/cards/ServiceCard.astro'
 // - Assets
 import service01 from '../../../assets/services/service-01.webp'
+import service02 from '../../../assets/services/service-02.webp'
+import service03 from '../../../assets/services/service-03.webp'
+import service04 from '../../../assets/services/service-04.webp'
 ---
 
 <Section>
@@ -23,39 +26,39 @@ import service01 from '../../../assets/services/service-01.webp'
 	<Row>
 		<Col span="4">
 			<ServiceCard
+				link="/services"
 				image={service01}
 				title="Design That Flows"
 				subtitle="Good design should feel invisible. We craft user experiences that just make sense and look awesome — no extra thinking required. From intuitive flows to pixel-perfect interactions, we make sure every tap, click, and scroll feels effortless."
 				imageHeight="480px"
+				classes="h-full lg:[&_div]:first:!h-full lg:[&_div]:nth-2:!h-full"
 			/>
 		</Col>
 		<Col span="8" classes="flex flex-col gap-[1.875rem]">
 			<div class="flex flex-col gap-[1.875rem] lg:flex-row">
-				<!-- <BasicCard
+				<ServiceCard
+					link="/services"
+					image={service02}
 					title="Brands That Stick."
 					subtitle="Logos, colors, type — we craft the DNA of your brand so it shows up sharp, scroll-stopping, and unmistakably you."
-					image={feature02}
+					imageHeight="200px"
+				/>
+				<ServiceCard
 					link="/services"
-					type="image-bottom"
-					classes="flex-1 lg:[&_img]:absolute [&_img]:bottom-0 [&_img]:w-full [&_img]:z-0 [&>div]:z-10 h-full justify-between lg:pb-[12.5rem]"
-				/> -->
-				<!-- <BasicCard
+					image={service03}
 					title="Code That Behaves."
 					subtitle="From quick-launch sites to fully custom builds, we make sure what you see is what actually works."
-					image={feature03}
-					link="/services"
-					type="image-bottom"
-					classes="flex-1 lg:[&_img]:absolute [&_img]:bottom-0 [&_img]:w-full [&_img]:z-0 [&>div]:z-10 h-full justify-between lg:pb-[12.5rem]"
-				/> -->
+					imageHeight="200px"
+				/>
 			</div>
-			<!-- <BasicCard
+			<ServiceCard
+				link="/services"
+				image={service04}
 				title="Motion That Moves You."
 				subtitle="Animation brings brands to life — literally. We use motion to grab attention, tell stories, and make every experience feel like magic."
-				image={feature04}
-				link="/services"
-				type="image-bottom"
-				classes=" lg:[&_img]:absolute [&_img]:bottom-0 [&_img]:w-full [&_img]:z-0 [&>div]:z-10 [&>div]:max-w-[22.5rem] h-full justify-between lg:pb-[12.5rem]"
-			/> -->
+				imageHeight="280px"
+				classes="lg:[&_div]:first:max-w-[26.5rem]"
+			/>
 		</Col>
 	</Row>
 </Section>
