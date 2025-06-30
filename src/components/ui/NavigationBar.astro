@@ -52,6 +52,7 @@ const savedNavActions = navActions.map((action: any) => ({
 				<img src={logo.src} alt={logo.alt} width="60" height="60" class="block dark:hidden" />
 				<img src={logo.srcDark} alt={logo.alt} width="60" height="60" class="hidden dark:block" />
 				{logo.text && <span>{logo.text}</span>}
+				<Decorations type="bottom-right" size="sm" />
 			</a>
 
 			{/* Menu toggle */}
@@ -181,7 +182,7 @@ const savedNavActions = navActions.map((action: any) => ({
 		@apply container relative mx-auto max-w-full px-0;
 	}
 	.header__logo {
-		@apply font-headings focus:outline-hidden bg-size-[200px] flex items-center gap-2 whitespace-nowrap border-r border-neutral-100 bg-[#ffffff] bg-[url('/bgs/light.webp')] p-3 text-2xl font-black tracking-wider lg:p-5 dark:border-neutral-800 dark:bg-neutral-900 dark:bg-[url('/bgs/dark.webp')];
+		@apply font-headings focus:outline-hidden bg-size-[200px] relative flex items-center gap-2 whitespace-nowrap border-r border-neutral-100 bg-[#ffffff] bg-[url('/bgs/light.webp')] p-3 text-2xl font-black tracking-wider lg:p-5 dark:border-neutral-800 dark:bg-neutral-900 dark:bg-[url('/bgs/dark.webp')];
 	}
 	.header__nav {
 		@apply flex h-[5.5rem] items-stretch justify-between font-medium lg:h-[6.25rem];
