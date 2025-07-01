@@ -23,25 +23,27 @@ const { title = '', image, video, link, classes, author, date } = Astro.props
 	{
 		image && (
 			<Card>
-				<Image
-					src={image}
-					alt={title}
-					width={470}
-					height={600}
-					class="max-h-[600px] w-full object-cover"
-				/>
+				<Image src={image} alt={title} width={470} height={600} class="card-media" />
 			</Card>
 		)
 	}
 	{
 		video && (
 			<Card>
-				<video width="470" height="600" muted autoplay class="max-h-[600px] w-full object-cover">
+				<video width="470" height="600" muted autoplay class="card-media video-in-viewport">
 					<source src={video} type="video/mp4" />
 				</video>
 			</Card>
 		)
 	}
 
-	<MultipurposeCard title={title} subtitle={`${author}, ${date}`} link={link} />
+	<MultipurposeCard title={title} subtitle={`${author}, ${date}`} link={link} classes="h-full" />
 </div>
+
+<style>
+	@reference '../../../styles/global.css';
+
+	.card-media {
+		@apply h-full max-h-[600px] w-full object-cover lg:min-h-[600px];
+	}
+</style>

@@ -30,7 +30,7 @@ import { Image } from 'astro:assets'
 			{
 				frontmatter.video && (
 					<Col span="6">
-						<video autoplay muted class="max-h-[400px] w-full object-cover">
+						<video autoplay muted class="video-in-viewport max-h-[400px] w-full object-cover">
 							<source src={frontmatter.video} type="video/mp4" />
 						</video>
 					</Col>

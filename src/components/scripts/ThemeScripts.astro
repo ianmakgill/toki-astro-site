@@ -231,3 +231,40 @@
 		initializeObserver()
 	})
 </script>
+
+<!-- Video -->
+<script>
+	function initializeObserver() {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					const video = entry.target
+					if (!(video instanceof HTMLVideoElement)) return
+
+					if (entry.isIntersecting) {
+						video.play().catch(() => {})
+					} else {
+						video.pause()
+					}
+				})
+			},
+			{ threshold: 0.5 }
+		)
+
+		document.querySelectorAll('.video-in-viewport').forEach((el) => {
+			if (el instanceof HTMLVideoElement) {
+				observer.observe(el)
+			}
+		})
+	}
+
+	document.addEventListener('DOMContentLoaded', () => {
+		initializeObserver()
+	})
+	document.addEventListener('astro:page-load', () => {
+		initializeObserver()
+	})
+	document.addEventListener('astro:after-swap', () => {
+		initializeObserver()
+	})
+</script>

@@ -45,7 +45,7 @@ const sortedBlogPosts = allWorkProjects.sort((a: any, b: any) => {
 	<Row classes="!overflow-visible">
 		<Col span="12">
 			<div
-				class="relative flex w-full snap-x snap-proximity gap-6 overflow-x-auto overflow-y-hidden scroll-smooth pb-12"
+				class="relative flex w-full snap-x snap-proximity gap-6 overflow-x-auto overflow-y-hidden scroll-smooth p-4 pb-12"
 			>
 				{
 					sortedBlogPosts.slice(0, 6).map((post: any) => (
@@ -79,7 +79,7 @@ const sortedBlogPosts = allWorkProjects.sort((a: any, b: any) => {
 									height="240"
 									muted
 									autoplay
-									class="h-full max-h-[200px] w-full object-cover lg:max-h-full"
+									class="video-in-viewport h-full max-h-[200px] w-full object-cover lg:max-h-full"
 									slot="top"
 								>
 									<source src={post.data.video} type="video/mp4" />

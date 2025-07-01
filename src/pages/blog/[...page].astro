@@ -10,20 +10,15 @@ import Section from '../../components/ui/Section.astro'
 import Row from '../../components/ui/Row.astro'
 import Col from '../../components/ui/Col.astro'
 // - Blocks
-import Hero from '../../components/blocks/hero/BasicHeroCTA.astro'
-// - UI
 import BlogCard from '../../components/ui/cards/BlogFloatingCard.astro'
+import Hero from '../../components/blocks/hero/BasicHeroCTA.astro'
 // - Collection
 import { getCollection } from 'astro:content'
 
 export async function getStaticPaths({ paginate }: any) {
-	const allPosts = await getCollection('blog', ({ id }) => {
-		return id
-	})
-	// Generate pages from our array of blog, with 6 to a page
-	return paginate(allPosts, { pageSize: 6 })
+	const allPosts = await getCollection('blog', ({ id }) => id)
+	return paginate(allPosts, { pageSize: 12 })
 }
-// All paginated data is passed on the "page" prop
 const { page } = Astro.props as any
 
 // Content
@@ -31,12 +26,16 @@ const { page } = Astro.props as any
 const SEO = {
 	title: 'Toki | Work Projects',
 	description:
-		"Explore Toki's latest work projects designed to enhance productivity, ensure top-notch security, and integrate seamlessly with your favorite tools. Join thousands of satisfied users and transform your workflow with Toki today!"
+		"Explore Toki's latest work projects designed to enhance productivity, ensure top-notch security, and integrate seamlessly with your favorite tools."
 }
-// Function to sort case studies by date
+
+// Sort blog posts by publication date (newest first)
 const sortedBlogPosts = page.data.sort((a: any, b: any) => {
 	return new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
 })
+
+// Define the grid column pattern (repeats every 6 posts)
+const columnMap = ['1', '3', '1', '2', '2', '3']
 ---
 
 <Layout title={SEO.title} description={SEO.description}>
@@ -45,27 +44,31 @@ const sortedBlogPosts = page.data.sort((a: any, b: any) => {
 		text="Notes from the studio on work, process, and creative problem-solving. No fluff, just ideas we wanted to share."
 	/>
 	<Section>
-		<Row>
+		<Row classes="!grid-cols-3 !gap-y-[60px]">
 			{
-				sortedBlogPosts.map((post: any) => (
-					<Col span="4">
-						<BlogCard
-							title={post.data.title}
-							image={post.data.image}
-							video={post.data.video}
-							link={`/blog/${post.id}`}
-							date={new Date(post.data.pubDate).toLocaleDateString('en-US', {
-								year: 'numeric',
-								month: 'long',
-								day: 'numeric'
-							})}
-							author={post.data.author}
-							classes="h-full"
-						>
-							{post.data.description}
-						</BlogCard>
-					</Col>
-				))
+				sortedBlogPosts.map((post: any, index: number) => {
+					const gridColumn = columnMap[index % columnMap.length]
+
+					return (
+						<Col span="1" start={gridColumn}>
+							<BlogCard
+								title={post.data.title}
+								image={post.data.image}
+								video={post.data.video}
+								link={`/blog/${post.id}`}
+								date={new Date(post.data.pubDate).toLocaleDateString('en-US', {
+									year: 'numeric',
+									month: 'long',
+									day: 'numeric'
+								})}
+								author={post.data.author}
+								classes="h-full"
+							>
+								{post.data.description}
+							</BlogCard>
+						</Col>
+					)
+				})
 			}
 		</Row>
 	</Section>
