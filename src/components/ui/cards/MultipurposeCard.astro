@@ -14,6 +14,7 @@ type Props = {
 	decoration?: string
 	title?: string
 	subtitle?: string
+	description?: string
 	link?: string
 	style?: 'normal' | 'transparent'
 	cardBodyClasses?: string
@@ -22,6 +23,7 @@ type Props = {
 const {
 	title = '',
 	subtitle,
+	description,
 	link,
 	style = 'normal',
 	classes,
@@ -33,8 +35,15 @@ const {
 <Card classes={classes} link={link} decoration={decoration} style={style}>
 	<slot name="top" />
 	<CardBody classes={cardBodyClasses}>
-		{title && <h3 class="card__title">{title}</h3>}
-		{subtitle && <p class="card__subtitle">{subtitle}</p>}
+		{
+			title && (
+				<div class="card__header">
+					<h3 class="card__header-title">{title}</h3>
+					{subtitle && <h4 class="card__header-subtitle">{subtitle}</h4>}
+				</div>
+			)
+		}
+		{description && <p class="card__description">{description}</p>}
 		<slot />
 	</CardBody>
 	<slot name="bottom" />
@@ -42,10 +51,16 @@ const {
 <style>
 	@reference '../../../styles/global.css';
 
-	.card__title {
-		@apply text-3xl font-medium leading-9;
+	.card__header {
+		@apply mb-6 flex flex-col gap-2 last:mb-0;
 	}
-	.card__subtitle {
-		@apply leading-6 text-neutral-700 dark:text-neutral-200;
+	.card__header-title {
+		@apply relative mb-0 text-3xl font-medium leading-9;
+	}
+	.card__header-subtitle {
+		@apply !text-sm font-light text-neutral-500;
+	}
+	.card__description {
+		@apply relative leading-6 text-neutral-700 dark:text-neutral-200;
 	}
 </style>

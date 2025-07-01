@@ -3,7 +3,7 @@
 // - UI
 import { Image } from 'astro:assets'
 import Card from './partials/Card.astro'
-import CardBody from './partials/CardBody.astro'
+import MultipurposeCard from './MultipurposeCard.astro'
 
 // Content
 // - Props
@@ -12,15 +12,14 @@ type Props = {
 	image?: any
 	video?: any
 	link?: string
-	featured?: boolean
 	author?: string
 	date?: string
 	classes?: string
 }
-const { title = '', image, video, link, featured = false, classes, author, date } = Astro.props
+const { title = '', image, video, link, classes, author, date } = Astro.props
 ---
 
-<div class="flex flex-col gap-[30px]">
+<div class={`flex flex-col gap-[30px] ${classes}`}>
 	{
 		image && (
 			<Card>
@@ -44,37 +43,5 @@ const { title = '', image, video, link, featured = false, classes, author, date 
 		)
 	}
 
-	<Card>
-		<CardBody>
-			<h3 class="post-title">
-				<a href={link}>{title}</a>
-			</h3>
-			{
-				author ? (
-					<h4 class="post-meta">
-						<a href={`/blog/authors/${author}`}>{author}</a>
-						{date && ',' + ' ' + date}
-					</h4>
-				) : (
-					<h4 class="post-meta">{date}</h4>
-				)
-			}
-		</CardBody>
-	</Card>
+	<MultipurposeCard title={title} subtitle={`${author}, ${date}`} link={link} />
 </div>
-
-<style>
-	@reference '../../../styles/global.css';
-	.post-title {
-		@apply mb-2 [&_a]:text-inherit;
-	}
-	.post-meta {
-		@apply !text-sm font-light text-neutral-500;
-	}
-	.post-badges {
-		@apply flex gap-2 border-t border-neutral-100 px-6 py-4 dark:border-neutral-800;
-	}
-	.post-body {
-		@apply !text-base !leading-7 text-neutral-700;
-	}
-</style>
