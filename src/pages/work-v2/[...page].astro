@@ -1,0 +1,107 @@
+---
+// Blog Page
+// ------------
+// Description: The blog page is a page that displays all the blog posts.
+
+// Components
+// - Layout
+import Layout from '../../layouts/Layout.astro'
+import Section from '../../components/ui/Section.astro'
+import Row from '../../components/ui/Row.astro'
+import Col from '../../components/ui/Col.astro'
+// - Blocks
+import Hero from '../../components/blocks/hero/BasicHeroCTA.astro'
+import Testimonials from '../../components/blocks/testimonials/TestimonialsBasic.astro'
+import Statistics from '../../components/blocks/stats/Statistics.astro'
+import Blog from '../../components/blocks/blog/BasicBlogPosts.astro'
+// - UI
+import Work from '../../components/ui/cards/MultipurposeCard.astro'
+import { Image } from 'astro:assets'
+
+// - Collection
+import { getCollection } from 'astro:content'
+
+export async function getStaticPaths({ paginate }: any) {
+	const allPosts = await getCollection('work', ({ id }) => {
+		return id
+	})
+	// Generate pages from our array of blog, with 6 to a page
+	return paginate(allPosts, { pageSize: 6 })
+}
+// All paginated data is passed on the "page" prop
+const { page } = Astro.props as any
+
+// Content
+// - SEO
+const SEO = {
+	title: 'Toki | Work Projects',
+	description:
+		"Explore Toki's latest work projects designed to enhance productivity, ensure top-notch security, and integrate seamlessly with your favorite tools. Join thousands of satisfied users and transform your workflow with Toki today!"
+}
+// Function to sort case studies by date
+const sortedWorkProjects = page.data.sort((a: any, b: any) => {
+	return new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
+})
+---
+
+<Layout title={SEO.title} description={SEO.description} navigation="sticky">
+	<Hero
+		title="What happens when it all clicks."
+		text="From bold beginnings to finished builds — here’s what happens when design, dev, and caffeine align."
+		titleSpan="8"
+		type="vertical"
+	/>
+	<Statistics />
+	<Section stickyCol classes="!overflow-visible">
+		<Row classes="mb-[3.75rem]">
+			<Col span="6">
+				<h2>Partners, not just projects.</h2>
+				<p>
+					We collaborate with ambitious teams to build brands, launch websites, and design
+					experiences that actually leave a mark. Here’s a peek at some of the journeys we’ve
+					shared.
+				</p>
+			</Col>
+		</Row>
+		{
+			sortedWorkProjects.map((post: any) => (
+				<Row classes="mb-12">
+					<Col span="3" classes="h-full">
+						<div class="sticky top-32">
+							<a href={`/work/${post.id}`} class="h3 mb-2 !text-5xl">
+								{post.data.title}
+							</a>
+							<p class="text-lead">{post.data.subtitle}</p>
+						</div>
+					</Col>
+					<Col span="9">
+						<Work
+							link={`/work/${post.id}`}
+							cardBodyClasses="order-2 text-neutral-700 lg:order-1 col-span-1 lg:flex-1"
+							classes="divide-x divide-neutral-100 min-h-[15rem] relative lg:!flex-row"
+						>
+							<p>{post.data.description}</p>
+							<ul>
+								{post.data.list.map((item: string) => (
+									<li>{item}</li>
+								))}
+							</ul>
+							{post.data.featuredImage && (
+								<Image
+									src={post.data.featuredImage}
+									alt="Project image"
+									class="order-1 col-span-1 w-full object-cover lg:order-2 lg:flex-1"
+									width={600}
+									height={400}
+									slot="bottom"
+								/>
+							)}
+						</Work>
+					</Col>
+				</Row>
+			))
+		}
+	</Section>
+	<Testimonials />
+	<Blog />
+</Layout>

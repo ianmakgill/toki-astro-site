@@ -37,7 +37,7 @@
 				{
 					"links": [
 						{ "name": "Our Work", "link": "/work" },
-						{ "name": "Our Work v2", "link": "/#" },
+						{ "name": "Our Work v2", "link": "/work-v2" },
 						{ "name": "Single Project", "link": "/#" },
 						{ "name": "Services", "link": "/#" },
 						{ "name": "Terms", "link": "/#" }
