@@ -1,7 +1,7 @@
 ---
 title: 'Stop Adding Sections — Start Adding Personality'
 pubDate: 2024-07-03T05:00:00.000Z
-author: 'Lara Mendel'
+author: 'marcus-delgado'
 description: 'Too many websites rely on generic sections and layouts. It’s time to infuse your brand with personality that people connect with.'
 image: '/collections/blog/images/image-04.webp'
 ---

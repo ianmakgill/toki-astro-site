@@ -1,7 +1,7 @@
 ---
 title: 'How to Make a Website Feel More Like a Brand'
 pubDate: 2024-06-28T05:00:00.000Z
-author: 'Marcus Delgado'
+author: 'marcus-delgado'
 description: 'A website isn’t just an information portal — it’s an experience. Here is how to turn yours into a living, breathing brand moment.'
 image: '/collections/blog/images/image-03.webp'
 ---

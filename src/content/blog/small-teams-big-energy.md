@@ -1,7 +1,7 @@
 ---
 title: 'Small Teams, Big Energy: Why We Stay Lean'
 pubDate: 2024-07-01T05:00:00.000Z
-author: 'Priya Desai'
+author: 'mateo-flores'
 description: 'Small teams can move faster, create smarter, and build stronger culture. Here’s why we’ve embraced staying lean.'
 video: '/collections/blog/videos/video-02.mp4'
 ---

@@ -2,7 +2,7 @@
 title: 'Your Brand Isn’t Boring. It’s Not Forgettable Either.'
 subtitle: 'Mediocre design is louder than you think — and not in a good way. Here’s how to build a brand that people remember'
 pubDate: 2024-07-05T05:00:00.000Z
-author: 'John Langan'
+author: 'john-langan'
 description: 'Your brand may not be flashy, but that doesn’t mean it’s forgettable. Here’s how subtle, intentional design can help your brand stand out for the right reasons.'
 video: '/collections/blog/videos/video-01.mp4'
 featured: true

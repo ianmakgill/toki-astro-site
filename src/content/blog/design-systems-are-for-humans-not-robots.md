@@ -1,7 +1,7 @@
 ---
 title: 'Design Systems Are for Humans, Not Robots'
 pubDate: 2024-07-02T05:00:00.000Z
-author: 'Mikhail Yu'
+author: 'mikhail-yu'
 description: 'Your design system should empower creativity and communication — not kill it. Here’s how to build one that works for real people.'
 image: '/collections/blog/images/image-02.webp'
 ---

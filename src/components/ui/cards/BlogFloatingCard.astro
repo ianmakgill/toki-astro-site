@@ -17,6 +17,17 @@ type Props = {
 	classes?: string
 }
 const { title = '', image, video, link, classes, author, date } = Astro.props
+
+// Format and hold the formatted author name in one statement
+const formattedAuthorName = (author: string) =>
+	author
+		.split('-')
+		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+		.join(' ')
+
+const subtitle = author
+	? `<a href="/blog/author/${author}">${formattedAuthorName(author)}, ${date}</a>`
+	: date
 ---
 
 <div class={`flex flex-col gap-[30px] ${classes}`}>
@@ -37,7 +48,7 @@ const { title = '', image, video, link, classes, author, date } = Astro.props
 		)
 	}
 
-	<MultipurposeCard title={title} subtitle={`${author}, ${date}`} link={link} classes="h-full" />
+	<MultipurposeCard title={title} subtitle={subtitle} titleLink={link} classes="h-full" />
 </div>
 
 <style>

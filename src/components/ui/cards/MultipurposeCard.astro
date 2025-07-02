@@ -15,7 +15,8 @@ type Props = {
 	title?: string
 	subtitle?: string
 	description?: string
-	link?: string
+	cardLink?: string
+	titleLink?: string
 	style?: 'normal' | 'transparent'
 	cardBodyClasses?: string
 	classes?: string
@@ -24,7 +25,8 @@ const {
 	title = '',
 	subtitle,
 	description,
-	link,
+	cardLink,
+	titleLink,
 	style = 'normal',
 	classes,
 	decoration = 'all',
@@ -32,14 +34,20 @@ const {
 } = Astro.props
 ---
 
-<Card classes={classes} link={link} decoration={decoration} style={style}>
+<Card classes={classes} link={cardLink} decoration={decoration} style={style}>
 	<slot name="top" />
 	<CardBody classes={cardBodyClasses}>
 		{
 			title && (
 				<div class="card__header">
-					<h3 class="card__header-title">{title}</h3>
-					{subtitle && <h4 class="card__header-subtitle">{subtitle}</h4>}
+					{titleLink ? (
+						<a href={titleLink} class="card__header-title h3">
+							{title}
+						</a>
+					) : (
+						<h3 class="card__header-title">{title}</h3>
+					)}
+					{subtitle && <h4 class="card__header-subtitle" set:html={subtitle} />}
 				</div>
 			)
 		}
