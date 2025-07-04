@@ -26,7 +26,7 @@ const formattedAuthorName = (author: string) =>
 		.join(' ')
 
 const subtitle = author
-	? `<a href="/blog/author/${author}">${formattedAuthorName(author)}, ${date}</a>`
+	? `<a href="/blog/author/${author}" class="transition-colors delay-300">${formattedAuthorName(author)}, ${date}</a>`
 	: date
 ---
 
