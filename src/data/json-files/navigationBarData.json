@@ -29,7 +29,7 @@
 				{
 					"links": [
 						{ "name": "Home v1", "link": "/" },
-						{ "name": "Home v2", "link": "/home" },
+						{ "name": "Home v2", "link": "/home-v2" },
 						{ "name": "About us", "link": "/#" },
 						{ "name": "About us v2", "link": "/#" }
 					]
