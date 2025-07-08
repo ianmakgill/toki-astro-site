@@ -1,8 +1,10 @@
 ---
 title: 'Why Good Design Should Feel Invisible'
+subtitle: 'Good design doesn’t need a spotlight. When everything just works — smoothly, silently — that’s when design is at its best.'
 pubDate: 2024-07-04T05:00:00.000Z
 author: 'john-langan'
-description: 'Design shouldn’t demand attention — it should guide it. Here’s why the best design often goes unnoticed.'
+description: 'Good design isn’t always the loudest thing on the screen. It’s the layout that just makes sense, the button you don’t have to think twice about, the flow that feels like second nature. When it’s done well, you don’t notice it — you just feel it working. In this post, we dig into why invisible design often has the most impact, and how we use restraint, rhythm, and intention to build experiences that guide without distracting.'
+introduction: 'Design isn’t meant to steal the show. It’s the choreography behind the scenes, guiding people through an experience without them even realizing it. When you land on a website that feels easy to use — where navigation is second nature, copy is clear, and every element feels like it’s in the right place — that’s invisible design doing its job. It’s not about the grand gestures; it’s about the quiet decisions that remove friction, instill trust, and make everything feel just a little bit better. If users do not notice the design, it is probably because it is working exactly as it should.'
 image: '/collections/blog/images/image-06.webp'
 ---
 
