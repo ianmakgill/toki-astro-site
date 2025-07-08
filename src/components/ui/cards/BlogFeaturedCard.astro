@@ -1,0 +1,60 @@
+---
+// Components
+// - UI
+import { Image } from 'astro:assets'
+import Card from './partials/Card.astro'
+import CardBody from './partials/CardBody.astro'
+
+// Content
+// - Props
+type Props = {
+	title?: string
+	subtitle?: string
+	image?: any
+	video?: any
+	link?: string
+	introduction?: string
+	classes?: string
+}
+const { title = '', image, video, link, classes, subtitle, introduction } = Astro.props
+---
+
+<Card classes={`gap-9 ${classes}`}>
+	<CardBody classes="lg:!p-12 lg:!pb-0 !pb-0">
+		{
+			title && (
+				<div class="mb-6 flex flex-col gap-2 last:mb-0">
+					<h3 class="relative mb-0">{title}</h3>
+					{subtitle && (
+						<h4 class="text-lead max-w-[600px] font-light text-neutral-500" set:html={subtitle} />
+					)}
+				</div>
+			)
+		}
+	</CardBody>
+	{image && <Image src={image} alt={title} width={470} height={600} class="card-media" />}
+	{
+		video && (
+			<video width="470" height="600" muted autoplay class="card-media">
+				<source src={video} type="video/mp4" />
+			</video>
+		)
+	}
+	<CardBody classes="lg:!p-12 lg:!pt-0 !pt-0">
+		{
+			introduction && (
+				<p class="relative leading-6 text-neutral-700 lg:columns-2 dark:text-neutral-200">
+					{introduction}
+				</p>
+			)
+		}
+	</CardBody>
+</Card>
+
+<style>
+	@reference '../../../styles/global.css';
+
+	.card-media {
+		@apply h-full max-h-[380px] w-full object-cover;
+	}
+</style>

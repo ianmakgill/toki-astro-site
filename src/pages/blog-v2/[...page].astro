@@ -1,0 +1,129 @@
+---
+// Blog Page
+// ------------
+// Description: The blog page is a page that displays all the blog posts.
+
+// Components
+// - Layout
+import Layout from '../../layouts/Layout.astro'
+import Section from '../../components/ui/Section.astro'
+import Row from '../../components/ui/Row.astro'
+import Col from '../../components/ui/Col.astro'
+// - Blocks
+import Card from '../../components/ui/cards/MultipurposeCard.astro'
+import FeaturedCard from '../../components/ui/cards/BlogFeaturedCard.astro'
+import Hero from '../../components/blocks/hero/BasicHeroCTA.astro'
+// - UI
+import { Image } from 'astro:assets'
+// - Collection
+import { getCollection } from 'astro:content'
+
+export async function getStaticPaths({ paginate }: any) {
+	const allPosts = await getCollection('blog', ({ id }) => id)
+	return paginate(allPosts, { pageSize: 6 })
+}
+const { page } = Astro.props as any
+
+// Content
+// - SEO
+const SEO = {
+	title: 'Toki | Work Projects',
+	description:
+		"Explore Toki's latest work projects designed to enhance productivity, ensure top-notch security, and integrate seamlessly with your favorite tools."
+}
+
+// Sort blog posts by publication date (newest first)
+const sortedBlogPosts = page.data.sort((a: any, b: any) => {
+	return new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
+})
+
+// Format and hold the formatted author name in one statement
+const formattedAuthorName = (author: string) =>
+	author
+		.split('-')
+		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+		.join(' ')
+
+const postSubtitle = (author: string | undefined, dateStr: string) => {
+	const date = new Date(dateStr).toLocaleDateString('en-US', {
+		year: 'numeric',
+		month: 'long',
+		day: 'numeric'
+	})
+
+	if (author) {
+		const formattedName = formattedAuthorName(author)
+		return `<a href="/blog/author/${author}" class="transition-colors delay-300">${formattedName}, ${date}</a>`
+	}
+
+	return date
+}
+---
+
+<Layout title={SEO.title} description={SEO.description}>
+	<Hero
+		title="What we’re thinking about."
+		text="Notes from the studio on work, process, and creative problem-solving. No fluff, just ideas we wanted to share."
+	/>
+	<Section>
+		<Row>
+			{
+				// Render the first 3 blog posts in a custom layout
+				sortedBlogPosts.slice(0, 3).map((post: any, index: number) => {
+					// First post: large featured card spanning 8 columns
+					if (index === 0) {
+						return (
+							<Col span="8">
+								<FeaturedCard
+									title={post.data.title}
+									subtitle={post.data.subtitle}
+									introduction={post.data.introduction}
+									link={`/blog/${post.id}`}
+									image={post.data.image}
+									video={post.data.video}
+								/>
+							</Col>
+						)
+					}
+
+					// Second & third posts: stacked vertically in one Col (span 4)
+					if (index === 1) {
+						return (
+							<Col span="4" classes="flex flex-col gap-y-6">
+								{[1, 2].map((i) => {
+									const p = sortedBlogPosts[i]
+									return (
+										<Card
+											title={p.data.title}
+											subtitle={postSubtitle(p.data.author, p.data.pubDate)}
+											description={p.data.description}
+											titleLink={`/blog/${p.id}`}
+											classes="h-full"
+										/>
+									)
+								})}
+							</Col>
+						)
+					}
+					// Skip rendering the third post separately (already included above)
+					if (index === 2) return null
+				})
+			}
+
+			{
+				// Render the rest of the blog posts starting from the 4th one
+				sortedBlogPosts.slice(3).map((post: any) => (
+					<Col span="4">
+						<Card
+							title={post.data.title}
+							subtitle={postSubtitle(post.data.author, post.data.pubDate)}
+							description={post.data.description}
+							titleLink={`/blog/${post.id}`}
+							classes="h-full"
+						/>
+					</Col>
+				))
+			}
+		</Row>
+	</Section>
+</Layout>
