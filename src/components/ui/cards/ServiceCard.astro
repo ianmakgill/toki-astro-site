@@ -1,0 +1,44 @@
+---
+// Service Card
+// ------------
+// Description: The service card component
+// Properties:
+// - Title: the title of the card
+// - Subtitle: the subtitle of the card
+// - Image: the main image of the card
+
+import Card from './BasicCard.astro'
+import { Image } from 'astro:assets'
+
+// Props
+type Props = {
+	decoration?: string
+	title?: string
+	subtitle?: string
+	image?: any
+	link?: string
+	classes?: string
+	slotClasses?: string
+}
+const {
+	decoration = 'top-left bottom-right',
+	title = '',
+	subtitle,
+	image,
+	link,
+	classes,
+	slotClasses = 'absolute bottom-0 right-0 z-0'
+} = Astro.props
+---
+
+<Card
+	classes={classes}
+	link={link}
+	decoration={decoration}
+	title={title}
+	subtitle={subtitle}
+	image={image}
+	slotClasses={slotClasses}
+>
+	<slot />
+</Card>

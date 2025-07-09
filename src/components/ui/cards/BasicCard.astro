@@ -11,6 +11,7 @@
 // - Link: If provided, the card will be a link
 // - Style: Normal or transparent (refers to the card background)
 // - classes: extra classes
+// - slotClasses: extra classes for the slot
 // Reference: https://wind-ui.com/components/cards/
 
 // Components
@@ -28,15 +29,17 @@ type Props = {
 	link?: string
 	style?: 'normal' | 'transparent'
 	classes?: string
+	slotClasses?: string
 }
 const {
+	decoration = 'all',
 	title = '',
 	subtitle,
 	image,
 	link,
 	style = 'normal',
 	classes,
-	decoration = 'all'
+	slotClasses
 } = Astro.props
 ---
 
@@ -44,8 +47,8 @@ const {
 	{image && <Image src={image} alt={title} width={600} height={400} />}
 	<CardBody>
 		{title && <h3 class="card__title">{title}</h3>}
-		{subtitle && <p class="card__subtitle">{subtitle}</p>}
-		<slot />
+		{subtitle && <span class="card__subtitle">{subtitle}</span>}
+		<div class={slotClasses}><slot /></div>
 	</CardBody>
 </Card>
 <style>
