@@ -21,8 +21,8 @@ const sortedBlogPosts = allWorkProjects.sort((a: any, b: any) => {
 })
 ---
 
-<Section classes="!overflow-visible">
-	<Row classes="mb-[3.75rem]">
+<Section classes="overflow-visible!">
+	<Row classes="mb-15">
 		<Col span="6">
 			<h2>Stuff we think, and some times regret.</h2>
 			<p>
@@ -35,14 +35,14 @@ const sortedBlogPosts = allWorkProjects.sort((a: any, b: any) => {
 				size="lg"
 				variation="link"
 				link="/blog"
-				classes="!text-base !text-neutral-950 !font-medium"
+				classes="text-base! text-neutral-950! font-medium!"
 			>
 				<Icon name="plus-bold" class="size-2" />
 				view all
 			</Button></Col
 		>
 	</Row>
-	<Row classes="!overflow-visible">
+	<Row classes="overflow-visible!">
 		<Col span="12">
 			<div
 				class="relative flex w-full snap-x snap-proximity gap-6 overflow-x-auto overflow-y-hidden scroll-smooth p-4 pb-12"
@@ -61,7 +61,7 @@ const sortedBlogPosts = allWorkProjects.sort((a: any, b: any) => {
 							)}`}
 							cardLink={`/blog/${post.id}`}
 							description={post.data.description}
-							classes="shrink-0 flex-auto snap-center w-fit lg:max-h-[428px] lg:max-w-[380px] lg:first:max-w-[893px] lg:!flex-row"
+							classes="shrink-0 flex-auto snap-center w-fit lg:max-h-[428px] lg:max-w-[380px] lg:first:max-w-[893px] lg:flex-row!"
 						>
 							{post.data.featured && post.data.image && (
 								<Image

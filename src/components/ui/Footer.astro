@@ -73,16 +73,16 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 <style>
 	@reference '../../styles/global.css';
 	.footer {
-		@apply bg-size-[200px] relative mx-auto mb-[80px] w-[calc(100%-3rem)] overflow-hidden border border-neutral-100 bg-neutral-950 bg-[url('/bgs/dark.webp')] text-neutral-400 lg:max-w-[1700px] lg:overflow-visible dark:border-neutral-800 dark:bg-neutral-50 dark:bg-[url('/bgs/light.webp')] dark:text-neutral-500 [.dark_&]:text-neutral-500 [.light_&]:text-neutral-400;
+		@apply bg-size-[200px] relative mx-auto mb-[80px] w-[calc(100%-3rem)] overflow-hidden border border-neutral-100 bg-neutral-950 bg-[url('/bgs/dark.webp')] text-neutral-400 lg:max-w-[1700px] lg:overflow-visible dark:border-neutral-800 dark:bg-neutral-50 dark:bg-[url('/bgs/light.webp')] dark:text-neutral-500 in-[.dark]:text-neutral-500 [.light_&]:text-neutral-400;
 	}
 	.footer__inner {
 		@apply relative py-[80px] [&.dark:not([class*='bg-'])]:bg-neutral-950 [&.light:not([class*='bg-'])]:bg-white [&.light]:bg-white [&.section--sticky-col_.container]:h-full;
 	}
 	.container {
-		@apply relative z-[1] mx-auto px-6 [.section--fullwidth_&]:max-w-full [.section--fullwidth_&]:md:px-0;
+		@apply relative z-1 mx-auto px-6 in-[.section--fullwidth]:max-w-full [.section--fullwidth_&]:md:px-0;
 	}
 	.footer__about {
-		@apply font-headings text-4xl font-medium text-neutral-50 md:text-6xl lg:text-8xl dark:text-neutral-950 [.dark_&]:text-neutral-950 [.light_&]:text-neutral-50;
+		@apply font-headings text-4xl font-medium text-neutral-50 md:text-6xl lg:text-8xl dark:text-neutral-950 in-[.dark]:text-neutral-950 [.light_&]:text-neutral-50;
 	}
 	.footer__about a {
 		@apply hover:underline-offset-12 underline decoration-neutral-500 decoration-wavy decoration-[0.1rem] underline-offset-8 transition-all dark:decoration-neutral-400;
@@ -94,7 +94,7 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 		@apply m-0 list-none py-1 text-inherit;
 	}
 	.footer__copy {
-		@apply relative border border-neutral-800 bg-neutral-900 p-[30px] transition-colors delay-300 dark:border-neutral-100 dark:bg-white [.dark_&]:bg-white [.light_&]:bg-neutral-950;
+		@apply relative border border-neutral-800 bg-neutral-900 p-[30px] transition-colors delay-300 dark:border-neutral-100 dark:bg-white in-[.dark]:bg-white [.light_&]:bg-neutral-950;
 	}
 	.footer__copy-text {
 		@apply flex flex-col justify-between gap-7 text-sm text-neutral-50 md:flex-row dark:text-neutral-950;

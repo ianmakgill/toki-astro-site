@@ -21,8 +21,8 @@ const sortedWorkProjects = allWorkProjects.sort((a: any, b: any) => {
 })
 ---
 
-<Section stickyCol classes="!overflow-visible">
-	<Row classes="mb-[3.75rem]">
+<Section stickyCol classes="overflow-visible!">
+	<Row classes="mb-15">
 		<Col span="6">
 			<h2>Partners, not just projects.</h2>
 			<p>
@@ -31,7 +31,7 @@ const sortedWorkProjects = allWorkProjects.sort((a: any, b: any) => {
 			</p>
 		</Col>
 		<Col span="6" classes="self-end lg:justify-self-end">
-			<Button size="lg" variation="link" link="/work" classes="!text-base !font-medium">
+			<Button size="lg" variation="link" link="/work" classes="text-base! font-medium!">
 				<Icon name="plus-bold" class="size-2" />
 				view all
 			</Button></Col
@@ -42,7 +42,7 @@ const sortedWorkProjects = allWorkProjects.sort((a: any, b: any) => {
 			<Row classes="mb-12">
 				<Col span="3" classes="h-full">
 					<div class="sticky top-32">
-						<a href={`/work/${post.id}`} class="h3 mb-2 !text-3xl lg:!text-5xl">
+						<a href={`/work/${post.id}`} class="h3 mb-2 text-3xl! lg:text-5xl!">
 							{post.data.title}
 						</a>
 					</div>
@@ -50,8 +50,8 @@ const sortedWorkProjects = allWorkProjects.sort((a: any, b: any) => {
 				<Col span="9">
 					<Card
 						cardLink={`/work/${post.id}`}
-						cardBodyClasses="order-2 text-neutral-700 lg:order-1 col-span-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-x divide-neutral-100 !p-0 *:flex-1 *:!p-[30px] [&_p]:!m-0 col-span-2"
-						classes="divide-x divide-neutral-100 min-h-[15rem] relative !grid !grid-cols-1 lg:!grid-cols-2 group"
+						cardBodyClasses="order-2 text-neutral-700 lg:order-1 col-span-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-x divide-neutral-100 p-0! *:flex-1 *:p-[30px]! [&_p]:m-0! col-span-2"
+						classes="divide-x divide-neutral-100 min-h-60 relative grid! grid-cols-1! lg:grid-cols-2! group"
 					>
 						<p>{post.data.description}</p>
 						<ul>
