@@ -7,6 +7,7 @@ import Col from '../../ui/Col.astro'
 // - UI
 import Decoration from '../../ui/Decor.astro'
 import Kursor from '../../ui/kursor.astro'
+import Video from '../../ui/Video.astro'
 ---
 
 <Section>
@@ -15,12 +16,17 @@ import Kursor from '../../ui/kursor.astro'
 			<div
 				class="animate-cursor video-in-viewport relative border border-neutral-100 lg:cursor-none dark:border-neutral-600"
 			>
-				<video loop class="max-h-[830px] w-full object-cover" id="promo">
-					<source
-						src="https://oxygenna-themes.b-cdn.net/toki-astro/videos/home-video.mp4"
-						type="video/mp4"
-					/>
-				</video>
+				<Video
+					video="https://oxygenna-themes.b-cdn.net/toki-astro/videos/home-video.mp4"
+					id="promo"
+					width={470}
+					height={600}
+					muted
+					autoplay
+					loop
+					classes="max-h-[830px] w-full object-cover"
+				/>
+
 				<Decoration type="all" />
 			</div>
 		</Col>
