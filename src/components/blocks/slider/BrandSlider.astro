@@ -7,7 +7,6 @@ import Col from '../../ui/Col.astro'
 // - UI
 import Slider from '../../ui/slider/ImageSlider.astro'
 import Card from '../../ui/cards/partials/Card.astro'
-import CardBody from '../../ui/cards/partials/CardBody.astro'
 
 // Content
 // - Assets
@@ -55,37 +54,37 @@ const { title = '', text = '' } = Astro.props
 	<Row flex classes="justify-center gap-[1.875rem] flex-col lg:flex-row">
 		<Col classes="w-full flex-1">
 			<Card>
-				<CardBody>
+				<div class="p-[30px]">
 					<Slider images={group01} interval={2000} />
-				</CardBody>
+				</div>
 			</Card>
 		</Col>
 		<Col classes="w-full flex-1">
 			<Card>
-				<CardBody>
+				<div class="p-[30px]">
 					<Slider images={group02} interval={3500} />
-				</CardBody>
+				</div>
 			</Card>
 		</Col>
 		<Col classes="w-full flex-1">
 			<Card>
-				<CardBody>
+				<div class="p-[30px]">
 					<Slider images={group03} interval={3500} />
-				</CardBody>
+				</div>
 			</Card>
 		</Col>
 		<Col classes="w-full flex-1">
 			<Card>
-				<CardBody>
+				<div class="p-[30px]">
 					<Slider images={group04} interval={2500} />
-				</CardBody>
+				</div>
 			</Card>
 		</Col>
 		<Col classes="w-full flex-1">
 			<Card>
-				<CardBody>
+				<div class="p-[30px]">
 					<Slider images={group05} interval={3100} />
-				</CardBody>
+				</div>
 			</Card>
 		</Col>
 	</Row>

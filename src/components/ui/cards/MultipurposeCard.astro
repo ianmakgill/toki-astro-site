@@ -7,7 +7,6 @@
 // Components
 // - UI
 import Card from './partials/Card.astro'
-import CardBody from './partials/CardBody.astro'
 
 // Props
 type Props = {
@@ -36,7 +35,7 @@ const {
 
 <Card classes={classes} link={cardLink} decoration={decoration} style={style}>
 	<slot name="top" />
-	<CardBody classes={cardBodyClasses}>
+	<div class={`p-[30px] ${cardBodyClasses}`}>
 		{
 			title && (
 				<div class="card__header">
@@ -53,7 +52,7 @@ const {
 		}
 		{description && <p class="card__description">{description}</p>}
 		<slot />
-	</CardBody>
+	</div>
 	<slot name="bottom" />
 </Card>
 <style>

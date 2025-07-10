@@ -3,7 +3,6 @@
 // - UI
 import { Image } from 'astro:assets'
 import Card from './partials/Card.astro'
-import CardBody from './partials/CardBody.astro'
 
 // Content
 // - Props
@@ -20,7 +19,7 @@ const { title = '', image, video, link, classes, subtitle, introduction } = Astr
 ---
 
 <Card classes={`gap-9 ${classes}`}>
-	<CardBody classes="lg:!p-12 lg:!pb-0 !pb-0">
+	<div class="!pb-0 lg:!p-12 lg:!pb-0">
 		{
 			title && (
 				<div class="mb-6 flex flex-col gap-2 last:mb-0">
@@ -31,16 +30,16 @@ const { title = '', image, video, link, classes, subtitle, introduction } = Astr
 				</div>
 			)
 		}
-	</CardBody>
+	</div>
 	{image && <Image src={image} alt={title} width={470} height={600} class="card-media" />}
 	{
 		video && (
-			<video width="470" height="600" muted autoplay class="card-media">
+			<video width="470" height="600" muted autoplay class="card-media video-in-viewport">
 				<source src={video} type="video/mp4" />
 			</video>
 		)
 	}
-	<CardBody classes="lg:!p-12 lg:!pt-0 !pt-0">
+	<div class="!pt-0 lg:!p-12 lg:!pt-0">
 		{
 			introduction && (
 				<p class="relative leading-6 text-neutral-700 lg:columns-2 dark:text-neutral-200">
@@ -48,7 +47,7 @@ const { title = '', image, video, link, classes, subtitle, introduction } = Astr
 				</p>
 			)
 		}
-	</CardBody>
+	</div>
 </Card>
 
 <style>
