@@ -38,7 +38,7 @@ const { blockquote, figcaption, classes, quoteClasses } = Astro.props
 		@apply w-full;
 	}
 	.testimonial__quote {
-		@apply text-primary-400 dark:text-primary-400 z-0 size-8 md:size-12;
+		@apply z-0 mb-9 size-[60px] dark:opacity-20;
 	}
 	.testimonial__container {
 		@apply relative;
@@ -47,13 +47,13 @@ const { blockquote, figcaption, classes, quoteClasses } = Astro.props
 		@apply relative z-10;
 	}
 	.testimonial__blockquote p {
-		@apply leading-12 pb-6 text-2xl text-neutral-950 lg:text-3xl dark:text-neutral-50;
+		@apply leading-12 font-headings pb-6 text-2xl text-neutral-950 lg:text-3xl dark:text-neutral-50;
 	}
 	.testimonial__figcaption {
 		@apply text-neutral-700 dark:text-neutral-200;
 	}
 	.testimonial__figcaption-container {
-		@apply flex items-center gap-4 text-sm;
+		@apply flex items-center gap-4 text-sm leading-none;
 	}
 	.testimonial__figcaption--credit {
 		@apply font-medium;

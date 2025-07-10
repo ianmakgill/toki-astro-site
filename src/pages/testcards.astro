@@ -1,0 +1,46 @@
+---
+// Components
+// - Layout
+import Layout from '../layouts/Layout.astro'
+// - UI
+import Section from '../components/ui/Section.astro'
+import Row from '../components/ui/Row.astro'
+import Col from '../components/ui/Col.astro'
+import BasicCard from '../components/ui/cards/BasicCard.astro'
+import TestimonialCard from '../components/ui/cards/TestimonialCard.astro'
+
+// Assets
+import image from '../assets/blog/image-02.webp'
+
+// Content
+// - SEO
+const SEO = {
+	title: 'Astro Starter | Your Productivity Toolkit',
+	description:
+		'Astro Starter is a powerful productivity toolkit designed to enhance your workflow and boost your productivity. With features like analytics, security, and integrations, Astro Starter is the perfect solution for your business.'
+}
+---
+
+<Layout title={SEO.title} description={SEO.description}>
+	<Section>
+		<Row>
+			<Col span="4">
+				<BasicCard
+					classes="mb-12"
+					title="Your website’s fine. but is it flirting with greatness?"
+					subtitle="John Langan, July 2 2025"
+					image={image}
+				>
+					At Toki Studio, we specialize in creating digital experiences that are both functional and
+					visually compelling. With a strong focus on usability, performance, and elegant design.
+				</BasicCard>
+			</Col>
+			<Col span="4">
+				<TestimonialCard
+					blockquote="At Toki Studio, we specialize in creating digital experiences that are both functional and visually compelling. With a strong focus on usability, performance, and elegant design."
+					figcaption="John Langan, July 2 2025"
+				/>
+			</Col>
+		</Row>
+	</Section>
+</Layout>

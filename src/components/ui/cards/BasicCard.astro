@@ -7,18 +7,16 @@
 // - Subtitle: the subtitle of the card
 // - TitleSize: the size of the title
 // - Image: the main image of the card
-// - Icon: the icon of the card
 // - Link: If provided, the card will be a link
 // - Style: Normal or transparent (refers to the card background)
 // - classes: extra classes
-// - slotClasses: extra classes for the slot
+// - cardBodyClasses: extra classes for the card body
 // Reference: https://wind-ui.com/components/cards/
 
 // Components
 // - UI
 import { Image } from 'astro:assets'
 import Card from './partials/Card.astro'
-import CardBody from './partials/CardBody.astro'
 
 // Props
 type Props = {
@@ -29,32 +27,55 @@ type Props = {
 	link?: string
 	style?: 'normal' | 'transparent'
 	classes?: string
-	slotClasses?: string
+	cardBodyClasses?: string
 }
 const {
-	decoration = 'all',
+	decoration = 'top-left bottom-right',
 	title = '',
 	subtitle,
 	image,
 	link,
 	style = 'normal',
 	classes,
-	slotClasses
+	cardBodyClasses
 } = Astro.props
 ---
 
 <Card classes={classes} link={link} decoration={decoration} style={style}>
-	{image && <Image src={image} alt={title} width={600} height={400} />}
-	<CardBody>
-		{title && <h3 class="card__title">{title}</h3>}
-		{subtitle && <span class="card__subtitle">{subtitle}</span>}
-		<div class={slotClasses}><slot /></div>
-	</CardBody>
+	{image && <Image src={image} alt={title} width={600} height={400} class="card__image" />}
+
+	{
+		title && (
+			<div class="card__header">
+				<h3 class="card__header-title">{title}</h3>
+				{subtitle && <span class="card__header-subtitle">{subtitle}</span>}
+			</div>
+		)
+	}
+
+	<div class:list={['card__body', { [`${cardBodyClasses}`]: cardBodyClasses }]}>
+		<slot />
+	</div>
 </Card>
+
 <style>
 	@reference '../../../styles/global.css';
-
-	.card__subtitle {
-		@apply leading-6 text-neutral-700 dark:text-neutral-200;
+	.card__header {
+		@apply p-[30px];
+	}
+	.card__header-title {
+		@apply mb-0;
+	}
+	.card__header-subtitle {
+		@apply text-sm font-light text-neutral-500;
+	}
+	.card__body {
+		@apply p-[30px];
+	}
+	.card__header + .card__body {
+		@apply pt-0;
+	}
+	.card__body *:last-child {
+		@apply mb-0;
 	}
 </style>
