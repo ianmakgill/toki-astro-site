@@ -4,6 +4,7 @@
 import { Image } from 'astro:assets'
 import Card from './partials/Card.astro'
 import MultipurposeCard from './MultipurposeCard.astro'
+import Video from '../Video.astro'
 
 // Content
 // - Props
@@ -41,9 +42,15 @@ const subtitle = author
 	{
 		video && (
 			<Card>
-				<video width="470" height="600" muted autoplay class="card-media video-in-viewport">
-					<source src={video} type="video/mp4" />
-				</video>
+				<Video
+					video={video}
+					width={470}
+					height={600}
+					muted
+					autoplay
+					loop
+					classes="h-full max-h-[600px] w-full object-cover lg:min-h-[600px]"
+				/>
 			</Card>
 		)
 	}

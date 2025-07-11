@@ -10,6 +10,7 @@ import Row from '../components/ui/Row.astro'
 import Section from '../components/ui/Section.astro'
 // - UI
 import { Image } from 'astro:assets'
+import Video from '../components/ui/Video.astro'
 ---
 
 <Layout title={frontmatter.title} description={frontmatter.description}>
@@ -30,9 +31,15 @@ import { Image } from 'astro:assets'
 			{
 				frontmatter.video && (
 					<Col span="6">
-						<video autoplay muted class="video-in-viewport max-h-[400px] w-full object-cover">
-							<source src={frontmatter.video} type="video/mp4" />
-						</video>
+						<Video
+							video={frontmatter.video}
+							width={600}
+							height={400}
+							muted
+							autoplay
+							loop
+							classes="max-h-[400px] w-full object-cover"
+						/>
 					</Col>
 				)
 			}

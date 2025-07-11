@@ -38,7 +38,7 @@ const columnMap = ['1', '3', '1', '2', '2', '3']
 		text="Notes from the studio on work, process, and creative problem-solving. No fluff, just ideas we wanted to share."
 	/>
 	<Section>
-		<Row classes="!grid-cols-3 !gap-y-[60px]">
+		<Row classes="grid-cols-3! gap-y-[60px]!">
 			{
 				sortedBlogPosts.map((post: any, index: number) => {
 					const gridColumn = columnMap[index % columnMap.length]

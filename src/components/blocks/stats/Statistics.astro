@@ -19,18 +19,18 @@ import statsData from '../../../data/json-files/statsData.json'
 			statsData.map(({ number, suffix, title, description }, index) => (
 				<Col
 					span="3"
-					classes="relative after:hidden lg:after:block after:absolute after:right-0 after:top-0 after:h-full after:w-px after:bg-gradient-to-b after:from-stone-200/0 after:via-stone-200 after:to-stone-200/0 dark:after:from-stone-700/0 dark:after:via-stone-800 dark:after:to-stone-800/0 last:after:hidden before:absolute before:bottom-0 before:w-full before:h-px before:bg-gradient-to-r before:from-stone-200/0 before:via-stone-200 before:to-stone-200/0 dark:before:from-stone-800/0 dark:before:via-stone-800 dark:before:to-stone-800/0 lg:before:hidden"
+					classes="relative after:hidden lg:after:block after:absolute after:right-0 after:top-0 after:h-full after:w-px after:bg-linear-to-b after:from-stone-200/0 after:via-stone-200 after:to-stone-200/0 dark:after:from-stone-700/0 dark:after:via-stone-800 dark:after:to-stone-800/0 last:after:hidden before:absolute before:bottom-0 before:w-full before:h-px before:bg-linear-to-r before:from-stone-200/0 before:via-stone-200 before:to-stone-200/0 dark:before:from-stone-800/0 dark:before:via-stone-800 dark:before:to-stone-800/0 lg:before:hidden"
 				>
 					<div class="flex h-full flex-col gap-12 py-[40px] lg:px-[30px] lg:py-[80px]">
 						<h3
-							class="counter !mb-0 !text-5xl !leading-none lg:!text-7xl"
+							class="counter mb-0! text-5xl! leading-none! lg:text-7xl!"
 							data-target={number}
 							data-suffix={suffix}
 						>
 							0
 						</h3>
 						<div class="flex flex-col gap-2">
-							<h4 class="!text-2xl lg:!text-3xl lg:!leading-9">{title}</h4>
+							<h4 class="text-2xl! lg:text-3xl! lg:leading-9!">{title}</h4>
 							<p>{description}</p>
 						</div>
 					</div>
