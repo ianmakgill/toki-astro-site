@@ -8,9 +8,12 @@ import Row from '../components/ui/Row.astro'
 import Col from '../components/ui/Col.astro'
 import BasicCard from '../components/ui/cards/BasicCard.astro'
 import TestimonialCard from '../components/ui/cards/TestimonialCard.astro'
+import ServiceCard from '../components/ui/cards/ServiceCard.astro'
+import { Image } from 'astro:assets'
 
 // Assets
 import image from '../assets/blog/image-02.webp'
+import serviceImage from '../assets/services/service-01.webp'
 
 // Content
 // - SEO
@@ -40,6 +43,14 @@ const SEO = {
 					blockquote="At Toki Studio, we specialize in creating digital experiences that are both functional and visually compelling. With a strong focus on usability, performance, and elegant design."
 					figcaption="John Langan, July 2 2025"
 				/>
+			</Col>
+			<Col span="4">
+				<ServiceCard
+					title="Your website’s fine. but is it flirting with greatness?"
+					subtitle="John Langan, July 2 2025"
+				>
+					<Image src={serviceImage} alt="Service" width={600} height={500} />
+				</ServiceCard>
 			</Col>
 		</Row>
 	</Section>

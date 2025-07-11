@@ -18,7 +18,7 @@ type Props = {
 	image?: any
 	link?: string
 	classes?: string
-	slotClasses?: string
+	cardBodyClasses?: string
 }
 const {
 	decoration = 'top-left bottom-right',
@@ -26,8 +26,8 @@ const {
 	subtitle,
 	image,
 	link,
-	classes,
-	slotClasses = 'absolute bottom-0 right-0 z-0'
+	classes = 'pb-[500px]',
+	cardBodyClasses = 'absolute bottom-0 right-0 z-0 p-0!'
 } = Astro.props
 ---
 
@@ -38,7 +38,7 @@ const {
 	title={title}
 	subtitle={subtitle}
 	image={image}
-	slotClasses={slotClasses}
+	cardBodyClasses={cardBodyClasses}
 >
 	<slot />
 </Card>
