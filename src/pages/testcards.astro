@@ -136,18 +136,6 @@ const SEO = {
 				</div>
 			</div>
 		</div>
-		<script>
-			import Swiper from 'swiper'
-			import { Autoplay } from 'swiper/modules'
-			Swiper.use([Autoplay])
-			const swiper = new Swiper('.swiper', {
-				slidesPerView: 3,
-				spaceBetween: 30,
-				autoplay: {
-					delay: 2500,
-					disableOnInteraction: false
-				}
-			})
-		</script>
+		<script type="module" src="/src/components/scripts/init-swiper-posts.js"></script>
 	</Section>
 </Layout>
