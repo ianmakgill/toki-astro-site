@@ -1,5 +1,9 @@
 ---
 // Components
+// - Swiper
+import 'swiper/css'
+import 'swiper/css/autoplay'
+
 // - Layout
 import Layout from '../layouts/Layout.astro'
 // - UI
@@ -53,5 +57,97 @@ const SEO = {
 				</ServiceCard>
 			</Col>
 		</Row>
+	</Section>
+
+	<Section>
+		<div class="swiper">
+			<div class="swiper-wrapper">
+				<div class="swiper-slide">
+					<BasicCard
+						classes="mb-12"
+						title="Your website’s fine. but is it flirting with greatness?"
+						subtitle="John Langan, July 2 2025"
+						image={image}
+					>
+						At Toki Studio, we specialize in creating digital experiences that are both functional
+						and visually compelling. With a strong focus on usability, performance, and elegant
+						design.
+					</BasicCard>
+				</div>
+				<div class="swiper-slide">
+					<BasicCard
+						classes="mb-12"
+						title="Your website’s fine. but is it flirting with greatness?"
+						subtitle="John Langan, July 2 2025"
+						image={image}
+					>
+						At Toki Studio, we specialize in creating digital experiences that are both functional
+						and visually compelling. With a strong focus on usability, performance, and elegant
+						design.
+					</BasicCard>
+				</div>
+				<div class="swiper-slide">
+					<BasicCard
+						classes="mb-12"
+						title="Your website’s fine. but is it flirting with greatness?"
+						subtitle="John Langan, July 2 2025"
+						image={image}
+					>
+						At Toki Studio, we specialize in creating digital experiences that are both functional
+						and visually compelling. With a strong focus on usability, performance, and elegant
+						design.
+					</BasicCard>
+				</div>
+				<div class="swiper-slide">
+					<BasicCard
+						classes="mb-12"
+						title="Your website’s fine. but is it flirting with greatness?"
+						subtitle="John Langan, July 2 2025"
+						image={image}
+					>
+						At Toki Studio, we specialize in creating digital experiences that are both functional
+						and visually compelling. With a strong focus on usability, performance, and elegant
+						design.
+					</BasicCard>
+				</div>
+				<div class="swiper-slide">
+					<BasicCard
+						classes="mb-12"
+						title="Your website’s fine. but is it flirting with greatness?"
+						subtitle="John Langan, July 2 2025"
+						image={image}
+					>
+						At Toki Studio, we specialize in creating digital experiences that are both functional
+						and visually compelling. With a strong focus on usability, performance, and elegant
+						design.
+					</BasicCard>
+				</div>
+				<div class="swiper-slide">
+					<BasicCard
+						classes="mb-12"
+						title="Your website’s fine. but is it flirting with greatness?"
+						subtitle="John Langan, July 2 2025"
+						image={image}
+					>
+						At Toki Studio, we specialize in creating digital experiences that are both functional
+						and visually compelling. With a strong focus on usability, performance, and elegant
+						design.
+					</BasicCard>
+				</div>
+			</div>
+		</div>
+		<script>
+			import Swiper from 'swiper'
+			import { Autoplay } from 'swiper/modules'
+			Swiper.use([Autoplay])
+			const swiper = new Swiper('.swiper', {
+				slidesPerView: 3,
+				spaceBetween: 30,
+				autoplay: {
+					delay: 2500,
+					disableOnInteraction: false
+				}
+			})
+		</script>
 	</Section>
 </Layout>
