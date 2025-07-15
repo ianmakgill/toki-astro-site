@@ -77,9 +77,11 @@ const postSubtitle = (author: string | undefined, dateStr: string) => {
 									classes="mb-12"
 									title={post.data.title}
 									subtitle={postSubtitle(post.data.author, post.data.pubDate)}
-									orientation="horizontal"
-									image={index === 0 ? post.data.image : undefined}
-									video={index === 0 ? post.data.video : undefined}
+									{...(index === 0 && {
+										orientation: 'horizontal',
+										image: post.data.image,
+										video: post.data.video
+									})}
 								>
 									{post.data.description}
 								</BasicCard>

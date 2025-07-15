@@ -68,8 +68,8 @@ const hasCardBodyContent = !!Astro.slots.default
 				src={image}
 				alt={title}
 				width={600}
-				height={400}
-				class={`card__media ${cardMediaClasses} ${orientation === 'horizontal' ? 'max-w-1/2 block' : ''}`}
+				height={800}
+				class={`card__media ${cardMediaClasses} ${orientation === 'horizontal' ? 'block w-1/2 object-cover' : ''}`}
 			/>
 		)
 	}
@@ -79,7 +79,7 @@ const hasCardBodyContent = !!Astro.slots.default
 				video={video}
 				width={300}
 				height={400}
-				classes={`card__media ${cardMediaClasses} ${orientation === 'horizontal' ? 'max-w-1/2 block' : ''}`}
+				classes={`card__media ${cardMediaClasses} ${orientation === 'horizontal' ? 'w-1/2 block object-cover max-h-[400px]' : ''}`}
 			/>
 		)
 	}
@@ -155,7 +155,7 @@ const hasCardBodyContent = !!Astro.slots.default
 	.card__body *:last-child {
 		@apply mb-0;
 	}
-	.card--horizontal .card__media {
+	.card__content {
 		@apply max-w-1/2 block;
 	}
 </style>
