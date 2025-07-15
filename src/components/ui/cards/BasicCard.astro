@@ -17,6 +17,7 @@
 // - UI
 import { Image } from 'astro:assets'
 import Card from './partials/Card.astro'
+import Video from '../../ui/Video.astro'
 
 // Props
 type Props = {
@@ -24,9 +25,12 @@ type Props = {
 	title?: string
 	subtitle?: string
 	image?: any
+	video?: any
 	link?: string
 	style?: 'normal' | 'transparent'
 	classes?: string
+	cardMediaClasses?: string
+	cardHeaderClasses?: string
 	cardBodyClasses?: string
 }
 const {
@@ -34,28 +38,39 @@ const {
 	title = '',
 	subtitle,
 	image,
+	video,
 	link,
 	style = 'normal',
 	classes,
+	cardMediaClasses,
+	cardHeaderClasses,
 	cardBodyClasses
 } = Astro.props
+
+/* Check if slot has content */
+const hasCardBodyContent = !!Astro.slots.default
 ---
 
 <Card classes={classes} link={link} decoration={decoration} style={style}>
-	{image && <Image src={image} alt={title} width={600} height={400} class="card__image" />}
+	{image && <Image src={image} alt={title} width={600} height={400} class={cardMediaClasses} />}
+	{video && <Video video={video} width={600} height={400} classes={cardMediaClasses} />}
 
 	{
 		title && (
-			<div class="card__header">
+			<div class={`card__header ${cardHeaderClasses}`}>
 				<h3 class="card__header-title">{title}</h3>
 				{subtitle && <span class="card__header-subtitle">{subtitle}</span>}
 			</div>
 		)
 	}
 
-	<div class:list={['card__body', { [`${cardBodyClasses}`]: cardBodyClasses }]}>
-		<slot />
-	</div>
+	{
+		hasCardBodyContent && (
+			<div class:list={['card__body empty:hidden', { [`${cardBodyClasses}`]: cardBodyClasses }]}>
+				<slot />
+			</div>
+		)
+	}
 </Card>
 
 <style>

@@ -14,6 +14,7 @@ import BasicCard from '../components/ui/cards/BasicCard.astro'
 import TestimonialCard from '../components/ui/cards/TestimonialCard.astro'
 import ServiceCard from '../components/ui/cards/ServiceCard.astro'
 import { Image } from 'astro:assets'
+import Video from '../components/ui/Video.astro'
 
 // Assets
 import image from '../assets/blog/image-02.webp'
@@ -137,5 +138,78 @@ const SEO = {
 			</div>
 		</div>
 		<script type="module" src="/src/components/scripts/init-swiper-posts.js"></script>
-	</section>
+	</Section>
+
+	<Section>
+		<Row>
+			<Col span="8">
+				<BasicCard
+					classes="mb-12"
+					title="Your Brand Isn’t Boring. It’s Not Forgettable Either."
+					subtitle="Mediocre design is louder than you think — and not in a good way. Here’s how to build a brand that people remember."
+					video="/collections/blog/videos/video-03.mp4"
+					cardMediaClasses="order-2 max-h-[380px] w-full object-cover"
+					cardHeaderClasses="p-12! pb-[30px]! [&_span]:text-[21px]! [&_span]:leading-9! [&_span]:max-w-[600px] [&_span]:inline-block!"
+					cardBodyClasses="order-3 p-12! pt-[30px]!"
+				>
+					<p class="columns-2 gap-6">
+						Once upon a time, there was a young girl named Lily who lived in a small village. She
+						had always been fascinated by the strange and vivid dreams she would have every night,
+						filled with fantastical creatures and mysterious lands. Despite her parents' skepticism,
+						Lily was certain that there was some kind of deeper meaning to these dreams, and was
+						determined to uncover it. One day, Lily a book in the local library about the
+						interpretation of dreams, and became engrossed in its pages. She learned about the
+						different symbols and themes that could appear in a dream, and was amazed at the
+						insights she gained about her own subconscious mind. However, the book also warned of
+						the dangers of becoming too obsessed with one's dreams, as it could lead to a loss of
+						touch with reality.
+					</p>
+				</BasicCard>
+			</Col>
+			<Col span="4">
+				<div class="flex flex-col gap-12">
+					<BasicCard
+						video="/collections/blog/videos/video-02.mp4"
+						classes="max-h-[600px]"
+						cardMediaClasses="object-cover h-full!"
+					/>
+					<BasicCard
+						title="Why Good Design Should Feel Invisible"
+						subtitle="John Langan, July 2 2025"
+					/>
+				</div>
+			</Col>
+		</Row>
+	</Section>
+	<Section>
+		<Row>
+			<Col span="3" classes="h-full">
+				<div class="sticky top-32">
+					<a href={`/work/`} class="h3 mb-2 text-3xl! lg:text-5xl!"> Neonbyte </a>
+				</div>
+			</Col>
+			<Col span="9">
+				<BasicCard
+					image="/collections/work/neonbyte.jpg"
+					classes="divide-x divide-neutral-100 min-h-60 relative grid! grid-cols-1! lg:grid-cols-2! group"
+					cardMediaClasses="absolute right-0 top-0 order-1 col-span-1 hidden h-full w-1/2 object-cover opacity-0 transition-opacity delay-300 group-hover:opacity-100 lg:order-2 lg:block lg:flex-1"
+					cardBodyClasses="order-2 text-neutral-700 lg:order-1 col-span-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-x divide-neutral-100 p-0! *:flex-1 *:p-[30px]! [&_p]:m-0! col-span-2"
+				>
+					<p>
+						We partnered with Neonbyte to reimagine their identity and digital presence from the
+						ground up. As a fast-moving SaaS startup, they needed a bold new look, smoother UX, and
+						motion that added energy without distraction. The result? A sharper, more trusted
+						product experience that better matched their speed.s
+					</p>
+					<ul>
+						<li>Full brand refresh</li>
+						<li>Motion design & animated icon set</li>
+						<li>Style guide & brand system</li>
+						<li>Product campaign landing pages</li>
+						<li>Custom animated illustrations</li>
+					</ul>
+				</BasicCard>
+			</Col>
+		</Row>
+	</Section>
 </Layout>
