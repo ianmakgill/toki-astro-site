@@ -8,7 +8,8 @@ export function initSwiper() {
 	if (!swiperEl || swiperEl.swiper) return
 
 	new Swiper('.swiper', {
-		slidesPerView: 3,
+		slidesPerView: 4,
+
 		spaceBetween: 30,
 		autoplay: {
 			delay: 2500,
