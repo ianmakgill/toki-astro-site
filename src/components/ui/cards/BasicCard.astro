@@ -9,6 +9,7 @@
 // - Image: the main image of the card
 // - Link: If provided, the card will be a link
 // - Style: Normal or transparent (refers to the card background)
+// - Orientation: Vertical or horizontal (refers to the card orientation)
 // - classes: extra classes
 // - cardBodyClasses: extra classes for the card body
 // Reference: https://wind-ui.com/components/cards/
@@ -29,6 +30,7 @@ type Props = {
 	link?: string
 	titleLink?: string
 	style?: 'normal' | 'transparent'
+	orientation?: 'vertical' | 'horizontal'
 	classes?: string
 	cardMediaClasses?: string
 	cardHeaderClasses?: string
@@ -44,39 +46,91 @@ const {
 	titleLink,
 	style = 'normal',
 	classes,
-	cardMediaClasses,
-	cardHeaderClasses,
-	cardBodyClasses
+	orientation = 'vertical',
+	cardMediaClasses = '',
+	cardHeaderClasses = '',
+	cardBodyClasses = ''
 } = Astro.props
 
 /* Check if slot has content */
 const hasCardBodyContent = !!Astro.slots.default
 ---
 
-<Card classes={classes} link={link} decoration={decoration} style={style}>
-	{image && <Image src={image} alt={title} width={600} height={400} class={cardMediaClasses} />}
-	{video && <Video video={video} width={600} height={400} classes={cardMediaClasses} />}
-
+<Card
+	classes={`${orientation === 'horizontal' ? 'card--horizontal' : ''} ${classes ?? ''}`.trim()}
+	link={link}
+	decoration={decoration}
+	style={style}
+>
 	{
-		title && (
-			<div class={`card__header ${cardHeaderClasses}`}>
-				{titleLink ? (
-					<a href={titleLink} class="card__header-title h3 transition-colors delay-300">
-						{title}
-					</a>
-				) : (
-					<h3 class="card__header-title">{title}</h3>
-				)}
-				{subtitle && <span class="card__header-subtitle" set:html={subtitle} />}
-			</div>
+		image && (
+			<Image
+				src={image}
+				alt={title}
+				width={600}
+				height={400}
+				class={`card__media ${cardMediaClasses} ${orientation === 'horizontal' ? 'max-w-1/2 block' : ''}`}
+			/>
+		)
+	}
+	{
+		video && (
+			<Video
+				video={video}
+				width={300}
+				height={400}
+				classes={`card__media ${cardMediaClasses} ${orientation === 'horizontal' ? 'max-w-1/2 block' : ''}`}
+			/>
 		)
 	}
 
 	{
-		hasCardBodyContent && (
-			<div class:list={['card__body empty:hidden', { [`${cardBodyClasses}`]: cardBodyClasses }]}>
-				<slot />
+		orientation === 'horizontal' ? (
+			<div class="card__content">
+				{title && (
+					<div class={`card__header ${cardHeaderClasses}`}>
+						{titleLink ? (
+							<a href={titleLink} class="card__header-title h3 transition-colors delay-300">
+								{title}
+							</a>
+						) : (
+							<h3 class="card__header-title">{title}</h3>
+						)}
+						{subtitle && <span class="card__header-subtitle" set:html={subtitle} />}
+					</div>
+				)}
+
+				{hasCardBodyContent && (
+					<div
+						class:list={['card__body empty:hidden', { [`${cardBodyClasses}`]: cardBodyClasses }]}
+					>
+						<slot />
+					</div>
+				)}
 			</div>
+		) : (
+			<>
+				{title && (
+					<div class={`card__header ${cardHeaderClasses}`}>
+						{titleLink ? (
+							<a href={titleLink} class="card__header-title h3 transition-colors delay-300">
+								{title}
+							</a>
+						) : (
+							<h3 class="card__header-title">{title}</h3>
+						)}
+						{subtitle && <span class="card__header-subtitle" set:html={subtitle} />}
+					</div>
+				)}
+
+				{hasCardBodyContent && (
+					<div
+						class:list={['card__body empty:hidden', { [`${cardBodyClasses}`]: cardBodyClasses }]}
+					>
+						<slot />
+					</div>
+				)}
+			</>
 		)
 	}
 </Card>
@@ -100,5 +154,8 @@ const hasCardBodyContent = !!Astro.slots.default
 	}
 	.card__body *:last-child {
 		@apply mb-0;
+	}
+	.card--horizontal .card__media {
+		@apply max-w-1/2 block;
 	}
 </style>

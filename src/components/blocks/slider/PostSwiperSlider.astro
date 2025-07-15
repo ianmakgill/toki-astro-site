@@ -19,7 +19,7 @@
 
 // Components
 // - UI
-import Card from '../../ui/cards/MultipurposeCard.astro'
+import Card from '../../ui/cards/BasicCard.astro'
 import { Image } from 'astro:assets'
 import Video from '../../ui/Video.astro'
 // - Styles
@@ -87,8 +87,8 @@ const postSubtitle = (author: string | undefined, dateStr: string) => {
 						title={post.data.title}
 						subtitle={postSubtitle(post.data.author, post.data.pubDate)}
 						titleLink={`/blog/${post.id}`}
-						description={post.data.description}
 						classes="!flex-row first:min-w-[800px] first:max-w-[800px] max-w-[380px] w-full h-full"
+						orientation="horizontal"
 					>
 						{post.data.featured && post.data.image && (
 							<Image

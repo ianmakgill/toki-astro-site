@@ -8,7 +8,7 @@ export function initSwiper() {
 	if (!swiperEl || swiperEl.swiper) return
 
 	new Swiper('.swiper', {
-		slidesPerView: 4,
+		slidesPerView: 'auto',
 		loop: true,
 		spaceBetween: 30,
 		speed: 1000,
