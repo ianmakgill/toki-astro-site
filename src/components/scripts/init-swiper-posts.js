@@ -9,10 +9,11 @@ export function initSwiper() {
 
 	new Swiper('.swiper', {
 		slidesPerView: 4,
-
+		loop: true,
 		spaceBetween: 30,
+		speed: 1000,
 		autoplay: {
-			delay: 2500,
+			delay: 5000,
 			disableOnInteraction: false
 		}
 	})

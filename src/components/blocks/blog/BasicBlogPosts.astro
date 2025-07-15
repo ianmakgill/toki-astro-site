@@ -4,8 +4,7 @@
 import Section from '../../ui/Section.astro'
 import Row from '../../ui/Row.astro'
 import Col from '../../ui/Col.astro'
-// - Blocks
-import PostSwiperSlider from '../../blocks/slider/PostSwiperSlider.astro'
+
 // - UI
 import BasicCard from '../../ui/cards/BasicCard.astro'
 import Button from '../../ui/Button.astro'
@@ -65,7 +64,8 @@ const postSubtitle = (author: string | undefined, dateStr: string) => {
 			</Button></Col
 		>
 	</Row>
-
+</Section>
+<Section fullWidthRight>
 	<Row>
 		<Col span="12">
 			<div class="swiper" id="blog">
