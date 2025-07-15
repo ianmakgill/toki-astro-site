@@ -59,7 +59,7 @@ const hasCardBodyContent = !!Astro.slots.default
 		title && (
 			<div class={`card__header ${cardHeaderClasses}`}>
 				<h3 class="card__header-title">{title}</h3>
-				{subtitle && <span class="card__header-subtitle">{subtitle}</span>}
+				{subtitle && <span class="card__header-subtitle" set:html={subtitle} />}
 			</div>
 		)
 	}
