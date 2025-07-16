@@ -4,11 +4,12 @@
 import Section from '../../ui/Section.astro'
 import Row from '../../ui/Row.astro'
 import Col from '../../ui/Col.astro'
-
 // - UI
 import BasicCard from '../../ui/cards/Card.astro'
 import Button from '../../ui/Button.astro'
 import { Icon } from 'astro-icon/components'
+// - Scripts
+import { postSubtitle } from '../../scripts/postScripts.ts'
 
 // - Collection
 import { getCollection } from 'astro:content'
@@ -19,28 +20,6 @@ const allWorkProjects = await getCollection('blog', ({ id }) => {
 const sortedBlogPosts = allWorkProjects.sort((a: any, b: any) => {
 	return new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
 })
-
-// Format and hold the formatted author name in one statement
-const formattedAuthorName = (author: string) =>
-	author
-		.split('-')
-		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-		.join(' ')
-
-const postSubtitle = (author: string | undefined, dateStr: string) => {
-	const date = new Date(dateStr).toLocaleDateString('en-US', {
-		year: 'numeric',
-		month: 'long',
-		day: 'numeric'
-	})
-
-	if (author) {
-		const formattedName = formattedAuthorName(author)
-		return `<a href="/blog/author/${author}" class="transition-colors delay-300">${formattedName}, ${date}</a>`
-	}
-
-	return date
-}
 ---
 
 <Section classes="overflow-visible!">
