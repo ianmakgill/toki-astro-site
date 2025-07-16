@@ -74,7 +74,6 @@ const postSubtitle = (author: string | undefined, dateStr: string) => {
 						sortedBlogPosts.slice(0, 6).map((post: any, index: number) => (
 							<div class="swiper-slide" style={`width: ${index === 0 ? '800px' : '400px'}`}>
 								<BasicCard
-									classes="mb-12"
 									title={post.data.title}
 									titleLink={`/blog/${post.id}`}
 									subtitle={postSubtitle(post.data.author, post.data.pubDate)}
@@ -83,6 +82,7 @@ const postSubtitle = (author: string | undefined, dateStr: string) => {
 										image: post.data.image,
 										video: post.data.video
 									})}
+									classes="h-full"
 								>
 									<p class="line-clamp-3">{post.data.description}</p>
 								</BasicCard>

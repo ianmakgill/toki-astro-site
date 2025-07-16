@@ -57,7 +57,7 @@ const hasCardBodyContent = !!Astro.slots.default
 ---
 
 <CardContainer
-	classes={`${orientation === 'horizontal' ? 'card--horizontal' : ''} ${classes ?? ''}`.trim()}
+	classes={`${orientation === 'horizontal' ? 'card--horizontal h-full' : ''} ${classes ?? ''}`.trim()}
 	link={link}
 	decoration={decoration}
 	style={style}
@@ -83,11 +83,7 @@ const hasCardBodyContent = !!Astro.slots.default
 				video={video}
 				width={300}
 				height={400}
-				class:list={[
-					'card__media',
-					{ [`${cardMediaClasses}`]: cardMediaClasses },
-					{ [`block max-h-[400px] w-1/2 object-cover`]: orientation === 'horizontal' }
-				]}
+				classes={`card__media ${cardMediaClasses ? cardMediaClasses : ''} ${orientation === 'horizontal' ? 'block max-h-[400px]! w-1/2 object-cover' : ''}`}
 			/>
 		)
 	}
