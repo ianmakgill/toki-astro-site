@@ -3,8 +3,7 @@ title: 'Stop Adding Sections — Start Adding Personality'
 subtitle: 'Good websites don’t just organize information — they express identity. It’s time to stop blending in and start standing out.'
 pubDate: 2024-07-03T05:00:00.000Z
 author: 'marcus-delgado'
-description: 'We see it all the time: a homepage stuffed with blocks, CTAs, carousels, and buzzwords — and yet it still feels flat. More layout isn’t the answer. What most brands are missing is tone, identity, and a point of view. In this post, we talk about how personality beats padding every time, and share a few ways to bring your brand to life with better copy, smarter structure, and design choices that actually reflect who you are.'
-introduction: 'So many websites feel the same: neatly stacked sections, generic icons, one-size-fits-all layouts. But a brand is more than a collection of components — it’s a feeling. Personality doesn’t come from structure alone; it comes from choices. How you name a button. The image you choose. The tone of your error message. When you stop relying on default templates and start speaking in your brand’s true voice, the entire experience shifts. Suddenly, your site doesn’t just function — it resonates.'
+description: 'So many websites feel the same: neatly stacked sections, generic icons, one-size-fits-all layouts. But a brand is more than a collection of components — it’s a feeling. Personality doesn’t come from structure alone; it comes from choices. How you name a button. The image you choose. The tone of your error message. When you stop relying on default templates and start speaking in your brand’s true voice, the entire experience shifts. Suddenly, your site doesn’t just function — it resonates.'
 image: '/collections/blog/images/image-04.webp'
 ---
 

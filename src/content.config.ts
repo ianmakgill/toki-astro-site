@@ -22,7 +22,6 @@ const blog = defineCollection({
 			pubDate: z.date(),
 			author: z.string(),
 			description: z.string(),
-			introduction: z.string().optional(),
 			image: z.string().optional(),
 			video: z.string().optional()
 		})
