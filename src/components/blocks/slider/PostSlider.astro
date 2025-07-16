@@ -22,6 +22,8 @@
 import Card from '../../ui/cards/Card.astro'
 import { Image } from 'astro:assets'
 import Video from '../../ui/Video.astro'
+// - Scripts
+import { postSubtitle } from '../../scripts/postScripts.ts'
 // - Styles
 import '../../../styles/swiper.css'
 
@@ -54,28 +56,6 @@ const {
 	classes = '',
 	slideClasses = ''
 } = Astro.props
-
-// Format and hold the formatted author name in one statement
-const formattedAuthorName = (author: string) =>
-	author
-		.split('-')
-		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-		.join(' ')
-
-const postSubtitle = (author: string | undefined, dateStr: string) => {
-	const date = new Date(dateStr).toLocaleDateString('en-US', {
-		year: 'numeric',
-		month: 'long',
-		day: 'numeric'
-	})
-
-	if (author) {
-		const formattedName = formattedAuthorName(author)
-		return `<a href="/blog/author/${author}" class="transition-colors delay-300">${formattedName}, ${date}</a>`
-	}
-
-	return date
-}
 ---
 
 <div class:list={['swiper', { [`swiper-${id}`]: id }, classes]}>
