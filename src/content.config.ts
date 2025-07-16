@@ -24,8 +24,7 @@ const blog = defineCollection({
 			description: z.string(),
 			introduction: z.string().optional(),
 			image: z.string().optional(),
-			video: z.string().optional(),
-			featured: z.boolean().optional()
+			video: z.string().optional()
 		})
 })
 
