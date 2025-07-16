@@ -76,6 +76,7 @@ const postSubtitle = (author: string | undefined, dateStr: string) => {
 								<BasicCard
 									classes="mb-12"
 									title={post.data.title}
+									titleLink={`/blog/${post.id}`}
 									subtitle={postSubtitle(post.data.author, post.data.pubDate)}
 									{...(index === 0 && {
 										orientation: 'horizontal',
@@ -92,5 +93,5 @@ const postSubtitle = (author: string | undefined, dateStr: string) => {
 			</div>
 		</Col>
 	</Row>
-	<script type="module" src="/src/components/scripts/init-swiper-posts.js"></script>
+	<script type="module" src="/src/components/scripts/post-slider.js"></script>
 </Section>
