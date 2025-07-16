@@ -16,7 +16,7 @@ const {
 	width = 470,
 	height = 600,
 	muted = true,
-	autoplay = true,
+	autoplay = false,
 	loop = true,
 	classes = ''
 } = Astro.props
@@ -25,9 +25,9 @@ const {
 <video
 	width={width}
 	height={height}
-	muted={muted}
-	autoplay={autoplay}
-	loop={loop}
+	{...muted == true ? { muted } : {}}
+	{...autoplay == true ? { autoplay } : {}}
+	{...loop == true ? { loop } : {}}
 	id={id}
 	class={`video-in-viewport ${classes}`}
 >
