@@ -108,7 +108,7 @@ const bgStyle = bg
 <style>
 	@reference '../../styles/global.css';
 	.section {
-		@apply relative overflow-hidden py-12 lg:py-20 [&.dark:not([class*='bg-'])]:bg-neutral-950 [&.light]:bg-white [&.light:not([class*='bg-'])]:bg-white [&.section--sticky-col_.container]:h-full;
+		@apply relative overflow-hidden py-12 lg:py-20 [&.dark:not([class*='bg-'])]:bg-neutral-950 [&.light:not([class*='bg-'])]:bg-white [&.light]:bg-white [&.section--sticky-col_.container]:h-full;
 	}
 	.section--v-allign-top {
 		@apply flex flex-col justify-start;
@@ -123,13 +123,13 @@ const bgStyle = bg
 		@apply absolute inset-0;
 	}
 	.container {
-		@apply relative z-1 mx-auto px-6 in-[.section--fullwidth]:max-w-full in-[.section--fullwidth]:overflow-visible [.section--fullwidth_&]:md:px-0;
+		@apply z-1 in-[.section--fullwidth]:max-w-full in-[.section--fullwidth]:overflow-visible relative mx-auto px-6 [.section--fullwidth_&]:md:px-0;
 	}
 	.container__track {
-		@apply in-[.section--fullwidth-right]:w-screen;
+		@apply lg:in-[.section--fullwidth-right]:w-screen;
 	}
 	/* Section types */
 	.section--alt {
-		@apply mx-auto w-[calc(100%-3rem)] overflow-hidden border border-neutral-100 bg-[url('/bgs/alt-light.webp')] bg-size-[240px] lg:max-w-[1700px] lg:overflow-visible dark:border-neutral-800 dark:bg-[url('/bgs/alt-dark.webp')];
+		@apply bg-size-[240px] mx-auto w-[calc(100%-3rem)] overflow-hidden border border-neutral-100 bg-[url('/bgs/alt-light.webp')] lg:max-w-[1700px] lg:overflow-visible dark:border-neutral-800 dark:bg-[url('/bgs/alt-dark.webp')];
 	}
 </style>
