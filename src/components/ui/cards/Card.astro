@@ -54,6 +54,10 @@ const {
 
 /* Check if slot has content */
 const hasCardBodyContent = !!Astro.slots.default
+
+// Dynamic wrapper for horizontal orientation
+const Wrapper = orientation === 'horizontal' ? 'div' : Fragment
+const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } : {}
 ---
 
 <CardContainer
@@ -72,7 +76,7 @@ const hasCardBodyContent = !!Astro.slots.default
 				class:list={[
 					'card__media',
 					{ [`${cardMediaClasses}`]: cardMediaClasses },
-					{ [`block w-1/2 object-cover`]: orientation === 'horizontal' }
+					{ [`block w-full object-cover lg:w-1/2`]: orientation === 'horizontal' }
 				]}
 			/>
 		)
@@ -83,55 +87,35 @@ const hasCardBodyContent = !!Astro.slots.default
 				video={video}
 				width={300}
 				height={400}
-				classes={`card__media ${cardMediaClasses ? cardMediaClasses : ''} ${orientation === 'horizontal' ? 'block max-h-[400px]! w-1/2 object-cover' : ''}`}
+				classes={`card__media ${cardMediaClasses ? cardMediaClasses : ''} ${orientation === 'horizontal' ? 'block max-h-[400px]! w-full object-cover lg:w-1/2!' : ''}`}
 			/>
 		)
 	}
-	{
-		orientation === 'horizontal' ? (
-			<div class="card__content">
-				{title && (
-					<div class:list={['card__header', { [`${cardHeaderClasses}`]: cardHeaderClasses }]}>
-						{titleLink ? (
-							<a href={titleLink} class="card__header-title h3 transition-colors delay-300">
-								{title}
-							</a>
-						) : (
-							<h3 class="card__header-title">{title}</h3>
-						)}
-						{subtitle && <span class="card__header-subtitle" set:html={subtitle} />}
-					</div>
-				)}
+	<!-- Dynamic wrapper depending on orientation -->
+	<Wrapper {...wrapperProps}>
+		{
+			title && (
+				<div class:list={['card__header', { [cardHeaderClasses]: cardHeaderClasses }]}>
+					{titleLink ? (
+						<a href={titleLink} class="card__header-title h3 transition-colors delay-300">
+							{title}
+						</a>
+					) : (
+						<h3 class="card__header-title">{title}</h3>
+					)}
+					{subtitle && <span class="card__header-subtitle" set:html={subtitle} />}
+				</div>
+			)
+		}
 
-				{hasCardBodyContent && (
-					<div class:list={['card__body', { [`${cardBodyClasses}`]: cardBodyClasses }]}>
-						<slot />
-					</div>
-				)}
-			</div>
-		) : (
-			<>
-				{title && (
-					<div class:list={['card__header', { [`${cardHeaderClasses}`]: cardHeaderClasses }]}>
-						{titleLink ? (
-							<a href={titleLink} class="card__header-title h3 transition-colors delay-300">
-								{title}
-							</a>
-						) : (
-							<h3 class="card__header-title">{title}</h3>
-						)}
-						{subtitle && <span class="card__header-subtitle" set:html={subtitle} />}
-					</div>
-				)}
-
-				{hasCardBodyContent && (
-					<div class:list={['card__body', { [`${cardBodyClasses}`]: cardBodyClasses }]}>
-						<slot />
-					</div>
-				)}
-			</>
-		)
-	}
+		{
+			hasCardBodyContent && (
+				<div class:list={['card__body', { [cardBodyClasses]: cardBodyClasses }]}>
+					<slot />
+				</div>
+			)
+		}
+	</Wrapper>
 </CardContainer>
 
 <style>
@@ -155,6 +139,6 @@ const hasCardBodyContent = !!Astro.slots.default
 		@apply mb-0;
 	}
 	.card__content {
-		@apply block max-w-1/2;
+		@apply block max-w-full lg:max-w-1/2;
 	}
 </style>
