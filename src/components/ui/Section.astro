@@ -1,26 +1,28 @@
 ---
 // Section
 // ------------
-// Description: a foundational component representing a section of content within page. The section component can contain any number of rows.
+// Description: a foundational component representing a section of content within a page. The section can contain any number of rows.
 // Properties:
-// - Id: the id of the section
-// - FullWidth: whether the section is will expand to full width or not
-// - FullWidthRight: whether the section is will expand to full width on the right or not
-// - StickyCol: specifies wether the section can contain a sticky column or not
-// - Bg: the background image of the section
-// - BgPosition: the position of the background (center, top, bottom)
-// - BgHeight: the height of the background
-// - BgSize: the size of the background (cover, contain)
-// - BgClasses: additional classes for the background
-// - Decoration: the decoration of the section (corners, all, none)
-// - Type: the type of the section (alt, none)
-// - classes: additional classes
+// - id: the id of the section
+// - fullWidth: whether the section expands to full width
+// - fullWidthRight: whether the section expands to full width on the right side
+// - stickyCol: specifies whether the section contains a sticky column
+// - vAlign: vertical alignment of the section content
+// - bg: the background image of the section
+// - bgPosition: position of the background image (center, top, bottom)
+// - bgHeight: height of the background image
+// - bgSize: size of the background image (cover, contain)
+// - bgClasses: additional classes for the background container
+// - decoration: decoration style of the section (corners, all, none)
+// - type: type of section styling (alt, none)
+// - classes: additional classes for the section container
 
 // Components
 // - UI
 import Decorations from '../../components/ui/Decor.astro'
 
-// Props
+// Content
+// - Props
 type BgProps = {
 	src: string
 	width: number
@@ -108,7 +110,7 @@ const bgStyle = bg
 <style>
 	@reference '../../styles/global.css';
 	.section {
-		@apply relative overflow-hidden py-12 lg:py-20 [&.dark:not([class*='bg-'])]:bg-neutral-950 [&.light:not([class*='bg-'])]:bg-white [&.light]:bg-white [&.section--sticky-col_.container]:h-full;
+		@apply relative overflow-hidden py-12 lg:py-20 [&.dark:not([class*='bg-'])]:bg-neutral-950 [&.light]:bg-white [&.light:not([class*='bg-'])]:bg-white [&.section--sticky-col_.container]:h-full;
 	}
 	.section--v-allign-top {
 		@apply flex flex-col justify-start;
@@ -123,13 +125,13 @@ const bgStyle = bg
 		@apply absolute inset-0;
 	}
 	.container {
-		@apply z-1 in-[.section--fullwidth]:max-w-full in-[.section--fullwidth]:overflow-visible relative mx-auto px-6 [.section--fullwidth_&]:md:px-0;
+		@apply relative z-1 mx-auto px-6 in-[.section--fullwidth]:max-w-full in-[.section--fullwidth]:overflow-visible [.section--fullwidth_&]:md:px-0;
 	}
 	.container__track {
 		@apply lg:in-[.section--fullwidth-right]:w-screen;
 	}
 	/* Section types */
 	.section--alt {
-		@apply bg-size-[240px] mx-auto w-[calc(100%-3rem)] overflow-hidden border border-neutral-100 bg-[url('/bgs/alt-light.webp')] lg:max-w-[1700px] lg:overflow-visible dark:border-neutral-800 dark:bg-[url('/bgs/alt-dark.webp')];
+		@apply mx-auto w-[calc(100%-3rem)] overflow-hidden border border-neutral-100 bg-[url('/bgs/alt-light.webp')] bg-size-[240px] lg:max-w-[1700px] lg:overflow-visible dark:border-neutral-800 dark:bg-[url('/bgs/alt-dark.webp')];
 	}
 </style>

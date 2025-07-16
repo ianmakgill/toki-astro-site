@@ -1,19 +1,23 @@
 ---
 // Service Card
 // ------------
-// Description: The service card component
+// Description: The service card component (extends Card with specific layout).
 // Properties:
-// - Decoration: the decoration of the card
+// - Decoration: the decoration of the card corners
 // - Title: the title of the card
 // - Subtitle: the subtitle of the card
 // - Image: the main image of the card
-// - Link: If provided, the card will be a link
-// - classes: extra classes
-// - cardBodyClasses: extra classes for the card body
+// - Link: makes the card clickable
+// - Classes: extra classes for the container
+// - CardBodyClasses: extra classes for the card body
+// Reference: https://wind-ui.com/components/cards/
 
+// Components
+// - UI
 import Card from './Card.astro'
 
-// Props
+// Content
+// - Props
 type Props = {
 	decoration?: string
 	title?: string

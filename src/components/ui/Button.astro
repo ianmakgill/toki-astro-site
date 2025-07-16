@@ -1,19 +1,20 @@
 ---
 // Button
 // ------------
-// Description: Buttons are interactive elements activated by a user with a mouse, keyboard, or tap
+// Description: Interactive button element with various types, styles, and sizes.
 // Properties:
-// - Type: the type of the button (link, button, submit, reset). If its type is link, the button will be rendered as an anchor tag
-// - Size: the size of the button (lg, base, sm)
-// - Link: the link of the button (if type is link)
-// - Modal: The id of the modal that the button can trigger (optional)
-// - Style: the style of the button (primary, secondary, neutral)
-// - Variation: the variation of the button (default, outline, link)
-// - Elevated: whether the button is elevated or not (optional)
-// - classes: additional classes
+// - Type: button type (link, button, submit, reset)
+// - Size: button size (lg, base, sm)
+// - Link: URL for link type buttons
+// - Modal: ID of modal triggered by the button (optional)
+// - Style: button style (primary, secondary, neutral, white)
+// - Variation: button variation (default, outline, link)
+// - Elevated: whether the button has an elevated style (optional)
+// - Classes: additional CSS classes
 // Reference: https://wind-ui.com/components/buttons/
 
-// Props
+// Content
+// - Props
 type Props = {
 	type?: 'link' | 'button' | 'submit' | 'reset'
 	size?: 'lg' | 'base' | 'sm'
@@ -74,7 +75,7 @@ const isAbsoluteURL = (url: string) => /^https?:\/\//i.test(url)
 <style>
 	@reference '../../styles/global.css';
 	.button {
-		@apply focus-visible:outline-hidden inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-sm font-bold tracking-wide transition duration-300 disabled:cursor-not-allowed disabled:shadow-none;
+		@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm font-bold tracking-wide whitespace-nowrap transition duration-300 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:shadow-none;
 	}
 
 	.button--lg {
