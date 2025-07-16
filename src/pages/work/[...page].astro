@@ -14,8 +14,7 @@ import Hero from '../../components/blocks/hero/BasicHeroCTA.astro'
 import Testimonials from '../../components/blocks/testimonials/TestimonialsBasic.astro'
 import BrandSlider from '../../components/blocks/slider/BrandSlider.astro'
 // - UI
-import Work from '../../components/ui/cards/MultipurposeCard.astro'
-import { Image } from 'astro:assets'
+import Card from '../../components/ui/cards/Card.astro'
 // - Collection
 import { getCollection } from 'astro:content'
 
@@ -60,9 +59,11 @@ const sortedWorkProjects = page.data.sort((a: any, b: any) => {
 						</div>
 					</Col>
 					<Col span="9">
-						<Work
-							cardLink={`/work/${post.id}`}
+						<Card
+							image={post.data.featuredImage}
+							link={`/work/${post.id}`}
 							cardBodyClasses="order-2 text-neutral-700 lg:order-1 col-span-1 lg:flex-1"
+							cardMediaClasses="order-1 col-span-1 w-full object-cover lg:order-2 lg:flex-1"
 							classes="divide-x divide-neutral-100 min-h-60 relative lg:flex-row!"
 						>
 							<p>{post.data.description}</p>
@@ -71,17 +72,7 @@ const sortedWorkProjects = page.data.sort((a: any, b: any) => {
 									<li>{item}</li>
 								))}
 							</ul>
-							{post.data.featuredImage && (
-								<Image
-									src={post.data.featuredImage}
-									alt="Project image"
-									class="order-1 col-span-1 w-full object-cover lg:order-2 lg:flex-1"
-									width={600}
-									height={400}
-									slot="bottom"
-								/>
-							)}
-						</Work>
+						</Card>
 					</Col>
 				</Row>
 			))

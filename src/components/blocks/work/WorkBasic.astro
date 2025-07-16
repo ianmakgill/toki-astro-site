@@ -5,10 +5,9 @@ import Section from '../../ui/Section.astro'
 import Row from '../../ui/Row.astro'
 import Col from '../../ui/Col.astro'
 // - UI
-import Card from '../../ui/cards/MultipurposeCard.astro'
+import Card from '../../ui/cards/Card.astro'
 import Button from '../../ui/Button.astro'
 import { Icon } from 'astro-icon/components'
-import { Image } from 'astro:assets'
 
 // - Collection
 import { getCollection } from 'astro:content'
@@ -49,9 +48,11 @@ const sortedWorkProjects = allWorkProjects.sort((a: any, b: any) => {
 				</Col>
 				<Col span="9">
 					<Card
-						cardLink={`/work/${post.id}`}
-						cardBodyClasses="order-2 text-neutral-700 lg:order-1 col-span-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-x divide-neutral-100 p-0! *:flex-1 *:p-7.5! [&_p]:m-0! col-span-2"
+						image={post.data.featuredImage}
+						link={`/work/${post.id}`}
 						classes="divide-x divide-neutral-100 min-h-60 relative grid! grid-cols-1! lg:grid-cols-2! group"
+						cardMediaClasses="absolute right-0 top-0 order-1 col-span-1 hidden h-full w-1/2 object-cover opacity-0 transition-opacity delay-300 group-hover:opacity-100 lg:order-2 lg:block lg:flex-1"
+						cardBodyClasses="order-2 text-neutral-700 lg:order-1 col-span-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-x divide-neutral-100 p-0! *:flex-1 *:p-7.5! [&_p]:m-0! col-span-2"
 					>
 						<p>{post.data.description}</p>
 						<ul>
@@ -59,26 +60,9 @@ const sortedWorkProjects = allWorkProjects.sort((a: any, b: any) => {
 								<li>{item}</li>
 							))}
 						</ul>
-						{post.data.featuredImage && (
-							<Image
-								src={post.data.featuredImage}
-								alt="Project image"
-								class="project-card__image"
-								width={600}
-								height={400}
-								slot="bottom"
-							/>
-						)}
 					</Card>
 				</Col>
 			</Row>
 		))
 	}
 </Section>
-
-<style>
-	@reference '../../../styles/global.css';
-	.project-card__image {
-		@apply absolute top-0 right-0 order-1 col-span-1 hidden h-full w-1/2 object-cover opacity-0 transition-opacity delay-300 group-hover:opacity-100 lg:order-2 lg:block lg:flex-1;
-	}
-</style>

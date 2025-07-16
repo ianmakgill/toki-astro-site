@@ -1,0 +1,30 @@
+---
+// Components
+// - UI
+import Card from './Card.astro'
+// - Scripts
+import { postSubtitle } from '../../../components/scripts/postScripts.ts'
+
+// Content
+// - Props
+type Props = {
+	title?: string
+	image?: any
+	video?: any
+	link?: string
+	author?: string
+	date?: string
+	classes?: string
+}
+const { title = '', image, video, link, classes, author, date } = Astro.props
+---
+
+<div class="flex flex-col gap-7.5">
+	<Card
+		image={image}
+		video={video}
+		classes={`max-h-[600px] ${classes ? classes : ''}`}
+		cardMediaClasses="h-full max-h-[600px] w-full object-cover lg:min-h-[600px]"
+	/>
+	<Card title={title} subtitle={postSubtitle(author, date)} titleLink={`/blog/${link}`} />
+</div>

@@ -29,7 +29,7 @@ const {
 	{...autoplay ? { autoplay: true } : {}}
 	{...loop ? { loop: true } : {}}
 	id={id}
-	class={`video-in-viewport ${classes}`}
+	class={`video-in-viewport w-full h-full object-cover ${classes}`}
 >
 	<source src={video} type="video/mp4" />
 </video>
