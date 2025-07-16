@@ -30,61 +30,37 @@ import service04 from '../../../assets/services/service-04.webp'
 				title="Design That Flows"
 				subtitle="Good design should feel invisible. We craft user experiences that just make sense and look awesome — no extra thinking required. From intuitive flows to pixel-perfect interactions, we make sure every tap, click, and scroll feels effortless."
 				link="/services"
-				classes="h-full"
+				classes="pb-[580px]"
 			>
 				<Image src={service01} alt="Design That Flows" width={600} height={500} />
 			</Service>
 		</Col>
 		<Col span="8" classes="flex flex-col gap-7.5">
-			<div class="flex flex-col gap-7.5 lg:flex-row">
+			<div class="gap-7.5 flex">
 				<Service
 					title="Brands That Stick."
 					subtitle="Logos, colors, type — we craft the DNA of your brand so it shows up sharp, scroll-stopping, and unmistakably you."
 					link="/services"
-					classes="flex-1"
+					classes="flex-1 pb-[250px]"
 				>
-					<div class="card__image-container h-[260px]" slot="bottom">
-						<Image
-							src={service02}
-							alt="Brands That Stick."
-							class="card__image"
-							width={600}
-							height={500}
-						/>
-					</div>
+					<Image src={service02} alt="Brands That Stick." width={600} height={400} />
 				</Service>
 				<Service
 					title="Code That Behaves."
 					subtitle="From quick-launch sites to fully custom builds, we make sure what you see is what actually works."
 					link="/services"
-					classes="flex-1"
+					classes="flex-1 pb-[250px]"
 				>
-					<div class="card__image-container h-[260px]" slot="bottom">
-						<Image
-							src={service03}
-							alt="Code That Behaves."
-							class="card__image"
-							width={600}
-							height={500}
-						/>
-					</div>
+					<Image src={service03} alt="Code That Behaves." width={600} height={400} />
 				</Service>
 			</div>
 			<Service
 				title="Motion That Moves You."
 				subtitle="Animation brings brands to life — literally. We use motion to grab attention, tell stories, and make every experience feel like magic."
 				link="/services"
-				classes="lg:[&_div]:first:max-w-106"
+				classes="h-full"
 			>
-				<div class="card__image-container h-[260px]" slot="bottom">
-					<Image
-						src={service04}
-						alt="Motion That Moves You."
-						class="card__image"
-						width={600}
-						height={500}
-					/>
-				</div>
+				<Image src={service04} alt="Motion That Moves You." width={600} height={500} />
 			</Service>
 		</Col>
 	</Row>
@@ -92,11 +68,4 @@ import service04 from '../../../assets/services/service-04.webp'
 
 <style>
 	@reference '../../../styles/global.css';
-
-	.card__image-container {
-		@apply relative overflow-hidden;
-	}
-	.card__image {
-		@apply absolute bottom-0 right-0 z-0;
-	}
 </style>
