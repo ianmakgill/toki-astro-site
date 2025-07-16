@@ -52,7 +52,7 @@ const sortedBlogPosts = allWorkProjects.sort((a: any, b: any) => {
 					{
 						sortedBlogPosts.slice(0, 6).map((post: any, index: number) => (
 							<div
-								class={`swiper-slide h-auto! w-full self-stretch ${index === 0 ? 'lg:w-[800px]' : 'lg:w-[400px]'}`}
+								class={`swiper-slide h-auto! w-full self-stretch ${index === 0 ? 'lg:w-[800px]!' : 'lg:w-[400px]!'}`}
 							>
 								<BasicCard
 									title={post.data.title}
