@@ -2,7 +2,7 @@
 // Components
 // - UI
 import { Image } from 'astro:assets'
-import Card from './partials/Card.astro'
+import CardContainer from './partials/CardContainer.astro'
 import Video from '../Video.astro'
 
 // Content
@@ -13,13 +13,13 @@ type Props = {
 	image?: any
 	video?: any
 	link?: string
-	introduction?: string
+	description?: string
 	classes?: string
 }
-const { title = '', image, video, link, classes, subtitle, introduction } = Astro.props
+const { title = '', image, video, link, classes, subtitle, description } = Astro.props
 ---
 
-<Card classes={`gap-9 ${classes}`}>
+<CardContainer classes={`gap-9 ${classes}`}>
 	<div class="pb-0! lg:p-12! lg:pb-0!">
 		{
 			title && (
@@ -48,14 +48,14 @@ const { title = '', image, video, link, classes, subtitle, introduction } = Astr
 	}
 	<div class="pt-0! lg:p-12! lg:pt-0!">
 		{
-			introduction && (
+			description && (
 				<p class="relative leading-6 text-neutral-700 lg:columns-2 dark:text-neutral-200">
-					{introduction}
+					{description}
 				</p>
 			)
 		}
 	</div>
-</Card>
+</CardContainer>
 
 <style>
 	@reference '../../../styles/global.css';

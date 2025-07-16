@@ -2,7 +2,7 @@
 // Components
 // - UI
 import { Image } from 'astro:assets'
-import Card from './partials/Card.astro'
+import CardContainer from './partials/CardContainer.astro'
 import MultipurposeCard from './MultipurposeCard.astro'
 import Video from '../Video.astro'
 
@@ -34,14 +34,14 @@ const subtitle = author
 <div class={`flex flex-col gap-[30px] ${classes}`}>
 	{
 		image && (
-			<Card>
+			<CardContainer>
 				<Image src={image} alt={title} width={470} height={600} class="card-media" />
-			</Card>
+			</CardContainer>
 		)
 	}
 	{
 		video && (
-			<Card>
+			<CardContainer>
 				<Video
 					video={video}
 					width={470}
@@ -51,7 +51,7 @@ const subtitle = author
 					loop
 					classes="h-full max-h-[600px] w-full object-cover lg:min-h-[600px]"
 				/>
-			</Card>
+			</CardContainer>
 		)
 	}
 

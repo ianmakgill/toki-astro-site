@@ -6,7 +6,7 @@
 
 // Components
 // - UI
-import Card from './partials/Card.astro'
+import CardContainer from './partials/CardContainer.astro'
 
 // Props
 type Props = {
@@ -33,7 +33,7 @@ const {
 } = Astro.props
 ---
 
-<Card classes={classes} link={cardLink} decoration={decoration} style={style}>
+<CardContainer classes={classes} link={cardLink} decoration={decoration} style={style}>
 	<slot name="top" />
 	<div class={`p-[30px] ${cardBodyClasses}`}>
 		{
@@ -54,7 +54,7 @@ const {
 		<slot />
 	</div>
 	<slot name="bottom" />
-</Card>
+</CardContainer>
 <style>
 	@reference '../../../styles/global.css';
 
