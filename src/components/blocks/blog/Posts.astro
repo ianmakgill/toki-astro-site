@@ -72,7 +72,10 @@ const postSubtitle = (author: string | undefined, dateStr: string) => {
 				<div class="swiper-wrapper">
 					{
 						sortedBlogPosts.slice(0, 6).map((post: any, index: number) => (
-							<div class="swiper-slide" style={`width: ${index === 0 ? '800px' : '400px'}`}>
+							<div
+								class="swiper-slide h-auto! self-stretch"
+								style={`width: ${index === 0 ? '800px' : '400px'}`}
+							>
 								<BasicCard
 									title={post.data.title}
 									titleLink={`/blog/${post.id}`}
