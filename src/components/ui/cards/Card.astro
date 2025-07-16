@@ -17,7 +17,7 @@
 // Components
 // - UI
 import { Image } from 'astro:assets'
-import Card from './partials/Card.astro'
+import CardContainer from './partials/CardContainer.astro'
 import Video from '../../ui/Video.astro'
 
 // Props
@@ -56,7 +56,7 @@ const {
 const hasCardBodyContent = !!Astro.slots.default
 ---
 
-<Card
+<CardContainer
 	classes={`${orientation === 'horizontal' ? 'card--horizontal' : ''} ${classes ?? ''}`.trim()}
 	link={link}
 	decoration={decoration}
@@ -133,7 +133,7 @@ const hasCardBodyContent = !!Astro.slots.default
 			</>
 		)
 	}
-</Card>
+</CardContainer>
 
 <style>
 	@reference '../../../styles/global.css';
@@ -156,6 +156,6 @@ const hasCardBodyContent = !!Astro.slots.default
 		@apply mb-0;
 	}
 	.card__content {
-		@apply max-w-1/2 block;
+		@apply block max-w-1/2;
 	}
 </style>
