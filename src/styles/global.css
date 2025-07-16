@@ -45,6 +45,7 @@
 
 	/* Spacing */
 	--spacing-7.5: 30px;
+	--spacing-15: 60px;
 
 	/* Animations */
 	--animate-dropdown: dropdown 300ms ease-in-out forwards;
