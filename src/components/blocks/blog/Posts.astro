@@ -47,11 +47,7 @@ const sortedBlogPosts = allWorkProjects.sort((a, b) => {
 					slidesPerView: 'auto',
 					loop: true,
 					spaceBetween: 30,
-					speed: 1000,
-					autoplay: {
-						delay: 5000,
-						disableOnInteraction: false
-					}
+					speed: 1000
 				}}
 				class="cursor-grab"
 			>
@@ -59,7 +55,7 @@ const sortedBlogPosts = allWorkProjects.sort((a, b) => {
 					{
 						sortedBlogPosts.slice(0, 6).map((post, index) => (
 							<SwiperSlide
-								class={`h-auto! w-full self-stretch ${index === 0 ? 'lg:w-[800px]!' : 'lg:w-[400px]!'}`}
+								class={`w-full self-stretch lg:h-auto! ${index === 0 ? 'lg:w-[800px]!' : 'lg:w-[400px]!'}`}
 							>
 								<BasicCard
 									title={post.data.title}
