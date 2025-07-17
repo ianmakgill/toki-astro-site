@@ -56,10 +56,10 @@ const sortedBlogPosts = allWorkProjects.sort((a: any, b: any) => {
 								video={post.data.video}
 								classes="h-full"
 								cardMediaClasses="order-2 max-h-[380px] w-full object-cover"
-								cardHeaderClasses="p-12! pb-7.5! [&_span]:text-[21px]! [&_span]:leading-9! [&_span]:max-w-[600px] [&_span]:inline-block!"
-								cardBodyClasses="order-3 p-12! pt-7.5!"
+								cardHeaderClasses="lg:p-12! lg:pb-7.5! pb-6! [&_span]:lg:text-[21px]! [&_span]:lg:leading-9! [&_span]:max-w-[600px] [&_span]:inline-block!"
+								cardBodyClasses="order-3 lg:p-12! lg:pt-7.5! pt-6!"
 							>
-								<p class="columns-2 gap-6">{post.data.description}</p>
+								<p class="columns-none line-clamp-8 gap-6 lg:columns-2">{post.data.description}</p>
 							</Card>
 						</Col>
 					)
