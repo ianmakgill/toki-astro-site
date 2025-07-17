@@ -6,7 +6,7 @@ export const formattedAuthorName = (author: string) =>
 		.join(' ')
 
 // Returns a subtitle with the author link and date, or just the date if no author.
-export const postSubtitle = (author: string | undefined, dateStr: string | undefined) => {
+export const postSubtitle = (author: any, dateStr: any) => {
 	const date = dateStr
 		? new Date(dateStr).toLocaleDateString('en-US', {
 				year: 'numeric',
