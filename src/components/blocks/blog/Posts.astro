@@ -1,5 +1,6 @@
 ---
-// Components
+import { Swiper, SwiperWrapper, SwiperSlide } from 'astro-swiper'
+
 // - Layout
 import Section from '../../ui/Section.astro'
 import Row from '../../ui/Row.astro'
@@ -13,11 +14,9 @@ import { postSubtitle } from '../../scripts/postScripts.ts'
 
 // - Collection
 import { getCollection } from 'astro:content'
-const allWorkProjects = await getCollection('blog', ({ id }) => {
-	return id
-})
-// Function to sort case studies by date
-const sortedBlogPosts = allWorkProjects.sort((a: any, b: any) => {
+const allWorkProjects = await getCollection('blog', ({ id }) => id)
+
+const sortedBlogPosts = allWorkProjects.sort((a, b) => {
 	return new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
 })
 ---
@@ -32,27 +31,40 @@ const sortedBlogPosts = allWorkProjects.sort((a: any, b: any) => {
 			</p>
 		</Col>
 		<Col span="6" classes="self-end lg:justify-self-end">
-			<Button size="lg" variation="link" link="/blog" classes="text-base!  font-medium!">
+			<Button size="lg" variation="link" link="/blog" classes="text-base! font-medium!">
 				<Icon name="plus-bold" class="size-2" />
 				view all
-			</Button></Col
-		>
+			</Button>
+		</Col>
 	</Row>
 </Section>
+
 <Section fullWidthRight classes="pt-0!">
 	<Row>
 		<Col span="12">
-			<div class="swiper cursor-grab" id="blog">
-				<div class="swiper-wrapper">
+			<Swiper
+				options={{
+					slidesPerView: 'auto',
+					loop: true,
+					spaceBetween: 30,
+					speed: 1000,
+					autoplay: {
+						delay: 5000,
+						disableOnInteraction: false
+					}
+				}}
+				class="cursor-grab"
+			>
+				<SwiperWrapper>
 					{
-						sortedBlogPosts.slice(0, 6).map((post: any, index: number) => (
-							<div
-								class={`swiper-slide h-auto! w-full self-stretch ${index === 0 ? 'lg:w-[800px]!' : 'lg:w-[400px]!'}`}
+						sortedBlogPosts.slice(0, 6).map((post, index) => (
+							<SwiperSlide
+								class={`h-auto! w-full self-stretch ${index === 0 ? 'lg:w-[800px]!' : 'lg:w-[400px]!'}`}
 							>
 								<BasicCard
 									title={post.data.title}
 									titleLink={`/blog/${post.id}`}
-									subtitle={postSubtitle(post.data.author, post.data.pubDate)}
+									subtitle={postSubtitle(post.data.author, post.data.pubDate.toISOString())}
 									{...(index === 0 && {
 										orientation: 'horizontal',
 										image: post.data.image,
@@ -62,12 +74,11 @@ const sortedBlogPosts = allWorkProjects.sort((a: any, b: any) => {
 								>
 									<p class="line-clamp-5">{post.data.description}</p>
 								</BasicCard>
-							</div>
+							</SwiperSlide>
 						))
 					}
-				</div>
-			</div>
+				</SwiperWrapper>
+			</Swiper>
 		</Col>
 	</Row>
-	<script type="module" src="/src/components/scripts/post-slider.js"></script>
 </Section>
