@@ -7,7 +7,8 @@ list:
     'Visual storytelling concept rooted in product benefits',
     'Fully responsive homepage with interactive sections',
     'Bold layout system with intentional whitespace',
-    'Animations that explain technical ideas visually'
+    'Animations that explain technical ideas visually',
+    'Clear typographic hierarchy supporting the design'
   ]
 featuredImage: '/collections/work/lunar-tech.jpg'
 ---

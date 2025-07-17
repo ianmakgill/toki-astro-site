@@ -101,7 +101,10 @@ const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } :
 			title && (
 				<div class:list={['card__header', { [cardHeaderClasses]: cardHeaderClasses }]}>
 					{titleLink ? (
-						<a href={titleLink} class="card__header-title h3 transition-colors delay-300">
+						<a
+							href={titleLink}
+							class="card__header-title h3 dark:hover:text-primary-100! transition-colors delay-300"
+						>
 							{title}
 						</a>
 					) : (
@@ -131,7 +134,7 @@ const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } :
 		@apply mb-0;
 	}
 	.card__header-subtitle {
-		@apply text-sm font-light text-neutral-500;
+		@apply text-sm font-light text-neutral-500 dark:text-neutral-200;
 	}
 	.card__body {
 		@apply p-7.5;

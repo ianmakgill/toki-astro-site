@@ -17,7 +17,12 @@ interface Props {
 const { classes } = Astro.props
 ---
 
-<Section decoration="all" type="alt" bgSize="padded">
+<Section
+	decoration="all"
+	type="alt"
+	bgSize="padded"
+	classes="[&_.container]:px-3! [&_.container]:lg:px-6! pt-6! lg:pt-20!"
+>
 	<Row classes="lg:gap-7.5!">
 		{
 			testimonialData.map((item: any) => (
