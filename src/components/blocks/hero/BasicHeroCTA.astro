@@ -14,8 +14,12 @@ type Props = {
 	text?: string
 	titleSpan?: string
 	type?: 'basic' | 'vertical'
+	textStyle?: 'none' | 'card'
 }
-const { title = '', text = '', type = 'basic', titleSpan = '6' } = Astro.props
+const { title = '', text = '', type = 'basic', titleSpan = '6', textStyle = 'card' } = Astro.props
+
+/* Check if slot has content */
+const hasCardBodyContent = !!Astro.slots.default
 ---
 
 <Section classes="lg:py-40!">
@@ -23,21 +27,29 @@ const { title = '', text = '', type = 'basic', titleSpan = '6' } = Astro.props
 		<Col span={titleSpan}>
 			<h1>{title}</h1>
 			{
-				type === 'vertical' && (
-					<BasicCard decoration="all" style="transparent" classes="mt-12 max-w-[720px]">
-						<p class="text-lead">{text}</p>
-					</BasicCard>
-				)
+				type === 'vertical' &&
+					(textStyle === 'none' ? (
+						<p class="text-lead max-w-[600px]">{text}</p>
+					) : (
+						<BasicCard decoration="all" style="transparent" classes="mt-12 max-w-[720px]">
+							<p class="text-lead">{text}</p>
+						</BasicCard>
+					))
 			}
 		</Col>
 		{
-			type === 'basic' && (
-				<Col span="6" classes="self-end">
-					<BasicCard decoration="all" style="transparent">
-						<p class="text-lead">{text}</p>
-					</BasicCard>
-				</Col>
-			)
+			type === 'basic' &&
+				(textStyle === 'none' ? (
+					<Col span="6" classes="self-end">
+						<p class="text-lead max-w-[600px]">{text}</p>
+					</Col>
+				) : (
+					<Col span="6" classes="self-end">
+						<BasicCard decoration="all" style="transparent">
+							<p class="text-lead">{text}</p>
+						</BasicCard>
+					</Col>
+				))
 		}
 	</Row>
 </Section>

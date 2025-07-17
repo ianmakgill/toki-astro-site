@@ -2,6 +2,25 @@
 //Components
 // - Layout
 import Layout from '../layouts/Layout.astro'
+// - Blocks
+import Hero from '../components/blocks/hero/MediaHeroCTA.astro'
+import Statistics from '../components/blocks/stats/Statistics.astro'
+
+// Content
+// - SEO
+const SEO = {
+	title: 'Toki | Agency Theme Template',
+	description:
+		'Toki is a creative studio helping brands find their voice, shape their presence, and make things people remember.'
+}
 ---
 
-<Layout title="Home V2" description="Home V2"> HOME V2 </Layout>
+<Layout title={SEO.title} description={SEO.description}>
+	<Hero
+		title="We design like we mean it."
+		text="We don’t do generic. We do design that fits, moves, and grows with you — grounded in strategy and made to stand out in a sea of sameness."
+	/>
+	<Statistics
+		text="We’re <strong>Toki</strong> — a small, sharp creative studio that believes in good ideas, clean builds, and design that actually does something. We help brands shape their identity, tell their story, and launch digital experiences people remember (for the right reasons)."
+	/>
+</Layout>

@@ -8,14 +8,32 @@ import Col from '../../ui/Col.astro'
 //Content
 // - Data
 import statsData from '../../../data/json-files/statsData.json'
+
+// - Props
+type Props = {
+	title?: string
+	text?: string
+}
+const { title = '', text = '' } = Astro.props
 ---
 
 <Section decoration="all" type="alt" classes="p-0!">
-	<Row classes="sr-only">
-		<Col span="12">
-			<h2>Statistics</h2>
-		</Col>
-	</Row>
+	{
+		(title || text) && (
+			<Row classes="pt-10 lg:pt-20">
+				<Col span="12">
+					{title && <h2>{title}</h2>}
+					{text && (
+						<p
+							class="text-center text-3xl leading-12 font-light [&_strong]:font-semibold"
+							set:html={text}
+						/>
+					)}
+				</Col>
+			</Row>
+		)
+	}
+
 	<Row>
 		{
 			statsData.map(({ number, suffix, title, description }, index) => (
