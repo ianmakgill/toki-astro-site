@@ -25,7 +25,7 @@ const { title = '', text = '' } = Astro.props
 					{title && <h2>{title}</h2>}
 					{text && (
 						<p
-							class="text-center text-3xl leading-12 font-light [&_strong]:font-semibold"
+							class="text-xl leading-12 font-light lg:text-center lg:text-3xl [&_strong]:font-semibold"
 							set:html={text}
 						/>
 					)}
