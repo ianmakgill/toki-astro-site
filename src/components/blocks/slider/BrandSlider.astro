@@ -4,6 +4,8 @@
 import Section from '../../ui/Section.astro'
 import Row from '../../ui/Row.astro'
 import Col from '../../ui/Col.astro'
+// - Blocks
+import TitleSection from '../basic/TitleSection.astro'
 // - UI
 import Slider from '../../ui/slider/ImageSlider.astro'
 import CardContainer from '../../ui/cards/partials/CardContainer.astro'
@@ -38,17 +40,8 @@ type Props = {
 const { title = '', text = '' } = Astro.props
 ---
 
-<Section>
-	{
-		title && (
-			<Row classes="mb-15">
-				<Col span="6">
-					<h2>{title}</h2>
-					<p>{text}</p>
-				</Col>
-			</Row>
-		)
-	}
+{(title || text) && <TitleSection title={title} text={text} classes="pb-15!" />}
+<Section classes={`${title || text ? 'pt-0!' : ''}`}>
 	<Row flex classes="justify-center gap-7.5 flex-col lg:flex-row">
 		<Col classes="w-full flex-1">
 			<CardContainer>

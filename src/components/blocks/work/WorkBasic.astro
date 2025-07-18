@@ -4,10 +4,10 @@
 import Section from '../../ui/Section.astro'
 import Row from '../../ui/Row.astro'
 import Col from '../../ui/Col.astro'
+// - Blocks
+import TitleSection from '../basic/TitleSection.astro'
 // - UI
 import Card from '../../ui/cards/Card.astro'
-import Button from '../../ui/Button.astro'
-import { Icon } from 'astro-icon/components'
 
 // - Collection
 import { getCollection } from 'astro:content'
@@ -20,22 +20,14 @@ const sortedWorkProjects = allWorkProjects.sort((a: any, b: any) => {
 })
 ---
 
-<Section stickyCol classes="overflow-visible!">
-	<Row classes="mb-15">
-		<Col span="6">
-			<h2>Partners, not just projects.</h2>
-			<p>
-				We collaborate with ambitious teams to build brands, launch websites, and design experiences
-				that actually leave a mark. Here’s a peek at some of the journeys we’ve shared.
-			</p>
-		</Col>
-		<Col span="6" classes="self-end lg:justify-self-end">
-			<Button size="lg" variation="link" link="/work" classes="text-base! font-medium!">
-				<Icon name="plus-bold" class="size-2" />
-				view all
-			</Button></Col
-		>
-	</Row>
+<TitleSection
+	title="Partners, not just projects."
+	text="We collaborate with ambitious teams to build brands, launch websites, and design experiences that actually leave a mark. Here’s a peek at some of the journeys we’ve shared."
+	link="/work"
+	classes="pb-15!"
+/>
+
+<Section stickyCol classes="overflow-visible! pt-0!">
 	{
 		sortedWorkProjects.slice(0, 5).map((post: any) => (
 			<Row classes="mb-12">

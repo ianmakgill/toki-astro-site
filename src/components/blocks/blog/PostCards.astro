@@ -8,6 +8,8 @@ import Col from '../../ui/Col.astro'
 import Card from '../../ui/cards/Card.astro'
 import Button from '../../ui/Button.astro'
 import { Icon } from 'astro-icon/components'
+// - Blocks
+import TitleSection from '../basic/TitleSection.astro'
 // - Scripts
 import { postSubtitle } from '../../scripts/postScripts.ts'
 
@@ -22,23 +24,12 @@ const sortedBlogPosts = allWorkProjects.sort((a: any, b: any) => {
 })
 ---
 
-<Section classes="overflow-visible! lg:pb-15!">
-	<Row>
-		<Col span="6">
-			<h2>Stuff we think, and some times regret.</h2>
-			<p>
-				Tips, rants, and stories from the design side of the internet. Smart takes on branding,
-				digital, and creative work.
-			</p>
-		</Col>
-		<Col span="6" classes="self-end lg:justify-self-end">
-			<Button size="lg" variation="link" link="/blog-v2" classes="text-base!  font-medium!">
-				<Icon name="plus-bold" class="size-2" />
-				view all
-			</Button>
-		</Col>
-	</Row>
-</Section>
+<TitleSection
+	title="Stuff we think, and some times regret."
+	text="Tips, rants, and stories from the design side of the internet. Smart takes on branding, digital, and creative work."
+	link="/blog-v2"
+	classes="lg:pb-15!"
+/>
 <Section classes="pt-0!">
 	<Row>
 		{
