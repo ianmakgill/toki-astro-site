@@ -42,15 +42,15 @@ const { title = 'Statistics', text = '' } = Astro.props
 					classes="relative after:hidden lg:after:block after:absolute after:right-0 after:top-0 after:h-full after:w-px after:bg-linear-to-b after:from-stone-200/0 after:via-stone-200 after:to-stone-200/0 dark:after:from-neutral-700/0 dark:after:via-neutral-800 dark:after:to-neutral-800/0 last:after:hidden before:absolute before:bottom-0 before:w-full before:h-px before:bg-linear-to-r before:from-stone-200/0 before:via-stone-200 before:to-stone-200/0 dark:before:from-neutral-800/0 dark:before:via-neutral-800 dark:before:to-neutral-800/0 lg:before:hidden"
 				>
 					<div class="flex h-full flex-col gap-12 py-[40px] lg:px-7.5 lg:py-[80px]">
-						<h3
-							class="counter mb-0! text-5xl! leading-none! lg:text-7xl!"
+						<span
+							class="counter h3 mb-0! text-5xl! leading-none! lg:text-7xl!"
 							data-target={number}
 							data-suffix={suffix}
 						>
 							0
-						</h3>
+						</span>
 						<div class="flex flex-col gap-2">
-							<h4 class="text-2xl! lg:text-3xl! lg:leading-9!">{title}</h4>
+							<span class="h4 text-2xl! lg:text-3xl! lg:leading-9!">{title}</span>
 							<p>{description}</p>
 						</div>
 					</div>
