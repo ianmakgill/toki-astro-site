@@ -19,7 +19,7 @@ type Props = {
 const { title, text, link, classes } = Astro.props
 ---
 
-<Section stickyCol classes={`${classes ? classes : ''}`}>
+<Section classes={`${classes ? classes : ''}`}>
 	<Row>
 		<Col span="6">
 			{title && <h2>{title}</h2>}
@@ -35,5 +35,5 @@ const { title, text, link, classes } = Astro.props
 				</Col>
 			)
 		}
-	</Row></Section
->
+	</Row>
+</Section>

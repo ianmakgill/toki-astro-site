@@ -25,9 +25,6 @@ const {
 	textStyle = 'card',
 	classes
 } = Astro.props
-
-/* Check if slot has content */
-const hasCardBodyContent = !!Astro.slots.default
 ---
 
 <Section classes={`${classes ? classes : ''} lg:py-40!`}>
@@ -35,7 +32,8 @@ const hasCardBodyContent = !!Astro.slots.default
 		<Col span={titleSpan}>
 			<h1>{title}</h1>
 			{
-				type === 'vertical' &&
+				text &&
+					type === 'vertical' &&
 					(textStyle === 'none' ? (
 						<p class="text-lead max-w-[600px]">{text}</p>
 					) : (
@@ -46,7 +44,8 @@ const hasCardBodyContent = !!Astro.slots.default
 			}
 		</Col>
 		{
-			type === 'basic' &&
+			text &&
+				type === 'basic' &&
 				(textStyle === 'none' ? (
 					<Col span="6" classes="self-end">
 						<p class="text-lead max-w-[600px]">{text}</p>
