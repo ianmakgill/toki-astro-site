@@ -12,14 +12,15 @@ import TestimonialCard from '../../ui/cards/TestimonialCard.astro'
 import testimonialData from '../../../data/json-files/testimonialData.json'
 // - Props
 interface Props {
+	sectionType?: 'alt' | 'none'
 	classes?: string
 }
-const { classes } = Astro.props
+const { sectionType = 'alt', classes } = Astro.props
 ---
 
 <Section
 	decoration="all"
-	type="alt"
+	type={sectionType}
 	classes="[&_.container]:px-3! [&_.container]:lg:px-6! pt-6! lg:pt-20!"
 >
 	<Row classes="lg:gap-7.5!">
