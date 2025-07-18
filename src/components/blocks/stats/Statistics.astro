@@ -14,15 +14,15 @@ type Props = {
 	title?: string
 	text?: string
 }
-const { title = '', text = '' } = Astro.props
+const { title = 'Statistics', text = '' } = Astro.props
 ---
 
 <Section decoration="all" type="alt" classes="p-0!">
 	{
-		(title || text) && (
+		text && (
 			<Row classes="pt-10 lg:pt-20">
 				<Col span="12">
-					{title && <h2>{title}</h2>}
+					<h2 class="sr-only">{title}</h2>
 					{text && (
 						<p
 							class="text-xl leading-12 font-light lg:text-center lg:text-3xl [&_strong]:font-semibold"
