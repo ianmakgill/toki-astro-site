@@ -29,11 +29,10 @@ const hasContent = Astro.slots.default
 		{ ['lg:col-span-' + `${span}`]: span },
 		{ ['text-' + `${align}`]: align },
 		{ ['lg:col-start-' + `${start}`]: start },
-		{ ['hidden']: !hasContent },
 		{ [`${classes}`]: classes }
 	]}
 >
-	<slot />
+	{hasContent ? <slot /> : <div class="col__placeholder" />}
 </div>
 
 <style>
