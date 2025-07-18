@@ -4,6 +4,8 @@
 import Section from '../../ui/Section.astro'
 import Row from '../../ui/Row.astro'
 import Col from '../../ui/Col.astro'
+// - Blocks
+import TitleSection from '../basic/TitleSection.astro'
 // - UI
 import Service from '../../ui/cards/ServiceCard.astro'
 import { Image } from 'astro:assets'
@@ -16,16 +18,12 @@ import service03 from '../../../assets/services/service-03.webp'
 import service04 from '../../../assets/services/service-04.webp'
 ---
 
-<Section>
-	<Row classes="mb-15">
-		<Col span="6">
-			<h2>Stuff we’re good at and love doing too.</h2>
-			<p>
-				Our services blend bold design, smart UX, and clean builds into experiences that feel good
-				and perform even better. Custom, scalable, never boring.
-			</p>
-		</Col>
-	</Row>
+<TitleSection
+	title="Stuff we’re good at and love doing too."
+	text="Our services blend bold design, smart UX, and clean builds into experiences that feel good and perform even better. Custom, scalable, never boring."
+	classes="pb-15!"
+/>
+<Section classes="pt-0!">
 	<Row>
 		<Col span="4">
 			<Service
@@ -67,7 +65,3 @@ import service04 from '../../../assets/services/service-04.webp'
 		</Col>
 	</Row>
 </Section>
-
-<style>
-	@reference '../../../styles/global.css';
-</style>
