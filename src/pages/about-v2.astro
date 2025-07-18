@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro'
 // - Blocks
 import BasicHeroCTA from '../components/blocks/hero/BasicHeroCTA.astro'
 import TwoColumnSection from '../components/blocks/basic/TwoColumnSection.astro'
+import TwoColVideoSection from '../components/blocks/video/TwoColVideoSection.astro'
 import TeamIntro from '../components/blocks/team/TeamIntro.astro'
 import Statistics from '../components/blocks/stats/Statistics.astro'
 import TestimonialsBasic from '../components/blocks/testimonials/TestimonialsBasic.astro'
@@ -40,16 +41,11 @@ const aboutSection = {
 <Layout title={SEO.title} description={SEO.description}>
 	<BasicHeroCTA title={hero.title} titleSpan="7" />
 
-	<TwoColumnSection classes="pt-0! overflow-visible!" leftColSpan="4" rightColSpan="8">
-		<Card slot="left">
+	<TwoColVideoSection classes="pt-0! overflow-visible!" video={aboutSection.rightCardVideo}>
+		<Card>
 			{aboutSection.leftCardContent.map((paragraph) => <p class="mb-9! last:mb-0">{paragraph}</p>)}
 		</Card>
-		<Card
-			slot="right"
-			video={aboutSection.rightCardVideo}
-			cardMediaClasses="min-h-full lg:min-h-[830px] object-cover w-full"
-		/>
-	</TwoColumnSection>
+	</TwoColVideoSection>
 	<TeamIntro />
 	<Statistics />
 	<TestimonialsBasic sectionType="none" />
