@@ -30,16 +30,10 @@ import service04 from '../../../assets/services/service-04.webp'
 				title="Design That Flows"
 				subtitle="Good design should feel invisible. We craft user experiences that just make sense and look awesome — no extra thinking required. From intuitive flows to pixel-perfect interactions, we make sure every tap, click, and scroll feels effortless."
 				link="/services"
-				classes="pb-[220px] lg:pb-[580px]"
-			>
-				<Image
-					src={service01}
-					alt="Design That Flows"
-					width={600}
-					height={500}
-					class="lg:max-h-auto max-h-52 w-auto"
-				/>
-			</Service>
+				image={service01}
+				classes="h-full"
+				cardBodyClasses="h-full lg:min-h-[440px] min-h-[220px] relative"
+			/>
 		</Col>
 		<Col span="8" classes="flex flex-col gap-7.5">
 			<div class="flex flex-col gap-7.5 lg:flex-row">
@@ -47,45 +41,27 @@ import service04 from '../../../assets/services/service-04.webp'
 					title="Brands That Stick."
 					subtitle="Logos, colors, type — we craft the DNA of your brand so it shows up sharp, scroll-stopping, and unmistakably you."
 					link="/services"
-					classes="flex-1 pb-[220px]"
-				>
-					<Image
-						src={service02}
-						alt="Brands That Stick."
-						width={600}
-						height={400}
-						class="lg:max-h-auto max-h-52"
-					/>
-				</Service>
+					classes="h-full"
+					cardBodyClasses="h-full min-h-[220px] relative"
+					image={service02}
+				/>
 				<Service
 					title="Code That Behaves."
 					subtitle="From quick-launch sites to fully custom builds, we make sure what you see is what actually works."
 					link="/services"
-					classes="flex-1 pb-[220px]"
-				>
-					<Image
-						src={service03}
-						alt="Code That Behaves."
-						width={600}
-						height={400}
-						class="lg:max-h-auto max-h-52"
-					/>
-				</Service>
+					classes="h-full"
+					cardBodyClasses="h-full min-h-[220px] relative"
+					image={service03}
+				/>
 			</div>
 			<Service
 				title="Motion That Moves You."
 				subtitle="Animation brings brands to life — literally. We use motion to grab attention, tell stories, and make every experience feel like magic."
 				link="/services"
-				classes="pb-[250px] lg:pb-0 lg:h-full"
-			>
-				<Image
-					src={service04}
-					alt="Motion That Moves You."
-					width={600}
-					height={500}
-					class="lg:max-h-auto max-h-52"
-				/>
-			</Service>
+				classes="h-full"
+				cardBodyClasses="h-full min-h-[220px] relative"
+				image={service04}
+			/>
 		</Col>
 	</Row>
 </Section>

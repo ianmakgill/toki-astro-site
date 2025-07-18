@@ -1,23 +1,6 @@
 ---
-// Service Card
-// ------------
-// Description: The service card component (extends Card with specific layout).
-// Properties:
-// - Decoration: the decoration of the card corners
-// - Title: the title of the card
-// - Subtitle: the subtitle of the card
-// - Image: the main image of the card
-// - Link: makes the card clickable
-// - Classes: extra classes for the container
-// - CardBodyClasses: extra classes for the card body
-// Reference: https://wind-ui.com/components/cards/
-
-// Components
-// - UI
 import Card from './Card.astro'
 
-// Content
-// - Props
 type Props = {
 	decoration?: string
 	title?: string
@@ -33,20 +16,25 @@ const {
 	subtitle,
 	image,
 	link,
-	classes = 'pb-[500px]',
-	cardBodyClasses = 'absolute bottom-0 right-0 z-0 p-0!'
+	classes = '',
+	cardBodyClasses = 'h-[500px] relative'
 } = Astro.props
+
+// Generate background style if image exists
+const bgStyle = image
+	? `background-image: url(${image.src}); background-size: 100%; background-position: top right;`
+	: ''
 ---
 
 <Card
-	classes={classes}
+	classes={`${classes} relative`}
 	link={link}
 	decoration={decoration}
 	title={title}
 	subtitle={subtitle}
-	image={image}
 	cardBodyClasses={cardBodyClasses}
-	cardHeaderClasses="max-w-[460px]"
+	cardHeaderClasses="max-w-[460px] pb-0!"
 >
+	<div style={bgStyle} class="absolute top-0 right-0 bottom-0 h-full w-full max-w-[800px]"></div>
 	<slot />
 </Card>
