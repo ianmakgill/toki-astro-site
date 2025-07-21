@@ -5,22 +5,10 @@
 		"alt": "The tailwind astro theme"
 	},
 	"navItems": [
-		{
-			"name": "Work",
-			"link": "#",
-			"submenu": [
-				{
-					"links": [
-						{ "name": "Working with us", "link": "/about-v1" },
-						{ "name": "Case Studies", "link": "/#" },
-						{ "name": "Portfolio", "link": "/work" }
-					]
-				}
-			]
-		},
+		{ "name": "Work", "link": "/work" },
 		{ "name": "Services", "link": "/services" },
 		{ "name": "Culture", "link": "/blog" },
-		{ "name": "Journal", "link": "/work" },
+		{ "name": "Journal", "link": "/blog-v2" },
 		{
 			"name": "Pages",
 			"link": "#",
