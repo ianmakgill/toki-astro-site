@@ -188,7 +188,7 @@ const savedNavActions = navActions.map((action: any) => ({
 		@apply flex h-22 items-stretch justify-between font-medium lg:h-[6.25rem];
 	}
 	.header__menu {
-		@apply invisible absolute top-0 left-0 z-[-1] m-0 mt-22 h-[calc(100vh-5.5rem)] w-full justify-center overflow-hidden overflow-y-auto overscroll-contain border-t border-neutral-100 bg-white bg-[url('/bgs/light.webp')] bg-size-[200px] px-6 py-6 text-lg leading-none font-medium opacity-0 transition-[opacity,visibility] duration-300 lg:visible lg:relative lg:top-0 lg:z-0 lg:mt-0 lg:ml-auto lg:flex lg:h-full lg:w-auto lg:items-stretch lg:overflow-visible lg:border-x lg:border-t-0 lg:border-b-0 lg:border-neutral-100 lg:px-0 lg:py-0 lg:pt-0 lg:opacity-100 dark:border-neutral-800 dark:bg-neutral-900 dark:bg-[url('/bgs/dark.webp')] dark:lg:border-neutral-800;
+		@apply invisible absolute top-0 left-0 z-[-1] m-0 mt-22 h-[calc(100vh-5.5rem)] w-full justify-center overflow-hidden overflow-y-auto overscroll-contain border-t border-neutral-100 bg-white bg-[url('/bgs/light.webp')] bg-size-[200px] px-6 pt-6 pb-28 text-lg leading-none font-medium opacity-0 transition-[opacity,visibility] duration-300 lg:visible lg:relative lg:top-0 lg:z-0 lg:mt-0 lg:ml-auto lg:flex lg:h-full lg:w-auto lg:items-stretch lg:overflow-visible lg:border-x lg:border-t-0 lg:border-b-0 lg:border-neutral-100 lg:px-0 lg:pt-0 lg:pb-0 lg:opacity-100 dark:border-neutral-800 dark:bg-neutral-900 dark:bg-[url('/bgs/dark.webp')] dark:lg:border-neutral-800;
 	}
 	.menu--open {
 		@apply visible opacity-100 backdrop-blur-sm;
@@ -249,7 +249,7 @@ const savedNavActions = navActions.map((action: any) => ({
 		@apply w-1/2 origin-top-left translate-y-2 group-[.toggle--open]/toggle:w-0;
 	}
 	.header__actions {
-		@apply invisible fixed right-0 bottom-0 z-50 order-4 flex w-full p-6 text-center opacity-0 transition-opacity lg:visible lg:static lg:z-0 lg:w-auto lg:p-0 lg:opacity-100;
+		@apply dark:bg-primary-900 invisible fixed right-0 bottom-0 z-50 order-4 flex w-full bg-white bg-[url('/bgs/light.webp')] bg-size-[200px] p-6 text-center opacity-0 transition-opacity lg:visible lg:static lg:z-0 lg:w-auto lg:bg-none lg:p-0 lg:opacity-100 dark:bg-[url('/bgs/dark.webp')] dark:lg:bg-none;
 	}
 	.header__action {
 		@apply bg-primary-950 hover:bg-primary-900 dark:hover:bg-primary-100 dark:text-primary-950 border-primary-100 dark:border-primary-800 h-full w-full items-center border bg-[url('/bgs/dark.webp')] bg-size-[200px] px-12 py-4 text-lg font-medium text-white transition-colors duration-300 lg:flex lg:border-0 lg:border-l dark:bg-white dark:bg-[url('/bgs/light.webp')];
