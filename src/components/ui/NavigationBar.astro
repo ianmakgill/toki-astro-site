@@ -228,7 +228,7 @@ const savedNavActions = navActions.map((action: any) => ({
 		@apply m-0 hidden group-[.open]/menuItem:block;
 	}
 	.header__submenu-link {
-		@apply px-7 py-4 text-neutral-500 transition-colors duration-300 group-has-[svg]/submenuItem:pl-12 group-[.open]/menuItem:flex hover:text-neutral-950 focus:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-50 dark:focus:text-neutral-50;
+		@apply [&.active]:text-primary-950 dark:[&.active]:text-primary-50 px-7 py-4 text-neutral-500 transition-colors duration-300 group-has-[svg]/submenuItem:pl-12 group-[.open]/menuItem:flex hover:text-neutral-950 focus:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-50 dark:focus:text-neutral-50;
 	}
 	.header__toggle {
 		@apply relative order-10 block h-full w-22 self-center border-l border-neutral-100 bg-[#ffffff] bg-[url('/bgs/light.webp')] bg-size-[200px] lg:hidden dark:border-neutral-800 dark:bg-neutral-900 dark:bg-[url('/bgs/dark.webp')] [&--open]:visible [&--open]:opacity-100;
