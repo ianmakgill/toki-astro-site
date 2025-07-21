@@ -23,8 +23,8 @@ const { title = '', image, video, link, classes, author, date } = Astro.props
 	<Card
 		image={image}
 		video={video}
-		classes={`max-h-[600px] ${classes ? classes : ''}`}
-		cardMediaClasses="h-full max-h-[600px] w-full object-cover lg:min-h-[600px]"
+		classes={`${classes ? classes : ''}`}
+		cardMediaClasses="h-[600px]"
 	/>
 	<Card title={title} subtitle={postSubtitle(author, date)} titleLink={`/blog/${link}`} />
 </div>
