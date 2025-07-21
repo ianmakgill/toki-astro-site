@@ -87,7 +87,7 @@ const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } :
 					alt={title}
 					width={600}
 					height={800}
-					class={`${hoverEffect ? 'card__media-hover' : ''}`}
+					class={`${hoverEffect ? 'card__img-hover' : ''}`}
 				/>
 			</div>
 		)
@@ -144,7 +144,7 @@ const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } :
 		@apply mb-0;
 	}
 	.card__media {
-		@apply flex items-center overflow-hidden [&_img]:h-full [&_img]:object-cover;
+		@apply flex items-center overflow-hidden [&_img]:h-full [&_img]:w-full [&_img]:object-cover;
 	}
 	.card__header-subtitle {
 		@apply text-sm font-light text-neutral-500 dark:text-neutral-200;
@@ -161,7 +161,7 @@ const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } :
 	.card__content {
 		@apply block max-w-full lg:max-w-1/2;
 	}
-	.card__media-hover {
+	.card__img-hover {
 		@apply lg:scale-[1.02] lg:transition-all lg:duration-1000 lg:group-hover:scale-100;
 	}
 </style>
