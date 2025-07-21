@@ -15,8 +15,7 @@ import Testimonials from '../../components/blocks/testimonials/TestimonialsBasic
 import Statistics from '../../components/blocks/stats/Statistics.astro'
 import Blog from '../../components/blocks/blog/Posts.astro'
 // - UI
-import Card from '../../components/ui/cards/Card.astro'
-import { Image } from 'astro:assets'
+import ProjectCard from '../../components/ui/cards/ProjectCard.astro'
 
 // - Collection
 import { getCollection } from 'astro:content'
@@ -75,20 +74,18 @@ const sortedWorkProjects = page.data.sort((a: any, b: any) => {
 						</div>
 					</Col>
 					<Col span="9">
-						<Card
+						<ProjectCard
 							image={post.data.featuredImage}
+							title={post.data.title}
 							link={`/work/${post.id}`}
-							cardBodyClasses="order-2 text-neutral-700 lg:order-1 col-span-1 lg:flex-1"
-							cardMediaClasses="order-1 col-span-1 w-full object-cover lg:order-2 lg:flex-1"
-							classes="divide-x divide-neutral-100 min-h-60 relative lg:flex-row!"
 						>
-							<p>{post.data.description}</p>
-							<ul>
+							<p slot="desc">{post.data.description}</p>
+							<ul slot="list">
 								{post.data.list.map((item: string) => (
 									<li>{item}</li>
 								))}
 							</ul>
-						</Card>
+						</ProjectCard>
 					</Col>
 				</Row>
 			))
