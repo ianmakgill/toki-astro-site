@@ -41,7 +41,11 @@ const sortedWorkProjects = allWorkProjects.sort((a: any, b: any) => {
 						</div>
 					</Col>
 					<Col span="9">
-						<ProjectCard image={post.data.featuredImage} title={post.data.title}>
+						<ProjectCard
+							image={post.data.featuredImage}
+							title={post.data.title}
+							link={`/work/${post.id}`}
+						>
 							<p slot="desc">{post.data.description}</p>
 							<ul slot="list">
 								{post.data.list.map((item: string) => (

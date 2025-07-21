@@ -6,13 +6,15 @@ import { Image } from 'astro:assets'
 //Content
 // - Props
 type Props = {
+	link?: string
 	image?: any
 	title?: string
 }
-const { image, title = '' } = Astro.props
+const { link, image, title = '' } = Astro.props
 ---
 
 <Card
+	link={link}
 	image={image}
 	classes="min-h-60 relative grid! grid-cols-1! lg:grid-cols-2! group"
 	cardMediaClasses="lg:hidden"
