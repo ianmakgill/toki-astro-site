@@ -11,16 +11,16 @@
 			"submenu": [
 				{
 					"links": [
-						{ "name": "Working with us", "link": "/#" },
+						{ "name": "Working with us", "link": "/about-v1" },
 						{ "name": "Case Studies", "link": "/#" },
-						{ "name": "Portfolio", "link": "/#" }
+						{ "name": "Portfolio", "link": "/work" }
 					]
 				}
 			]
 		},
-		{ "name": "Services", "link": "/#" },
-		{ "name": "Culture", "link": "/#" },
-		{ "name": "Journal", "link": "/#" },
+		{ "name": "Services", "link": "/services" },
+		{ "name": "Culture", "link": "/blog" },
+		{ "name": "Journal", "link": "/work" },
 		{
 			"name": "Pages",
 			"link": "#",
