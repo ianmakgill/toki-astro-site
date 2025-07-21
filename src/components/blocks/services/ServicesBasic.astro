@@ -8,14 +8,6 @@ import Col from '../../ui/Col.astro'
 import TitleSection from '../basic/TitleSection.astro'
 // - UI
 import Service from '../../ui/cards/ServiceCard.astro'
-import { Image } from 'astro:assets'
-
-// Content
-// - Assets
-import service01 from '../../../assets/services/service-01.webp'
-import service02 from '../../../assets/services/service-02.webp'
-import service03 from '../../../assets/services/service-03.webp'
-import service04 from '../../../assets/services/service-04.webp'
 ---
 
 <TitleSection
@@ -30,7 +22,7 @@ import service04 from '../../../assets/services/service-04.webp'
 				title="Design That Flows"
 				subtitle="Good design should feel invisible. We craft user experiences that just make sense and look awesome — no extra thinking required. From intuitive flows to pixel-perfect interactions, we make sure every tap, click, and scroll feels effortless."
 				link="/services"
-				image={service01}
+				image="/assets/services/service-01.webp"
 				classes="h-full"
 				cardBodyClasses="h-full lg:min-h-[440px] min-h-[220px] relative"
 			/>
@@ -43,7 +35,7 @@ import service04 from '../../../assets/services/service-04.webp'
 					link="/services"
 					classes="h-full w-full"
 					cardBodyClasses="h-full min-h-[220px] relative"
-					image={service02}
+					image="/assets/services/service-02.webp"
 				/>
 				<Service
 					title="Code That Behaves."
@@ -51,7 +43,7 @@ import service04 from '../../../assets/services/service-04.webp'
 					link="/services"
 					classes="h-full w-full"
 					cardBodyClasses="h-full min-h-[220px] relative"
-					image={service03}
+					image="/assets/services/service-03.webp"
 				/>
 			</div>
 			<Service
@@ -60,7 +52,7 @@ import service04 from '../../../assets/services/service-04.webp'
 				link="/services"
 				classes="h-full"
 				cardBodyClasses="h-full min-h-[220px] relative"
-				image={service04}
+				image="/assets/services/service-04.webp"
 			/>
 		</Col>
 	</Row>
