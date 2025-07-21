@@ -23,11 +23,11 @@ const {
 	type = 'basic',
 	titleSpan = '6',
 	textStyle = 'card',
-	classes
+	classes = 'py-40!'
 } = Astro.props
 ---
 
-<Section classes={`${classes ? classes : ''} lg:py-40!`}>
+<Section classes={`${classes ? classes : ''}`}>
 	<Row>
 		<Col span={titleSpan}>
 			<h1>{title}</h1>
