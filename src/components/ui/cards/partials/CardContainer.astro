@@ -25,13 +25,13 @@ const { decoration = 'all', link, classes, style = 'normal' } = Astro.props
 	link ? (
 		<a
 			href={link}
-			class:list={['card', { [`${classes}`]: classes }, { [`card--${style}`]: style }]}
+			class:list={['card group', { [`${classes}`]: classes }, { [`card--${style}`]: style }]}
 		>
 			<slot />
 			{decoration !== 'none' && <Decorations type={decoration} />}
 		</a>
 	) : (
-		<div class:list={['card', { [`${classes}`]: classes }, { [`card--${style}`]: style }]}>
+		<div class:list={['card group', { [`${classes}`]: classes }, { [`card--${style}`]: style }]}>
 			<slot />
 			{decoration !== 'none' && <Decorations type={decoration} />}
 		</div>

@@ -16,6 +16,7 @@
 // - CardMediaClasses: extra classes for the image or video
 // - CardHeaderClasses: extra classes for the card header
 // - CardBodyClasses: extra classes for the card body
+// - HoverEffect: if true, adds hover effect to the card
 // Reference: https://wind-ui.com/components/cards/
 
 // Components
@@ -39,6 +40,7 @@ type Props = {
 	cardMediaClasses?: string
 	cardHeaderClasses?: string
 	cardBodyClasses?: string
+	hoverEffect?: boolean
 }
 const {
 	decoration = 'top-left bottom-right',
@@ -53,7 +55,8 @@ const {
 	orientation = 'vertical',
 	cardMediaClasses = '',
 	cardHeaderClasses = '',
-	cardBodyClasses = ''
+	cardBodyClasses = '',
+	hoverEffect = false
 } = Astro.props
 
 /* Check if slot has content */
@@ -65,34 +68,41 @@ const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } :
 ---
 
 <CardContainer
-	classes={`${orientation === 'horizontal' ? 'card--horizontal h-full' : ''} ${classes ?? ''}`.trim()}
+	classes={` ${orientation === 'horizontal' ? 'card--horizontal h-full' : ''} ${classes ?? ''}`.trim()}
 	link={link}
 	decoration={decoration}
 	style={style}
 >
 	{
 		image && (
-			<Image
-				src={image}
-				alt={title}
-				width={600}
-				height={800}
+			<div
 				class:list={[
 					'card__media',
 					{ [`${cardMediaClasses}`]: cardMediaClasses },
 					{ [`block w-full object-cover lg:w-1/2`]: orientation === 'horizontal' }
 				]}
-			/>
+			>
+				<Image
+					src={image}
+					alt={title}
+					width={600}
+					height={800}
+					class={`${hoverEffect ? 'card__media-hover' : ''}`}
+				/>
+			</div>
 		)
 	}
 	{
 		video && (
-			<Video
-				video={video}
-				width={300}
-				height={400}
-				classes={`card__media ${cardMediaClasses ? cardMediaClasses : ''} ${orientation === 'horizontal' ? 'block max-h-[400px]! w-full object-cover lg:w-1/2!' : ''}`}
-			/>
+			<div
+				class:list={[
+					'card__media',
+					{ [`${cardMediaClasses}`]: cardMediaClasses },
+					{ [`block max-h-[400px]! w-full object-cover lg:w-1/2!`]: orientation === 'horizontal' }
+				]}
+			>
+				<Video video={video} width={300} height={400} />
+			</div>
 		)
 	}
 	<!-- Dynamic wrapper depending on orientation -->
@@ -133,6 +143,9 @@ const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } :
 	.card__header-title {
 		@apply mb-0;
 	}
+	.card__media {
+		@apply flex items-center overflow-hidden [&_img]:h-full [&_img]:object-cover;
+	}
 	.card__header-subtitle {
 		@apply text-sm font-light text-neutral-500 dark:text-neutral-200;
 	}
@@ -147,5 +160,8 @@ const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } :
 	}
 	.card__content {
 		@apply block max-w-full lg:max-w-1/2;
+	}
+	.card__media-hover {
+		@apply lg:scale-[1.02] lg:transition-all lg:duration-1000 lg:group-hover:scale-100;
 	}
 </style>
