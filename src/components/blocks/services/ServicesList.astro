@@ -1,0 +1,47 @@
+---
+// Components
+// - Layout
+import Section from '../../ui/Section.astro'
+import Row from '../../ui/Row.astro'
+import Col from '../../ui/Col.astro'
+// - Blocks
+import TitleSection from '../basic/TitleSection.astro'
+// - UI
+import Card from '../../ui/cards/Card.astro'
+import Service from '../../ui/cards/ServiceCard.astro'
+
+// Content
+// - Data
+import servicesData from '../../../data/json-files/servicesData.json'
+// - Props
+const { title = '', text = '' } = Astro.props
+---
+
+<TitleSection title={title} text={text} />
+<Section stickyCol classes="overflow-visible!">
+	{
+		servicesData.map((service: any, index: number) => (
+			<Row classes="mb-12 flex! flex-col gap-7.5 lg:flex-row">
+				<Col classes="h-full min-w-[420px] max-w-[460px] pl-0 p-7.5 w-full ">
+					<div class="sticky top-32">
+						<h3 class="mb-2 flex flex-col justify-start gap-3 text-4xl! md:flex-row lg:text-5xl!">
+							<span class="text-primary-500">{String(index + 1).padStart(2, '0')}</span>
+							{service.title}
+						</h3>
+					</div>
+				</Col>
+				<Col classes="h-full w-full grow">
+					<Service
+						classes="h-full w-full"
+						cardBodyClasses="h-full min-h-[220px] relative [&_div]:hidden [&_div]:sm:block! [&_div]:max-w-[480px] [&_div]:-right-[12rem] [&_div]:z-0! overflow-hidden"
+						image={service.image}
+					>
+						{service.text.map((text: string) => (
+							<p class="relative z-10 max-w-[440px] lg:max-w-[800px]">{text}</p>
+						))}
+					</Service>
+				</Col>
+			</Row>
+		))
+	}
+</Section>
