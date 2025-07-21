@@ -4,10 +4,11 @@
 import Section from '../../ui/Section.astro'
 import Row from '../../ui/Row.astro'
 import Col from '../../ui/Col.astro'
+import { Image } from 'astro:assets'
 // - Blocks
 import TitleSection from '../basic/TitleSection.astro'
 // - UI
-import Card from '../../ui/cards/Card.astro'
+import ProjectCard from '../../ui/cards/ProjectCard.astro'
 
 // - Collection
 import { getCollection } from 'astro:content'
@@ -30,31 +31,27 @@ const sortedWorkProjects = allWorkProjects.sort((a: any, b: any) => {
 <Section stickyCol classes="overflow-visible! pt-0!">
 	{
 		sortedWorkProjects.slice(0, 5).map((post: any) => (
-			<Row classes="mb-12">
-				<Col span="3" classes="h-full">
-					<div class="sticky top-32">
-						<a href={`/work/${post.id}`} class="h3 mb-2 text-3xl! lg:text-5xl!">
-							{post.data.title}
-						</a>
-					</div>
-				</Col>
-				<Col span="9">
-					<Card
-						image={post.data.featuredImage}
-						link={`/work/${post.id}`}
-						classes="min-h-60 relative grid! grid-cols-1! lg:grid-cols-2! group"
-						cardMediaClasses="absolute right-0 top-0 order-1 col-span-1 hidden h-full w-1/2 object-cover opacity-0 transition-opacity delay-300 group-hover:opacity-100 lg:order-2 lg:block lg:flex-1"
-						cardBodyClasses="order-2 text-neutral-700 dark:text-neutral-50 lg:order-1 col-span-1 grid grid-cols-1 lg:grid-cols-2 divide-y divide-x-0 lg:divide-y-0 lg:divide-x divide-neutral-100 dark:divide-neutral-800 p-0! *:flex-1 *:p-7.5! [&_p]:m-0! col-span-2"
-					>
-						<p>{post.data.description}</p>
-						<ul>
-							{post.data.list.map((item: string) => (
-								<li>{item}</li>
-							))}
-						</ul>
-					</Card>
-				</Col>
-			</Row>
+			<>
+				<Row classes="mb-12">
+					<Col span="3" classes="h-full">
+						<div class="sticky top-32">
+							<a href={`/work/${post.id}`} class="h3 mb-2 text-3xl! lg:text-5xl!">
+								{post.data.title}
+							</a>
+						</div>
+					</Col>
+					<Col span="9">
+						<ProjectCard image={post.data.featuredImage} title={post.data.title}>
+							<p slot="desc">{post.data.description}</p>
+							<ul slot="list">
+								{post.data.list.map((item: string) => (
+									<li>{item}</li>
+								))}
+							</ul>
+						</ProjectCard>
+					</Col>
+				</Row>
+			</>
 		))
 	}
 </Section>
