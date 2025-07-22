@@ -7,7 +7,7 @@ import Col from '../../ui/Col.astro'
 // - Blocks
 import TitleSection from '../basic/TitleSection.astro'
 // - UI
-import Service from '../../ui/cards/ServiceCard.astro'
+import Card from '../../ui/cards/Card.astro'
 
 // Content
 // - Data
@@ -30,15 +30,17 @@ const { title = '', text = '' } = Astro.props
 					</div>
 				</Col>
 				<Col span="8" classes="h-full w-full grow">
-					<Service
+					<Card
 						classes="h-full w-full"
-						cardBodyClasses="h-full min-h-[220px] relative [&_div]:hidden [&_div]:sm:block! [&_div]:max-w-[480px] [&_div]:-right-[12rem] [&_div]:z-0! overflow-hidden"
+						cardBodyClasses="h-full "
+						cardMediaClasses="lg:order-2 h-[400px]"
+						orientation="horizontal"
 						image={service.image}
 					>
 						{service.text.map((text: string) => (
-							<p class="relative z-10 max-w-[440px] lg:max-w-[800px]">{text}</p>
+							<p class="relative z-10 text-xl">{text}</p>
 						))}
-					</Service>
+					</Card>
 				</Col>
 			</Row>
 		))
