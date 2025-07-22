@@ -22,26 +22,26 @@ const { title = '', text = '', description = '' } = Astro.props
 <BasicHeroCTA title={title} text={text} classes="pb-12!" />
 <Section classes="pt-0! pb-7.5!">
 	<Row classes="gap-7.5 pb-12 ">
-		<Col span="3" spanMobile="3">
+		<Col span="3" spanMobile="3" classes="hidden lg:block">
 			<Card
 				image="/assets/images/image-10.jpg"
-				classes="col-span-1 row-span-1 col-start-1 row-start-1 lg:row-start-4 h-full"
-				cardMediaClasses="h-full w-full object-cover min-h-[400px] max-h-[400px]"
+				classes="h-full"
+				cardMediaClasses="h-full w-full object-cover"
 			/>
 		</Col>
-		<Col span="3" spanMobile="3" classes="col-start-2 lg:col-start-auto">
+		<Col span="3" spanMobile="4" classes="lg:col-start-2 lg:col-start-auto">
 			<Card
 				video="/assets/videos/video-03.mp4"
-				classes="col-span-1 row-span-1 col-start-1 row-start-1 lg:row-start-4 h-full"
-				cardMediaClasses="h-full w-full object-cover min-h-[400px] max-h-[400px]"
+				classes="h-full"
+				cardMediaClasses="h-full w-full object-cover"
 			/>
 		</Col>
 		<Col span="3" classes="hidden lg:block" />
 		<Col span="3" classes="hidden lg:block">
 			<Card
 				image="/assets/images/image-08.jpg"
-				classes="col-span-1 row-span-1 col-start-1 row-start-1 lg:row-start-4 h-full"
-				cardMediaClasses="h-full w-full object-cover min-h-[400px] max-h-[400px]"
+				classes="h-full"
+				cardMediaClasses="h-full w-full object-cover"
 			/>
 		</Col>
 	</Row>
@@ -50,15 +50,15 @@ const { title = '', text = '', description = '' } = Astro.props
 		<Col span="3">
 			<Card
 				image="/assets/images/image-09.jpg"
-				classes="col-span-1 row-span-1 col-start-1 row-start-1 lg:row-start-4 h-full"
-				cardMediaClasses="h-full w-full object-cover min-h-[400px] max-h-[400px]"
+				classes="h-full"
+				cardMediaClasses="h-full w-full object-cover"
 			/>
 		</Col>
 		<Col span="6">
 			<Card
 				video="/assets/videos/video-02.mp4"
-				classes="col-span-1 row-span-1 col-start-1 row-start-1 lg:row-start-4 h-full"
-				cardMediaClasses="h-full w-full object-cover min-h-[400px] max-h-[400px]"
+				classes="h-full"
+				cardMediaClasses="h-full w-full object-cover"
 			/>
 		</Col>
 	</Row>
