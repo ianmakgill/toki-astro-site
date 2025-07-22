@@ -13,6 +13,7 @@ type Props = {
 	link?: string
 	classes?: string
 	cardBodyClasses?: string
+	bgClasses?: string
 }
 const {
 	decoration = 'top-left bottom-right',
@@ -21,7 +22,8 @@ const {
 	image,
 	link,
 	classes = '',
-	cardBodyClasses = 'h-[500px] relative'
+	cardBodyClasses = 'h-[500px] relative',
+	bgClasses = 'absolute top-0 right-0 bottom-0 h-full w-full max-w-[800px] bg-size-[100%] bg-top-right bg-no-repeat transition-all duration-1000 group-hover:bg-position-[0%_-20px]'
 } = Astro.props
 
 // Generate background style if image exists
@@ -37,10 +39,6 @@ const bgStyle = image ? `background-image: url(${image});` : ''
 	cardBodyClasses={cardBodyClasses}
 	cardHeaderClasses="max-w-[460px] pb-0!"
 >
-	<div
-		style={bgStyle}
-		class="absolute top-0 right-0 bottom-0 h-full w-full max-w-[800px] bg-size-[100%] bg-top-right bg-no-repeat transition-all duration-1000 group-hover:bg-position-[0%_-20px]"
-	>
-	</div>
+	<div style={bgStyle} class={bgClasses}></div>
 	<slot />
 </Card>

@@ -94,7 +94,8 @@ const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } :
 				class:list={[
 					'card__media',
 					{ [`${cardMediaClasses}`]: cardMediaClasses },
-					{ [`block max-h-[400px]! w-full object-cover lg:w-1/2!`]: orientation === 'horizontal' }
+					{ [`block max-h-[400px]! w-full object-cover lg:w-1/2!`]: orientation === 'horizontal' },
+					{ [`card__media--parallax`]: mediaEffect === 'parallax' }
 				]}
 			>
 				<Video video={video} width={300} height={400} />
@@ -160,7 +161,7 @@ const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } :
 	.card__media--hover img {
 		@apply lg:scale-[1.02] lg:transition-all lg:duration-1000 lg:group-hover:scale-100;
 	}
-	.card__media--parallax img {
-		@apply h-[calc(100%+100px)] object-none transition-transform ease-linear will-change-transform;
+	.card__media--parallax > * {
+		@apply h-[calc(100%+100px)] transition-transform ease-linear will-change-transform;
 	}
 </style>
