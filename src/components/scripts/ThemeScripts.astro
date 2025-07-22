@@ -107,7 +107,9 @@
 				if (offset + height > scrollTop && offset < scrollTop + windowHeight) {
 					const percent = (scrollTop + windowHeight - offset) / (windowHeight + height)
 					const translateY: number = Math.min(Math.max(percent * 100 - 50, -50), 50)
-					el.style.transform = `translateY(${translateY}px)`
+					if (el instanceof HTMLElement) {
+						el.style.transform = `translateY(${translateY}px)`
+					}
 				}
 			})
 
