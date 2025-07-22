@@ -74,7 +74,7 @@
 	})
 </script>
 
-<!-- Scroll animations -->
+<!-- Scroll animations --><!-- Light/Dark mode  -->
 <script>
 	const initializeObserver = () => {
 		const observer = new IntersectionObserver((entries) => {
@@ -85,94 +85,55 @@
 			})
 		})
 
-		const elements = document.querySelectorAll('.scroll-animation .col')
-
-		elements.forEach((element) => {
+		const animatedElements = document.querySelectorAll('.scroll-animation .col')
+		animatedElements.forEach((element) => {
 			observer.observe(element)
 		})
 	}
 
-	document.addEventListener('DOMContentLoaded', () => {
-		initializeObserver()
-	})
+	const initializeParallax = () => {
+		const parallaxElements = document.querySelectorAll('.card__media--parallax>img')
+		let ticking = false
 
-	document.addEventListener('astro:page-loaded', () => {
-		initializeObserver()
-	})
+		const updateParallax = () => {
+			const scrollTop = window.pageYOffset
+			const windowHeight = window.innerHeight
 
-	document.addEventListener('astro:after-swap', () => {
-		initializeObserver()
-	})
-</script>
+			parallaxElements.forEach((el) => {
+				const rect = el.getBoundingClientRect()
+				const offset = rect.top + window.pageYOffset
+				const height = (el as HTMLElement).offsetHeight
 
-<!-- Light/Dark mode  -->
-<script>
-	const applyTheme = () => {
-		const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-		const storedTheme = localStorage.getItem('theme')
+				if (offset + height > scrollTop && offset < scrollTop + windowHeight) {
+					const percent = (scrollTop + windowHeight - offset) / (windowHeight + height)
+					const translateY: number = Math.min(Math.max(percent * 100 - 50, -50), 50)
+					el.style.transform = `translateY(${translateY}px)`
+				}
+			})
 
-		if (storedTheme === 'dark') {
-			document.documentElement.classList.add('dark')
-		} else if (storedTheme === 'light') {
-			document.documentElement.classList.remove('dark')
-		} else {
-			// auto mode (either explicitly "auto" or no value)
-			if (systemPrefersDark) {
-				document.documentElement.classList.add('dark')
-			} else {
-				document.documentElement.classList.remove('dark')
+			ticking = false
+		}
+
+		const onScroll = () => {
+			if (!ticking) {
+				window.requestAnimationFrame(updateParallax)
+				ticking = true
 			}
 		}
+
+		window.addEventListener('scroll', onScroll)
+		window.addEventListener('resize', onScroll)
+		onScroll()
 	}
 
-	const setupAutoThemeListener = () => {
-		const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-		const storedTheme = localStorage.getItem('theme')
-		if (!storedTheme || storedTheme === 'auto') {
-			mediaQuery.addEventListener('change', applyTheme)
-		}
+	const init = () => {
+		initializeObserver()
+		initializeParallax()
 	}
 
-	const setupThemeSwitcher = () => {
-		const themeSwitcher = document.getElementById('theme-selector')
-
-		if (themeSwitcher) {
-			themeSwitcher.addEventListener('click', () => {
-				const current = localStorage.getItem('theme') || 'auto'
-				let next
-				if (current === 'dark') next = 'light'
-				else if (current === 'light') next = 'auto'
-				else next = 'dark' // from auto → dark
-
-				localStorage.setItem('theme', next)
-				applyTheme()
-			})
-		}
-	}
-
-	const initTheme = () => {
-		// Forced modes (optional fallback classes for HTML)
-		if (document.documentElement.classList.contains('mode-dark')) {
-			document.documentElement.classList.add('dark')
-			return
-		}
-		if (document.documentElement.classList.contains('mode-light')) {
-			document.documentElement.classList.remove('dark')
-			return
-		}
-
-		// Auto or stored theme
-
-		applyTheme()
-		setupAutoThemeListener()
-		setupThemeSwitcher()
-	}
-
-	// Run once
-	initTheme()
-	// Re-run on Astro transitions
-	document.addEventListener('astro:page-loaded', initTheme)
-	document.addEventListener('astro:after-swap', initTheme)
+	document.addEventListener('DOMContentLoaded', init)
+	document.addEventListener('astro:page-loaded', init)
+	document.addEventListener('astro:after-swap', init)
 </script>
 
 <!-- Counters -->

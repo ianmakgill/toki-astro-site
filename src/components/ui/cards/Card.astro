@@ -16,7 +16,7 @@
 // - CardMediaClasses: extra classes for the image or video
 // - CardHeaderClasses: extra classes for the card header
 // - CardBodyClasses: extra classes for the card body
-// - HoverEffect: if true, adds hover effect to the card
+// - MediaEffect: parallax, hover or none (media effect)
 // Reference: https://wind-ui.com/components/cards/
 
 // Components
@@ -40,7 +40,7 @@ type Props = {
 	cardMediaClasses?: string
 	cardHeaderClasses?: string
 	cardBodyClasses?: string
-	hoverEffect?: boolean
+	mediaEffect?: 'hover' | 'parallax' | 'none'
 }
 const {
 	decoration = 'top-left bottom-right',
@@ -56,7 +56,7 @@ const {
 	cardMediaClasses = '',
 	cardHeaderClasses = '',
 	cardBodyClasses = '',
-	hoverEffect = false
+	mediaEffect = 'none'
 } = Astro.props
 
 /* Check if slot has content */
@@ -79,16 +79,12 @@ const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } :
 				class:list={[
 					'card__media',
 					{ [`${cardMediaClasses}`]: cardMediaClasses },
-					{ [`block w-full object-cover lg:w-1/2`]: orientation === 'horizontal' }
+					{ [`block w-full object-cover lg:w-1/2`]: orientation === 'horizontal' },
+					{ [`card__media--hover`]: mediaEffect === 'hover' },
+					{ [`card__media--parallax`]: mediaEffect === 'parallax' }
 				]}
 			>
-				<Image
-					src={image}
-					alt={title}
-					width={600}
-					height={800}
-					class={`${hoverEffect ? 'card__img-hover' : ''}`}
-				/>
+				<Image src={image} alt={title} width={600} height={800} />
 			</div>
 		)
 	}
@@ -161,7 +157,10 @@ const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } :
 	.card__content {
 		@apply block max-w-full lg:max-w-1/2;
 	}
-	.card__img-hover {
+	.card__media--hover img {
 		@apply lg:scale-[1.02] lg:transition-all lg:duration-1000 lg:group-hover:scale-100;
+	}
+	.card__media--parallax img {
+		@apply h-[calc(100%+100px)] object-none transition-transform ease-linear will-change-transform;
 	}
 </style>
