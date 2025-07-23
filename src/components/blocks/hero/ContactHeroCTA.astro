@@ -29,63 +29,71 @@ type Props = {
 const { title, text } = Astro.props
 ---
 
-<Section type="alt">
+<Section decoration="all">
 	<Row>
-		<Col span="7" classes="self-end ">
+		<Col span="5">
 			<h1>{title}</h1>
 			<p class="text-lead">{text}</p>
 		</Col>
-		<Col span="5">
+		<Col span="7">
 			<BasicAstroForm formData={formData} />
 		</Col>
 	</Row>
 </Section>
-<Section>
-	<Row classes="text-center">
-		<Col span="4">
-			<Card style="transparent">
-				<h2 class="location__title">Tokyo</h2>
-				<address class="location__address text-lead">
-					<p>Shibuya Scramble Square</p>
-					<p>2-24-12 Shibuya</p>
-					<p>Shibuya-ku, Tokyo 150-0002</p>
-					<p>JAPAN</p>
-				</address>
-			</Card>
-		</Col>
 
-		<Col span="4">
-			<Card style="transparent">
-				<h2 class="location__title">Kyoto</h2>
-				<address class="location__address text-lead">
-					<p>Kyoto Research Park (KRP)</p>
-					<p>134 Chudoji Minami-machi</p>
-					<p>Shimogyo-ku, Kyoto 600-8813</p>
-					<p>JAPAN</p>
+<Section type="alt" classes="p-0!">
+	<Row classes="gap-0!">
+		<Col
+			classes="relative col-span-12 before:absolute before:bottom-0 before:h-px before:w-full before:bg-linear-to-r before:from-stone-200/0 before:via-stone-200 before:to-stone-200/0 after:absolute after:top-0 after:right-0 after:hidden after:h-full after:w-px after:bg-linear-to-b after:from-stone-200/0 after:via-stone-200 after:to-stone-200/0 last:after:hidden lg:col-span-3 lg:before:hidden lg:after:block dark:before:from-neutral-800/0 dark:before:via-neutral-800 dark:before:to-neutral-800/0 dark:after:from-neutral-700/0 dark:after:via-neutral-800 dark:after:to-neutral-800/0"
+		>
+			<div class="flex h-full flex-col py-[40px] lg:px-7.5">
+				<h3>Tokyo</h3>
+				<address>
+					<span class="block">Shibuya Scramble Square</span>
+					<span class="block">2-24-12 Shibuya</span>
+					<span class="block">Shibuya-ku, Tokyo 150-0002</span>
+					<span class="block">JAPAN</span>
 				</address>
-			</Card>
+			</div>
 		</Col>
-
-		<Col span="4">
-			<Card style="transparent">
-				<h2 class="location__title">Osaka</h2>
-				<address class="location__address text-lead">
-					<p>Knowledge Capital</p>
-					<p>3-1 Ofuka-cho</p>
-					<p>Kita-ku, Osaka 530-0011</p>
-					<p>JAPAN</p>
+		<Col
+			classes="relative col-span-12 before:absolute before:bottom-0 before:h-px before:w-full before:bg-linear-to-r before:from-stone-200/0 before:via-stone-200 before:to-stone-200/0 after:absolute after:top-0 after:right-0 after:hidden after:h-full after:w-px after:bg-linear-to-b after:from-stone-200/0 after:via-stone-200 after:to-stone-200/0 last:after:hidden lg:col-span-3 lg:before:hidden lg:after:block dark:before:from-neutral-800/0 dark:before:via-neutral-800 dark:before:to-neutral-800/0 dark:after:from-neutral-700/0 dark:after:via-neutral-800 dark:after:to-neutral-800/0"
+		>
+			<div class="flex h-full flex-col py-[40px] lg:px-7.5">
+				<h3>Kyoto</h3>
+				<address>
+					<span class="block">Kyoto Research Park (KRP)</span>
+					<span class="block">134 Chudoji Minami-machi</span>
+					<span class="block">Shimogyo-ku, Kyoto 600-8813</span>
+					<span class="block">JAPAN</span>
 				</address>
-			</Card>
+			</div>
+		</Col>
+		<Col
+			classes="relative col-span-12 before:absolute before:bottom-0 before:h-px before:w-full before:bg-linear-to-r before:from-stone-200/0 before:via-stone-200 before:to-stone-200/0 after:absolute after:top-0 after:right-0 after:hidden after:h-full after:w-px after:bg-linear-to-b after:from-stone-200/0 after:via-stone-200 after:to-stone-200/0 last:after:hidden lg:col-span-3 lg:before:hidden lg:after:block dark:before:from-neutral-800/0 dark:before:via-neutral-800 dark:before:to-neutral-800/0 dark:after:from-neutral-700/0 dark:after:via-neutral-800 dark:after:to-neutral-800/0"
+		>
+			<div class="flex h-full flex-col py-[40px] lg:px-7.5">
+				<h3>Osaka</h3>
+				<address>
+					<span class="block">Knowledge Capital</span>
+					<span class="block">3-1 Ofuka-cho</span>
+					<span class="block">Kita-ku, Osaka 530-0011</span>
+					<span class="block">JAPAN</span>
+				</address>
+			</div>
+		</Col>
+		<Col
+			classes="relative col-span-12 before:absolute before:bottom-0 before:h-px before:w-full before:bg-linear-to-r before:from-stone-200/0 before:via-stone-200 before:to-stone-200/0 after:absolute after:top-0 after:right-0 after:hidden after:h-full after:w-px after:bg-linear-to-b after:from-stone-200/0 after:via-stone-200 after:to-stone-200/0 last:after:hidden lg:col-span-3 lg:before:hidden lg:after:block dark:before:from-neutral-800/0 dark:before:via-neutral-800 dark:before:to-neutral-800/0 dark:after:from-neutral-700/0 dark:after:via-neutral-800 dark:after:to-neutral-800/0"
+		>
+			<div class="flex h-full flex-col py-[40px] lg:px-7.5">
+				<h3>Narita</h3>
+				<address>
+					<span class="block">Tokyo International Airport</span>
+					<span class="block">1-1-1 Narita</span>
+					<span class="block">Chiba 275-0001</span>
+					<span class="block">JAPAN</span>
+				</address>
+			</div>
 		</Col>
 	</Row>
 </Section>
-
-<style>
-	@reference '../../../styles/global.css';
-	.location__title {
-		@apply text-4xl;
-	}
-	.location__address {
-		@apply [&_p]:mb-0;
-	}
-</style>
