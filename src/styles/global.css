@@ -189,7 +189,7 @@ h6,
 
 h1,
 .h1 {
-	@apply text-7xl lg:text-9xl;
+	@apply text-6xl lg:text-9xl;
 }
 
 h2,
