@@ -144,25 +144,24 @@
 	document.addEventListener('astro:after-swap', initTheme)
 </script>
 
+<!-- Scroll animations -->
 <script>
-	const initializeScrollAnimations = () => {
+	const initializeScrollAnimationsAndCounters = () => {
 		const observer = new IntersectionObserver(
 			(entries) => {
 				entries.forEach((entry) => {
 					if (entry.isIntersecting) {
-						// Scroll animations
-						if (
-							entry.target.classList.contains('col') &&
-							entry.target.closest('.scroll-animation')
-						) {
-							entry.target.classList.add('scroll-animated')
+						const el = entry.target
+
+						// Scroll-in animation
+						if (el.classList.contains('col') && el.closest('.scroll-animation')) {
+							el.classList.add('scroll-animated')
 						}
 
 						// Counter animation
-						if (entry.target.classList.contains('counter')) {
-							const counter = entry.target
-							const target = parseInt(counter.dataset.target || '0', 10)
-							const suffix = counter.dataset.suffix || ''
+						if (el.classList.contains('counter') && el instanceof HTMLElement) {
+							const target = parseInt(el.dataset.target || '0', 10)
+							const suffix = el.dataset.suffix || ''
 
 							let current = 0
 							const duration = 1000
@@ -171,15 +170,15 @@
 							const updateCounter = () => {
 								current += increment
 								if (current >= target) {
-									counter.textContent = target + suffix
+									el.textContent = target + suffix
 								} else {
-									counter.textContent = Math.floor(current) + suffix
+									el.textContent = Math.floor(current) + suffix
 									requestAnimationFrame(updateCounter)
 								}
 							}
 
 							updateCounter()
-							observer.unobserve(counter)
+							observer.unobserve(el)
 						}
 					}
 				})
@@ -187,9 +186,8 @@
 			{ threshold: 0.5 }
 		)
 
-		// Observe scroll-animated columns
 		document.querySelectorAll('.scroll-animation .col').forEach((el) => observer.observe(el))
-		// Observe counters
+
 		document.querySelectorAll('.counter').forEach((el) => observer.observe(el))
 	}
 
@@ -231,7 +229,7 @@
 	}
 
 	const init = () => {
-		initializeScrollAnimations()
+		initializeScrollAnimationsAndCounters()
 		initializeParallax()
 	}
 
