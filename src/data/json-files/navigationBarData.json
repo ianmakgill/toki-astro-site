@@ -36,7 +36,8 @@
 						{ "name": "Blog v1", "link": "/blog" },
 						{ "name": "Blog v2", "link": "/blog-v2" },
 						{ "name": "Single Post", "link": "/#" },
-						{ "name": "Contact", "link": "/contact" }
+						{ "name": "Contact", "link": "/contact" },
+						{ "name": "404", "link": "/404" }
 					]
 				}
 			]
