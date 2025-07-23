@@ -1,0 +1,39 @@
+---
+// Components
+// - UI
+import Card from '../../ui/cards/Card.astro'
+import AstroForm from '../../ui/forms/AstroForm.astro'
+import FormField from '../../ui/forms/partials/FormField.astro'
+import InputField from '../../ui/forms/form-elements/InputField.astro'
+import TextArea from '../../ui/forms/form-elements/TextArea.astro'
+import Button from '../../ui/Button.astro'
+
+// Props
+type Props = {
+	formData?: any
+	classes?: string
+}
+const { formData, classes } = Astro.props
+---
+
+<Card classes={classes}>
+	<AstroForm>
+		<FormField>
+			<InputField type="text" id="firstName" label={formData.firstName} />
+			<InputField type="text" id="lastName" label={formData.lastName} />
+		</FormField>
+		<FormField>
+			<InputField
+				type="email"
+				id="email"
+				label={formData.email.label}
+				required
+				value={formData.email.value}
+			/>
+		</FormField>
+		<FormField>
+			<TextArea id="message" label={formData.message} />
+		</FormField>
+		<Button style="primary" type="submit">{formData.button}</Button>
+	</AstroForm>
+</Card>
