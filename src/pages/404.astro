@@ -6,32 +6,52 @@ import Section from '../components/ui/Section.astro'
 import Row from '../components/ui/Row.astro'
 import Col from '../components/ui/Col.astro'
 // - UI
-import LottieAnimation from 'astro-integration-lottie/Lottie.astro'
+import Video from '../components/ui/Video.astro'
+import Decoration from '../components/ui/Decor.astro'
+import BasicCard from '../components/ui/cards/Card.astro'
 
 // Content
 // - SEO
 const SEO = {
-	title: 'Oops! Astro Starter Lost the Trail - Page Not Found',
+	title: 'Oops! You Lost the Trail - Page Not Found',
 	description:
-		" Looks like we chased our tail and lost the page. Don't worry, let's get you back on the Astro Starter trail!"
+		" Looks like we chased our tail and lost the page. Don't worry, let's get you back on the trail!"
 }
 ---
 
 <Layout title={SEO.title} description={SEO.description}>
-	<Section classes="bg-neutral-50 dark:bg-neutral-900">
+	<Section class="pt-0!">
 		<Row>
-			<Col span="2" />
-			<Col span="8" classes="text-center flex flex-col">
-				<h1>
-					Oops! I think I'm lost <span class="highlight"> <br /> Page not found </span>
-				</h1>
-				<div class="mx-auto mb-12 h-48 w-48 lg:h-104 lg:w-96">
-					<LottieAnimation src="/animations/404.json" autoplay="visible" />
-				</div>
+			<Col span="6" classes="flex justify-center flex-col max-w-[800px] lg:order-2">
+				<h1>This Page is Off the Map</h1>
+				<BasicCard decoration="all" style="transparent">
+					<p>
+						Looks like you've wandered off the map. This page might have blown away with the wind,
+						or maybe it never existed at all.But don’t worry — you’re not alone out here. Try
+						heading back to safer ground by clicking the home button, or use the menu to explore
+						other parts of the site.
+					</p>
+				</BasicCard>
 			</Col>
-			<Col span="2" />
+			<Col span="6" classes="lg:order-1">
+				<div class="border-neutral-100 dark:border-neutral-800">
+					<Video
+						video="https://oxygenna-themes.b-cdn.net/toki-astro/videos/404-video.mp4"
+						id="video404"
+						width={470}
+						height={600}
+						loop={true}
+						autoplay={false}
+						muted={false}
+						classes="w-full object-cover lg:h-[800px]!"
+					/>
+				</div>
+				<Decoration type="all" />
+			</Col>
 		</Row>
 	</Section>
 </Layout>
 
-<style></style>
+<style>
+	@reference '../styles/global.css';
+</style>
