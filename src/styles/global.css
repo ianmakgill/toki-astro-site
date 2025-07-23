@@ -263,3 +263,19 @@ form button {
 .scroll-animation .col {
 	@apply translate-y-6 scale-y-110 transform opacity-0 blur-sm transition-all duration-1000 nth-1:delay-50 nth-10:delay-725 nth-11:delay-800 nth-12:delay-875 nth-2:delay-125 nth-3:delay-200 nth-4:delay-275 nth-5:delay-350 nth-6:delay-425 nth-7:delay-500 nth-8:delay-575 nth-9:delay-650 [&.scroll-animated]:translate-y-0 [&.scroll-animated]:scale-y-100 [&.scroll-animated]:opacity-100 [&.scroll-animated]:blur-none;
 }
+
+.button .decor > * {
+	@apply transition-all duration-300;
+}
+.button:hover .decor .decor__top-left {
+	@apply -translate-x-1 -translate-y-1;
+}
+.button:hover .decor .decor__top-right {
+	@apply translate-x-1 -translate-y-1;
+}
+.button:hover .decor .decor__bottom-left {
+	@apply -translate-x-1 translate-y-1;
+}
+.button:hover .decor .decor__bottom-right {
+	@apply translate-x-1 translate-y-1;
+}

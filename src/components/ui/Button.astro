@@ -7,11 +7,10 @@
 // - Size: button size (lg, base, sm)
 // - Link: URL for link type buttons
 // - Modal: ID of modal triggered by the button (optional)
-// - Style: button style (primary, secondary, neutral, white)
-// - Variation: button variation (default, outline, link)
-// - Elevated: whether the button has an elevated style (optional)
+// - Style: button style (primary)
 // - Classes: additional CSS classes
-// Reference: https://wind-ui.com/components/buttons/
+
+import Decorations from './Decor.astro'
 
 // Content
 // - Props
@@ -20,9 +19,8 @@ type Props = {
 	size?: 'lg' | 'base' | 'sm'
 	link?: string
 	modal?: string
-	style?: 'primary' | 'secondary' | 'neutral' | 'white'
-	variation?: 'outline' | 'link'
-	elevated?: boolean
+	style?: 'primary'
+
 	classes?: string
 }
 const {
@@ -31,8 +29,7 @@ const {
 	link,
 	modal,
 	style = 'primary',
-	variation,
-	elevated,
+
 	classes
 } = Astro.props
 
@@ -48,12 +45,11 @@ const isAbsoluteURL = (url: string) => /^https?:\/\//i.test(url)
 				'button',
 				{ ['button--' + `${size}`]: size },
 				{ ['button--' + `${style}`]: style },
-				{ ['button--' + `${variation}`]: variation },
-				{ ['button--elevated']: elevated },
 				{ [`${classes}`]: classes }
 			]}
 		>
 			<slot />
+			<Decorations type="all" size="sm" />
 		</a>
 	) : (
 		<button
@@ -62,51 +58,34 @@ const isAbsoluteURL = (url: string) => /^https?:\/\//i.test(url)
 				'button',
 				{ ['button--' + `${size}`]: size },
 				{ ['button--' + `${style}`]: style },
-				{ ['button--' + `${variation}`]: variation },
-				{ ['button--elevated']: elevated },
 				{ [`${classes}`]: classes }
 			]}
 			{...(modal ? { 'data-modal': modal } : {})}
 		>
 			<slot />
+			<Decorations type="all" size="sm" />
 		</button>
 	)
 }
 <style>
 	@reference '../../styles/global.css';
 	.button {
-		@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm font-bold tracking-wide whitespace-nowrap transition duration-300 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:shadow-none;
+		@apply relative inline-flex cursor-pointer items-center justify-center gap-2 border font-medium transition duration-300 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:shadow-none;
 	}
 
 	.button--lg {
-		@apply h-12 px-6 text-sm [&.button--elevated]:shadow-lg [&.button--elevated]:hover:shadow-md [&.button--elevated]:focus:shadow-md;
+		@apply h-14 px-6 text-sm [&.button--elevated]:shadow-lg [&.button--elevated]:hover:shadow-md [&.button--elevated]:focus:shadow-md;
 	}
 
 	.button--base {
-		@apply h-10 px-5 text-sm [&.button--elevated]:shadow-md [&.button--elevated]:hover:shadow-sm [&.button--elevated]:focus:shadow-sm;
+		@apply h-12 px-5 text-sm [&.button--elevated]:shadow-md [&.button--elevated]:hover:shadow-sm [&.button--elevated]:focus:shadow-sm;
 	}
 
 	.button--sm {
-		@apply h-8 px-4 text-xs [&.button--elevated]:shadow-md [&.button--elevated]:hover:shadow-sm [&.button--elevated]:focus:shadow-sm;
+		@apply h-10 px-4 text-xs [&.button--elevated]:shadow-md [&.button--elevated]:hover:shadow-sm [&.button--elevated]:focus:shadow-sm;
 	}
-	.button--outline {
-		@apply border;
-	}
-	.button--link {
-		@apply inline-flex items-center justify-start gap-2 px-0 font-normal;
-	}
+
 	.button--primary {
-		@apply bg-primary-500 hover:bg-primary-700 focus:bg-primary-700 disabled:border-primary-300 disabled:bg-primary-300 [&.button--elevated]:shadow-primary-500/30 [&.button--elevated]:hover:shadow-primary-500/30 [&.button--elevated]:focus:shadow-primary-500/30 [&.button--link]:text-primary-900 hover:[&.button--link]:text-primary-950 focus:[&.button--link]:text-primary-950 [&.button--outline]:border-primary-500 [&.button--outline]:text-primary-500 [&.button--outline]:hover:border-primary-600 [&.button--outline]:hover:text-primary-600 [&.button--link]:dark:text-primary-50 hover:[&.button--link]:dark:text-primary-100 focus:[&.button--link]:dark:text-primary-200 text-white [&.button--elevated]:shadow-lg [&.button--link]:bg-transparent [&.button--outline]:bg-transparent;
-	}
-
-	.button--secondary {
-		@apply bg-primary-50 text-primary-500 hover:bg-primary-100 hover:text-primary-600 focus:bg-primary-200 focus:text-primary-700 disabled:border-primary-300 disabled:bg-primary-100 disabled:text-primary-400 [&.button--elevated]:shadow-primary-500/30 [&.button--elevated]:hover:shadow-primary-500/30 [&.button--elevated]:focus:shadow-primary-500/30 [&.button--link]:text-primary-500 hover:[&.button--link]:text-primary-600 focus:[&.button--link]:text-primary-600 [&.button--link_svg]:stroke-primary-500 [&.button--outline]:border-primary-500 [&.button--outline]:text-primary-500 [&.button--outline]:hover:border-primary-600 [&.button--outline]:hover:text-primary-600 [&_svg]:stroke-primary-500 [&.button--link]:bg-transparent [&.button--outline]:bg-transparent;
-	}
-
-	.button--neutral {
-		@apply bg-neutral-700 text-white hover:bg-neutral-800 focus:bg-neutral-900 disabled:border-neutral-300 disabled:bg-neutral-300 [&.button--elevated]:shadow-neutral-500/30 [&.button--elevated]:hover:shadow-neutral-500/30 [&.button--elevated]:focus:shadow-neutral-500/30 [&.button--link]:bg-transparent [&.button--link]:text-neutral-700 hover:[&.button--link]:text-neutral-800 focus:[&.button--link]:text-neutral-900 [&.button--outline]:border-neutral-700 [&.button--outline]:bg-transparent [&.button--outline]:text-neutral-700 [&.button--outline]:hover:border-neutral-800 [&.button--outline]:hover:text-neutral-800 [&.button--outline]:dark:border-neutral-400 [&.button--outline]:dark:text-neutral-400 [&.button--outline]:dark:hover:border-neutral-600 [&.button--outline]:dark:hover:text-neutral-600;
-	}
-	.button--white {
-		@apply bg-white text-neutral-500 hover:bg-white/90 focus:bg-white/90 disabled:border-neutral-300 disabled:bg-neutral-300 [&.button--elevated]:shadow-neutral-500/30 [&.button--elevated]:hover:shadow-neutral-500/30 [&.button--elevated]:focus:shadow-neutral-500/30 [&.button--link]:bg-transparent [&.button--link]:text-neutral-500 hover:[&.button--link]:text-neutral-600 focus:[&.button--link]:text-neutral-700 [&.button--outline]:border-neutral-100 [&.button--outline]:bg-white [&.button--outline]:text-neutral-500 [&.button--outline]:hover:border-neutral-200 [&.button--outline]:hover:text-neutral-600;
+		@apply bg-primary-950 hover:bg-primary-900 dark:hover:bg-primary-100 dark:text-primary-950 border-primary-100 dark:border-primary-800 border bg-[url('/bgs/dark.webp')] bg-size-[200px] px-12 py-4 text-lg font-medium text-white transition-colors duration-300 dark:bg-white dark:bg-[url('/bgs/light.webp')];
 	}
 </style>
