@@ -1,0 +1,40 @@
+---
+// Components
+// - Layout
+import Section from '../../ui/Section.astro'
+import Row from '../../ui/Row.astro'
+import Col from '../../ui/Col.astro'
+// - Blocks
+import BasicAstroForm from '../form/BasicAstroForm.astro'
+
+// Content
+// - Form data
+const formData = {
+	firstName: 'First Name',
+	lastName: 'Last Name',
+	email: {
+		label: 'Email',
+		value: 'name@youremail.com'
+	},
+	message: 'Your Message',
+	button: 'Submit'
+}
+// - Props
+type Props = {
+	title?: string
+	text?: string
+}
+const { title, text } = Astro.props
+---
+
+<Section type="alt">
+	<Row>
+		<Col span="7" classes="self-end ">
+			<h1>{title}</h1>
+			<p class="text-lead">{text}</p>
+		</Col>
+		<Col span="5">
+			<BasicAstroForm formData={formData} />
+		</Col>
+	</Row>
+</Section>
