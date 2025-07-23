@@ -17,12 +17,20 @@ import Col from '../../ui/Col.astro'
 type Props = {
 	id?: string
 	type?: 'left' | 'right'
+	SectionType?: 'alt' | 'none'
+	SectionDecoration?: 'corners' | 'all' | 'none'
 	classes?: string
 }
-const { id, type = 'left', classes } = Astro.props
+const { id, type = 'left', classes, SectionType = 'none', SectionDecoration = 'none' } = Astro.props
 ---
 
-<Section {...id ? { id } : {}} classes={`${classes} overflow-visible!`} stickyCol>
+<Section
+	{...id ? { id } : {}}
+	classes={`${classes} overflow-visible!`}
+	stickyCol
+	decoration={SectionDecoration}
+	type={SectionType}
+>
 	<Row>
 		<Col span="3" classes={type === 'right' ? 'lg:order-2' : ''}>
 			<div class="sticky-sidebar">
