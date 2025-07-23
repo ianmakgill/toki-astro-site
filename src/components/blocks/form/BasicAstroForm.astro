@@ -16,7 +16,12 @@ type Props = {
 const { formData, classes } = Astro.props
 ---
 
-<Card classes={classes} cardBodyClasses="lg:p-[60px]!">
+<Card
+	classes={classes}
+	cardBodyClasses="lg:p-[60px]!"
+	decoration="all"
+	classes="bg-white/40! dark:bg-neutral-900/80!"
+>
 	<AstroForm>
 		<FormField>
 			<InputField type="text" id="firstName" label={formData.firstName} />
