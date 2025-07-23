@@ -27,5 +27,5 @@ const { title = '', image, video, link, classes, author, date } = Astro.props
 		cardMediaClasses="h-[600px]"
 		mediaEffect="parallax"
 	/>
-	<Card title={title} subtitle={postSubtitle(author, date)} titleLink={`/blog/${link}`} />
+	<Card title={title} subtitle={postSubtitle(author, date)} titleLink={link} />
 </div>

@@ -4,6 +4,7 @@ subtitle: 'A good design system should empower creativity, not stifle it. Serve 
 pubDate: 2024-07-02T05:00:00.000Z
 author: 'mikhail-yu'
 description: 'Design systems should be more than a set of rules — they should be tools for real teams solving real problems. Too often, systems become rigid, bureaucratic structures that slow down creativity and silence flexibility. But the best ones are built with people in mind: adaptable, well-documented, and easy to use. They encourage consistency without sacrificing personality. They evolve as your product evolves. And most importantly, they make designers, developers, and writers feel supported — not boxed in.'
+imageThumbnail: '/collections/blog/images/thumbnail-02.webp'
 image: '/collections/blog/images/image-02.webp'
 ---
 

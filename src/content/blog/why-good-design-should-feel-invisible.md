@@ -4,6 +4,7 @@ subtitle: 'Good design doesn’t need a spotlight. When everything just works �
 pubDate: 2024-07-04T05:00:00.000Z
 author: 'john-langan'
 description: 'Design isn’t meant to steal the show. It’s the choreography behind the scenes, guiding people through an experience without them even realizing it. When you land on a website that feels easy to use — where navigation is second nature, copy is clear, and every element feels like it’s in the right place — that’s invisible design doing its job. It’s not about the grand gestures; it’s about the quiet decisions that remove friction, instill trust, and make everything feel just a little bit better. If users do not notice the design, it is probably because it is working exactly as it should.'
+imageThumbnail: '/collections/blog/images/thumbnail-06.webp'
 image: '/collections/blog/images/image-06.webp'
 ---
 

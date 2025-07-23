@@ -4,6 +4,7 @@ subtitle: 'Tiny text, big impact. Microcopy is where your brand becomes human �
 pubDate: 2024-06-26T05:00:00.000Z
 author: 'john-langan'
 description: 'Not every word needs to be long to matter. Sometimes, it is the tiniest bits of text — a button label, a confirmation message, a tooltip — that shape the entire tone of a product. Microcopy lives in the quiet corners of the interface, but its voice echoes everywhere. It anticipates questions, calms nerves, celebrates moments, and makes users feel understood. When it is done right, it builds trust faster than a paragraph ever could. In the smallest spaces, your brand gets its clearest voice.'
+imageThumbnail: '/collections/blog/images/thumbnail-05.webp'
 image: '/collections/blog/images/image-05.webp'
 ---
 

@@ -4,6 +4,7 @@ subtitle: 'Small teams aren’t just more agile — they’re more connected, mo
 pubDate: 2024-07-01T05:00:00.000Z
 author: 'mateo-flores'
 description: 'There’s something electric about a lean team. With fewer people in the room, ideas move faster, collaboration feels natural, and egos take a backseat to purpose. Designers pitch strategy. Developers weigh in on copy. PMs sketch wireframes. Everyone’s close to the work, and everyone’s invested. In small teams, you don’t wait for permission — you make it better and move. The energy is real, the momentum is constant, and the results speak for themselves.'
+videoThumbnail: '/collections/blog/videos/thumbnail-02.mp4'
 video: '/collections/blog/videos/video-02.mp4'
 ---
 

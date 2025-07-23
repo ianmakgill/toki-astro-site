@@ -4,6 +4,7 @@ subtitle: 'A website isn’t a brochure. It’s a living expression of who you a
 pubDate: 2024-06-28T05:00:00.000Z
 author: 'marcus-delgado'
 description: 'Your website isn’t just where people learn about your brand — it’s where they experience it. Every scroll, hover, word, and animation sends a message. When the design, tone, and interaction come together, something bigger happens: your brand becomes tangible. It’s no longer just a logo or color palette; it’s a mood, a story, a vibe. Great websites aren’t built in blocks — they’re crafted like environments. Thoughtful, emotional, and unmistakably you.'
+imageThumbnail: '/collections/blog/images/thumbnail-03.webp'
 image: '/collections/blog/images/image-03.webp'
 ---
 

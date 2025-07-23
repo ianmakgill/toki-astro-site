@@ -4,6 +4,7 @@ subtitle: 'In a scrolling, swiping, tapping world, motion isn’t optional — i
 pubDate: 2024-06-25T05:00:00.000Z
 author: 'mateo-flores'
 description: 'Your brand doesn’t live on a printed poster anymore — it lives on screens that move. In today’s digital world, motion isn’t just a layer of polish; it’s a core part of your brand’s identity. A hover effect can signal elegance. A loading animation can reinforce trust. Done right, motion breathes life into static visuals and gives your audience something to feel. Not every movement needs to be complex — but it should always be intentional. Because when brands move, they connect.'
+videoThumbnail: '/collections/blog/videos/thumbnail-03.mp4'
 video: '/collections/blog/videos/video-03.mp4'
 ---
 
