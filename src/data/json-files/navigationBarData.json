@@ -43,5 +43,5 @@
 			]
 		}
 	],
-	"navActions": [{ "name": "lets talk!", "link": "#" }]
+	"navActions": [{ "name": "lets talk!", "link": "/contact" }]
 }
