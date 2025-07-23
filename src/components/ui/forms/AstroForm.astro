@@ -22,10 +22,16 @@ const { classes } = Astro.props
 	data-astro-reload
 	novalidate
 >
+	<!-- Web3Forms Access Key -->
 	<!-- Replace the value of the access_key with your Web3Forms Access Key -->
 	<input type="hidden" name="access_key" value={import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY} />
+	<!-- Identifier for website -->
+	<input type="hidden" name="site_name" value="Toki Website" />
+	<!-- Bot check -->
 	<input type="checkbox" class="hidden" style="display:none" name="botcheck" />
+	<!-- Your form fields slot -->
 	<slot />
+	<!-- Result output -->
 	<div id="result" class="form-result"></div>
 </form>
 
