@@ -6,6 +6,8 @@ import Row from '../../ui/Row.astro'
 import Col from '../../ui/Col.astro'
 // - Blocks
 import BasicAstroForm from '../form/BasicAstroForm.astro'
+// - UI
+import Card from '../../ui/cards/Card.astro'
 
 // Content
 // - Form data
@@ -38,3 +40,52 @@ const { title, text } = Astro.props
 		</Col>
 	</Row>
 </Section>
+<Section>
+	<Row classes="text-center">
+		<Col span="4">
+			<Card style="transparent">
+				<h2 class="location__title">Tokyo</h2>
+				<address class="location__address text-lead">
+					<p>Shibuya Scramble Square</p>
+					<p>2-24-12 Shibuya</p>
+					<p>Shibuya-ku, Tokyo 150-0002</p>
+					<p>JAPAN</p>
+				</address>
+			</Card>
+		</Col>
+
+		<Col span="4">
+			<Card style="transparent">
+				<h2 class="location__title">Kyoto</h2>
+				<address class="location__address text-lead">
+					<p>Kyoto Research Park (KRP)</p>
+					<p>134 Chudoji Minami-machi</p>
+					<p>Shimogyo-ku, Kyoto 600-8813</p>
+					<p>JAPAN</p>
+				</address>
+			</Card>
+		</Col>
+
+		<Col span="4">
+			<Card style="transparent">
+				<h2 class="location__title">Osaka</h2>
+				<address class="location__address text-lead">
+					<p>Knowledge Capital</p>
+					<p>3-1 Ofuka-cho</p>
+					<p>Kita-ku, Osaka 530-0011</p>
+					<p>JAPAN</p>
+				</address>
+			</Card>
+		</Col>
+	</Row>
+</Section>
+
+<style>
+	@reference '../../../styles/global.css';
+	.location__title {
+		@apply text-4xl;
+	}
+	.location__address {
+		@apply [&_p]:mb-0;
+	}
+</style>
