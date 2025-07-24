@@ -45,13 +45,22 @@ const { video = 'https://oxygenna-themes.b-cdn.net/toki-astro/videos/home-video.
 
 <Kursor />
 <script is:inline>
-	const video = document.getElementById('promo')
+	function initVideoClickToggle() {
+		const video = document.getElementById('promo')
+		if (!video || video.dataset.bound) return
 
-	video.addEventListener('click', () => {
-		if (video.paused) {
-			video.play()
-		} else {
-			video.pause()
-		}
-	})
+		video.addEventListener('click', () => {
+			if (video.paused) {
+				video.play().catch(() => {})
+			} else {
+				video.pause()
+			}
+		})
+
+		video.dataset.bound = 'true' // prevent re-binding on Astro navigation
+	}
+
+	document.addEventListener('DOMContentLoaded', initVideoClickToggle)
+	document.addEventListener('astro:page-load', initVideoClickToggle)
+	document.addEventListener('astro:after-swap', initVideoClickToggle)
 </script>
