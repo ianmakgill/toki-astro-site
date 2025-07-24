@@ -260,3 +260,26 @@
 </script>
 
 <!-- Video -->
+<script>
+	function fixFirefoxVideoResume() {
+		const videos = document.querySelectorAll('.video-in-viewport')
+
+		videos.forEach((video) => {
+			if (!(video instanceof HTMLVideoElement)) return
+
+			// Re-assign source to force reload (fixes some Firefox bugs)
+			const source = video.querySelector('source')
+			if (source) {
+				video.load() // re-load the video element
+			}
+
+			// Play if autoplay is true
+			if (video.autoplay && video.paused) {
+				video.play().catch(() => {})
+			}
+		})
+	}
+
+	document.addEventListener('astro:after-swap', fixFirefoxVideoResume)
+	document.addEventListener('astro:page-loaded', fixFirefoxVideoResume)
+</script>
