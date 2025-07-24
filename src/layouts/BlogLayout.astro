@@ -46,9 +46,8 @@ export const formattedAuthorName = (author: string) =>
 					<Col span="12">
 						<Card
 							video={frontmatter.video}
-							cardMediaClasses="h-[800px] w-full"
+							cardMediaClasses="lg:h-[800px] w-full h-full object-cover"
 							classes="w-full"
-							mediaEffect="parallax"
 						/>
 					</Col>
 				)
@@ -68,7 +67,7 @@ export const formattedAuthorName = (author: string) =>
 					/>
 				</div>
 			</Col>
-			<Col span="9" classes="basic-text">
+			<Col span="9" classes="basic-text text-lead">
 				<slot />
 			</Col>
 		</Row>
