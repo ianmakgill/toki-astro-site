@@ -112,9 +112,9 @@
 					: 'light'
 				const stored = localStorage.getItem('theme') || 'auto'
 
-				let next
+				let next = 'auto' // default fallback
+
 				if (stored === 'auto') {
-					// Cycle based on current *visual* theme
 					next = currentEffectiveTheme === 'dark' ? 'light' : 'dark'
 				} else if (stored === 'dark') {
 					next = 'light'
@@ -122,8 +122,10 @@
 					next = 'auto'
 				}
 
-				localStorage.setItem('theme', next)
-				applyTheme()
+				if (typeof next === 'string') {
+					localStorage.setItem('theme', next)
+					applyTheme()
+				}
 			})
 		}
 	}
