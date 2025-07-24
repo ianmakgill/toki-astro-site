@@ -19,19 +19,10 @@ type Props = {
 	size?: 'lg' | 'base' | 'sm'
 	link?: string
 	modal?: string
-	style?: 'primary'
-
+	style?: 'primary' | 'link'
 	classes?: string
 }
-const {
-	type = 'button',
-	size = 'base',
-	link,
-	modal,
-	style = 'primary',
-
-	classes
-} = Astro.props
+const { type = 'button', size = 'base', link, modal, style = 'primary', classes } = Astro.props
 
 const isAbsoluteURL = (url: string) => /^https?:\/\//i.test(url)
 ---
@@ -49,7 +40,7 @@ const isAbsoluteURL = (url: string) => /^https?:\/\//i.test(url)
 			]}
 		>
 			<slot />
-			<Decorations type="all" size="sm" />
+			{style === 'primary' && <Decorations type="all" size="sm" />}
 		</a>
 	) : (
 		<button
@@ -63,7 +54,7 @@ const isAbsoluteURL = (url: string) => /^https?:\/\//i.test(url)
 			{...(modal ? { 'data-modal': modal } : {})}
 		>
 			<slot />
-			<Decorations type="all" size="sm" />
+			{style === 'primary' && <Decorations type="all" size="sm" />}
 		</button>
 	)
 }
@@ -72,20 +63,19 @@ const isAbsoluteURL = (url: string) => /^https?:\/\//i.test(url)
 	.button {
 		@apply relative inline-flex cursor-pointer items-center justify-center gap-2 border font-medium transition duration-300 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:shadow-none;
 	}
-
 	.button--lg {
-		@apply h-14 px-6 text-sm [&.button--elevated]:shadow-lg [&.button--elevated]:hover:shadow-md [&.button--elevated]:focus:shadow-md;
+		@apply h-14 px-6 text-sm;
 	}
-
 	.button--base {
-		@apply h-12 px-5 text-sm [&.button--elevated]:shadow-md [&.button--elevated]:hover:shadow-sm [&.button--elevated]:focus:shadow-sm;
+		@apply h-12 px-5 text-sm;
 	}
-
 	.button--sm {
-		@apply h-10 px-4 text-xs [&.button--elevated]:shadow-md [&.button--elevated]:hover:shadow-sm [&.button--elevated]:focus:shadow-sm;
+		@apply h-10 px-4 text-xs;
 	}
-
 	.button--primary {
 		@apply bg-primary-950 hover:bg-primary-900 dark:hover:bg-primary-100 dark:text-primary-950 border-primary-100 dark:border-primary-800 border bg-[url('/bgs/dark.webp')] bg-size-[200px] px-12 py-4 text-lg font-medium text-white transition-colors duration-300 dark:bg-white dark:bg-[url('/bgs/light.webp')];
+	}
+	.button--link {
+		@apply text-primary-900 hover:text-primary-950 focus:text-primary-950 dark:text-primary-50 dark:hover:text-primary-100 dark:focus:text-primary-200 inline-flex items-center justify-start gap-2 border-0 bg-transparent px-0 font-normal;
 	}
 </style>
