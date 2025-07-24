@@ -186,7 +186,9 @@
 			{ threshold: 0.5 }
 		)
 
-		document.querySelectorAll('.scroll-animation .col').forEach((el) => observer.observe(el))
+		document
+			.querySelectorAll('.scroll-animation .col:not(.no-scroll-animation)')
+			.forEach((el) => observer.observe(el))
 
 		document.querySelectorAll('.counter').forEach((el) => observer.observe(el))
 	}
