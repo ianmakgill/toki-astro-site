@@ -20,7 +20,7 @@ const { formData, classes } = Astro.props
 	classes={classes}
 	cardBodyClasses="lg:p-[60px]!"
 	decoration="all"
-	classes="bg-white/40! dark:bg-neutral-900/80!"
+	classes="bg-white/60! dark:bg-neutral-900/80!"
 >
 	<AstroForm>
 		<FormField>
@@ -39,6 +39,6 @@ const { formData, classes } = Astro.props
 		<FormField>
 			<TextArea id="message" label={formData.message} />
 		</FormField>
-		<Button style="primary" type="submit">{formData.button}</Button>
+		<Button style="primary" type="submit" size="lg">{formData.button}</Button>
 	</AstroForm>
 </Card>
