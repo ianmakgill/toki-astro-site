@@ -107,11 +107,20 @@
 
 		if (themeSwitcher) {
 			themeSwitcher.addEventListener('click', () => {
-				const current = localStorage.getItem('theme') || 'auto'
+				const currentEffectiveTheme = document.documentElement.classList.contains('dark')
+					? 'dark'
+					: 'light'
+				const stored = localStorage.getItem('theme') || 'auto'
+
 				let next
-				if (current === 'dark') next = 'light'
-				else if (current === 'light') next = 'auto'
-				else next = 'dark' // from auto → dark
+				if (stored === 'auto') {
+					// Cycle based on current *visual* theme
+					next = currentEffectiveTheme === 'dark' ? 'light' : 'dark'
+				} else if (stored === 'dark') {
+					next = 'light'
+				} else if (stored === 'light') {
+					next = 'auto'
+				}
 
 				localStorage.setItem('theme', next)
 				applyTheme()
@@ -120,7 +129,7 @@
 	}
 
 	const initTheme = () => {
-		// Forced modes (optional fallback classes for HTML)
+		// Forced modes via fallback classes
 		if (document.documentElement.classList.contains('mode-dark')) {
 			document.documentElement.classList.add('dark')
 			return
@@ -131,7 +140,6 @@
 		}
 
 		// Auto or stored theme
-
 		applyTheme()
 		setupAutoThemeListener()
 		setupThemeSwitcher()
