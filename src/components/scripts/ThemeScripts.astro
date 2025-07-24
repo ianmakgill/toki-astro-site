@@ -192,9 +192,7 @@
 	}
 
 	const initializeParallax = () => {
-		const parallaxElements = document.querySelectorAll(
-			'.card__media--parallax > *, .media--parallax'
-		)
+		const parallaxElements = document.querySelectorAll('.card__media--parallax > *, .parallax > *')
 		let ticking = false
 
 		const updateParallax = () => {
