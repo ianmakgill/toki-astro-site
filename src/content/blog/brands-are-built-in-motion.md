@@ -18,7 +18,7 @@ Motion design isn’t decoration. It’s communication. It can guide attention, 
 
 But effective motion isn’t about being flashy. It’s about consistency and intent. It should feel natural to the user, responding to their actions, not stealing the show. A loading animation can build trust. A gentle fade can signal a sense of calm. Even a bounce can inject joy. Each decision matters.
 
-![image](/collections/blog/images/image-06.webp)
+![image](/collections/blog/images/image-04.webp)
 
 The challenge is not in animating everything, but in animating the right things. It takes finesse to use motion without overwhelming. Like a brand voice, it should be clear, consistent, and authentic.
 

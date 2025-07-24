@@ -14,7 +14,7 @@ When you stay lean, every voice matters. There’s no room for passive passenger
 
 Small teams thrive on trust. There’s no time for politics or red tape. Decisions get made faster. Feedback loops are tighter. The distance between idea and execution shrinks dramatically. And because everyone wears multiple hats, collaboration becomes a way of life—not a checkbox on a project management board.
 
-![image](/collections/blog/images/image-06.webp)
+![image](/collections/blog/images/image-03.webp)
 
 Sure, it’s not always easy. You’ll feel the stretch. You’ll wish you had more hands, more time, more sleep. But the tradeoff is worth it. Because in a lean team, momentum builds. Ideas don’t get lost in silos—they get shared, shaped, and shipped.
 
