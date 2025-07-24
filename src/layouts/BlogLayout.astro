@@ -54,7 +54,7 @@ export const formattedAuthorName = (author: string) =>
 			}
 		</Row>
 		<Row>
-			<Col span="3">
+			<Col span="3" classes="no-scroll-animation">
 				<div class="sticky top-32">
 					<Card
 						title={formattedAuthorName(frontmatter.author)}
@@ -67,7 +67,7 @@ export const formattedAuthorName = (author: string) =>
 					/>
 				</div>
 			</Col>
-			<Col span="9" classes="basic-text text-lead">
+			<Col span="9" classes="basic-text text-lead no-scroll-animation">
 				<slot />
 			</Col>
 		</Row>
