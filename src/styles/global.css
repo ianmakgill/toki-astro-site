@@ -217,7 +217,7 @@ h6,
 	@apply text-base lg:text-lg;
 }
 main a {
-	@apply text-primary-500 hover:text-primary-600;
+	@apply text-primary-800 hover:text-primary-900 dark:text-primary-200 dark:hover:text-primary-100;
 }
 .small {
 	@apply text-sm font-normal text-neutral-400 dark:text-neutral-500;
@@ -229,7 +229,7 @@ blockquote,
 
 ul li,
 ol li {
-	@apply marker:text-primary-700 dark:marker:text-primary-300 mb-2 ml-4 pl-2 text-neutral-700 dark:text-neutral-50;
+	@apply marker:text-primary-700 dark:marker:text-primary-300 mb-2 ml-4 pl-2;
 }
 ul li {
 	@apply list-['+'] marker:font-medium;
