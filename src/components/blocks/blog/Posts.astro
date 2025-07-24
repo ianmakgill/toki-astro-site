@@ -53,8 +53,8 @@ const sortedBlogPosts = allWorkProjects.sort((a, b) => {
 									subtitle={postSubtitle(post.data.author, post.data.pubDate.toISOString())}
 									{...(index === 0 && {
 										orientation: 'horizontal',
-										image: post.data.image,
-										video: post.data.video
+										image: post.data.imageThumbnail,
+										video: post.data.videoThumbnail
 									})}
 									classes="h-full"
 								>
