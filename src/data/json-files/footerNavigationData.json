@@ -7,24 +7,24 @@
 		{
 			"subCategories": [
 				{
-					"subCategory": "Features",
-					"subCategoryLink": "/#"
+					"subCategory": "Our culture",
+					"subCategoryLink": "/about-v1"
 				},
 				{
-					"subCategory": "FAQ",
-					"subCategoryLink": "/#"
+					"subCategory": "Journal",
+					"subCategoryLink": "/blog"
 				},
 				{
-					"subCategory": "Pricing",
-					"subCategoryLink": "/#"
+					"subCategory": "Services",
+					"subCategoryLink": "/services"
 				},
 				{
-					"subCategory": "Changelog",
-					"subCategoryLink": "/#"
+					"subCategory": "Contact",
+					"subCategoryLink": "/contact"
 				},
 				{
 					"subCategory": "Terms",
-					"subCategoryLink": "/#"
+					"subCategoryLink": "/terms"
 				}
 			]
 		}
