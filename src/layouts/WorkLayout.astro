@@ -17,18 +17,17 @@ import TestimonialCard from '../components/ui/cards/TestimonialCard.astro'
 
 <Layout title={frontmatter.title} description={frontmatter.description}>
 	<!-- Title -->
-	<Section classes="pb-0! overflow-visible!">
+	<Section classes="pt-40! pb-0! overflow-visible!">
 		<Row>
 			<Col span="12">
 				<h1>{frontmatter.title}</h1>
 			</Col>
 		</Row>
 	</Section>
-
 	<!-- Image or Video -->
 	{
 		frontmatter.image && (
-			<Section>
+			<Section classes="pt-20! pb-15! overflow-visible!">
 				<Row>
 					<Col span="12">
 						<Card
@@ -44,7 +43,7 @@ import TestimonialCard from '../components/ui/cards/TestimonialCard.astro'
 	}
 	{
 		frontmatter.video && (
-			<Section>
+			<Section classes="pt-20! pb-15! overflow-visible!">
 				<Row>
 					<Col span="12">
 						<Card video={frontmatter.video} cardMediaClasses="h-[800px] w-full" classes="w-full" />
@@ -55,7 +54,7 @@ import TestimonialCard from '../components/ui/cards/TestimonialCard.astro'
 	}
 
 	<!-- Introduction -->
-	<StickySidebar>
+	<StickySidebar classes="pt-0! pb-15!">
 		<div slot="sidebar">
 			<Card title={frontmatter.introduction.title} subtitle={frontmatter.introduction.subtitle} />
 		</div>
@@ -63,7 +62,7 @@ import TestimonialCard from '../components/ui/cards/TestimonialCard.astro'
 	</StickySidebar>
 
 	<!-- What We Brought -->
-	<StickySidebar>
+	<StickySidebar classes="pt-0! pb-15!">
 		<div slot="sidebar">
 			<Card title={frontmatter.whatWeDid.title} subtitle={frontmatter.whatWeDid.subtitle} />
 		</div>
@@ -100,7 +99,7 @@ import TestimonialCard from '../components/ui/cards/TestimonialCard.astro'
 	</StickySidebar>
 
 	<!-- Feedback -->
-	<StickySidebar>
+	<StickySidebar classes="pt-0! pb-40!">
 		<div slot="sidebar">
 			<Card title={frontmatter.feedback.title} subtitle={frontmatter.feedback.subtitle} />
 		</div>
