@@ -9,7 +9,29 @@ const work = defineCollection({
 			subtitle: z.string(),
 			description: z.string(),
 			list: z.array(z.string()),
-			featuredImage: z.string()
+			imageThumbnail: z.string(),
+			image: z.string().optional(),
+			video: z.string().optional(),
+			introduction: z.object({
+				title: z.string(),
+				subtitle: z.string(),
+				body: z.string()
+			}),
+			whatWeDid: z.object({
+				title: z.string(),
+				subtitle: z.string(),
+				images: z.array(z.string()),
+				body: z.string()
+			}),
+			feedback: z.object({
+				title: z.string(),
+				subtitle: z.string(),
+				clientFeedback: z.object({
+					blockquote: z.string(),
+					figcaption: z.string()
+				}),
+				body: z.string()
+			})
 		})
 })
 
