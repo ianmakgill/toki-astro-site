@@ -6,11 +6,9 @@
 // Components
 // - Layout
 import Layout from '../../layouts/Layout.astro'
-import Section from '../../components/ui/Section.astro'
-import Row from '../../components/ui/Row.astro'
-import Col from '../../components/ui/Col.astro'
 // - Blocks
 import Hero from '../../components/blocks/hero/BasicHeroCTA.astro'
+import ProjectHighlights from '../../components/blocks/work/ProjectMediaHighlights.astro'
 import Testimonials from '../../components/blocks/testimonials/TestimonialsBasic.astro'
 import BrandSlider from '../../components/blocks/slider/BrandSlider.astro'
 // - UI
@@ -19,11 +17,11 @@ import Card from '../../components/ui/cards/Card.astro'
 import { getCollection } from 'astro:content'
 
 export async function getStaticPaths({ paginate }: any) {
-	const allPosts = await getCollection('work', ({ id }) => {
+	const allProjects = await getCollection('work', ({ id }) => {
 		return id
 	})
 	// Generate pages from our array of blog, with 6 to a page
-	return paginate(allPosts, { pageSize: 6 })
+	return paginate(allProjects, { pageSize: 6 })
 }
 // All paginated data is passed on the "page" prop
 const { page } = Astro.props as any
@@ -46,39 +44,23 @@ const sortedWorkProjects = page.data.sort((a: any, b: any) => {
 		title="Work we did and nailed."
 		text="From bold beginnings to finished builds — here’s what happens when design, dev, and caffeine align."
 	/>
-	<Section stickyCol classes="overflow-visible!">
-		{
-			sortedWorkProjects.map((post: any) => (
-				<Row classes="mb-12">
-					<Col span="3" classes="h-full">
-						<div class="sticky top-32">
-							<a href={`/work/${post.id}`} class="h3 mb-2 text-5xl!">
-								{post.data.title}
-							</a>
-							<p class="text-lead">{post.data.subtitle}</p>
-						</div>
-					</Col>
-					<Col span="9">
-						<Card
-							image={post.data.imageThumbnail}
-							mediaEffect="hover"
-							link={`/work/${post.id}`}
-							cardBodyClasses="order-2  lg:order-1 col-span-1 lg:flex-1"
-							cardMediaClasses="order-1 col-span-1 w-full object-cover lg:order-2 lg:flex-1"
-							classes="divide-x divide-neutral-100 min-h-60 relative lg:flex-row!"
-						>
-							<p>{post.data.description}</p>
-							<ul>
-								{post.data.list.map((item: string) => (
-									<li>{item}</li>
-								))}
-							</ul>
-						</Card>
-					</Col>
-				</Row>
-			))
-		}
-	</Section>
+	<ProjectHighlights
+		data={sortedWorkProjects}
+		{...page.lastPage === 1
+			? {}
+			: {
+					pagination: {
+						first: page.url.first,
+						current: page.url.current,
+						length: page.lastPage,
+						prev: page.url.prev,
+						next: page.url.next,
+						last: page.url.last,
+						size: page.size,
+						total: page.total
+					}
+				}}
+	/>
 	<Testimonials />
 	<BrandSlider
 		title="Brands we’ve teamed up with"
