@@ -1,4 +1,11 @@
 ---
+// Contact Hero CTA
+// ------------
+// Description: A hero section with a title and a subtitle
+// Properties:
+// - title: The title of the hero section
+// - text: The subtitle of the hero section
+
 // Components
 // - Layout
 import Section from '../../ui/Section.astro'
@@ -6,8 +13,6 @@ import Row from '../../ui/Row.astro'
 import Col from '../../ui/Col.astro'
 // - Blocks
 import BasicAstroForm from '../form/BasicAstroForm.astro'
-// - UI
-import Card from '../../ui/cards/Card.astro'
 
 // Content
 // - Form data
@@ -21,6 +26,8 @@ const formData = {
 	message: 'Your Message',
 	button: 'Submit'
 }
+// - Location 
+import locationData from '../../../data/json-files/locationData.json'
 // - Props
 type Props = {
 	title?: string
@@ -43,57 +50,17 @@ const { title, text } = Astro.props
 
 <Section type="alt" classes="p-8!" decoration="all">
 	<Row classes="gap-0!">
-		<Col
-			classes="relative col-span-12 before:absolute before:bottom-0 before:h-px before:w-full before:bg-linear-to-r before:from-stone-200/0 before:via-stone-200 before:to-stone-200/0 after:absolute after:top-0 after:right-0 after:hidden after:h-full after:w-px after:bg-linear-to-b after:from-stone-200/0 after:via-stone-200 after:to-stone-200/0 last:after:hidden lg:col-span-3 lg:before:hidden lg:after:block dark:before:from-neutral-800/0 dark:before:via-neutral-800 dark:before:to-neutral-800/0 dark:after:from-neutral-700/0 dark:after:via-neutral-800 dark:after:to-neutral-800/0"
-		>
-			<div class="flex h-full flex-col py-[40px] lg:px-7.5">
-				<h3>Tokyo</h3>
+		{locationData.map((location) => (
+			<Col classes="relative col-span-12 before:absolute before:bottom-0 before:h-px before:w-full before:bg-linear-to-r before:from-stone-200/0 before:via-stone-200 before:to-stone-200/0 after:absolute after:top-0 after:right-0 after:hidden after:h-full after:w-px after:bg-linear-to-b after:from-stone-200/0 after:via-stone-200 after:to-stone-200/0 last:after:hidden lg:col-span-3 lg:before:hidden lg:after:block dark:before:from-neutral-800/0 dark:before:via-neutral-800 dark:before:to-neutral-800/0 dark:after:from-neutral-700/0 dark:after:via-neutral-800 dark:after:to-neutral-800/0">
+			  <div class="flex h-full flex-col py-[40px] lg:px-7.5">
+				<h3>{location.city}</h3>
 				<address>
-					<span class="block">Shibuya Scramble Square</span>
-					<span class="block">2-24-12 Shibuya</span>
-					<span class="block">Shibuya-ku, Tokyo 150-0002</span>
-					<span class="block">JAPAN</span>
+				  {location.address.map((line) => (
+					<span class="block">{line}</span>
+				  ))}
 				</address>
-			</div>
-		</Col>
-		<Col
-			classes="relative col-span-12 before:absolute before:bottom-0 before:h-px before:w-full before:bg-linear-to-r before:from-stone-200/0 before:via-stone-200 before:to-stone-200/0 after:absolute after:top-0 after:right-0 after:hidden after:h-full after:w-px after:bg-linear-to-b after:from-stone-200/0 after:via-stone-200 after:to-stone-200/0 last:after:hidden lg:col-span-3 lg:before:hidden lg:after:block dark:before:from-neutral-800/0 dark:before:via-neutral-800 dark:before:to-neutral-800/0 dark:after:from-neutral-700/0 dark:after:via-neutral-800 dark:after:to-neutral-800/0"
-		>
-			<div class="flex h-full flex-col py-[40px] lg:px-7.5">
-				<h3>Kyoto</h3>
-				<address>
-					<span class="block">Kyoto Research Park (KRP)</span>
-					<span class="block">134 Chudoji Minami-machi</span>
-					<span class="block">Shimogyo-ku, Kyoto 600-8813</span>
-					<span class="block">JAPAN</span>
-				</address>
-			</div>
-		</Col>
-		<Col
-			classes="relative col-span-12 before:absolute before:bottom-0 before:h-px before:w-full before:bg-linear-to-r before:from-stone-200/0 before:via-stone-200 before:to-stone-200/0 after:absolute after:top-0 after:right-0 after:hidden after:h-full after:w-px after:bg-linear-to-b after:from-stone-200/0 after:via-stone-200 after:to-stone-200/0 last:after:hidden lg:col-span-3 lg:before:hidden lg:after:block dark:before:from-neutral-800/0 dark:before:via-neutral-800 dark:before:to-neutral-800/0 dark:after:from-neutral-700/0 dark:after:via-neutral-800 dark:after:to-neutral-800/0"
-		>
-			<div class="flex h-full flex-col py-[40px] lg:px-7.5">
-				<h3>Osaka</h3>
-				<address>
-					<span class="block">Knowledge Capital</span>
-					<span class="block">3-1 Ofuka-cho</span>
-					<span class="block">Kita-ku, Osaka 530-0011</span>
-					<span class="block">JAPAN</span>
-				</address>
-			</div>
-		</Col>
-		<Col
-			classes="relative col-span-12 before:absolute before:bottom-0 before:h-px before:w-full before:bg-linear-to-r before:from-stone-200/0 before:via-stone-200 before:to-stone-200/0 after:absolute after:top-0 after:right-0 after:hidden after:h-full after:w-px after:bg-linear-to-b after:from-stone-200/0 after:via-stone-200 after:to-stone-200/0 last:after:hidden lg:col-span-3 lg:before:hidden lg:after:block dark:before:from-neutral-800/0 dark:before:via-neutral-800 dark:before:to-neutral-800/0 dark:after:from-neutral-700/0 dark:after:via-neutral-800 dark:after:to-neutral-800/0"
-		>
-			<div class="flex h-full flex-col py-[40px] lg:px-7.5">
-				<h3>Narita</h3>
-				<address>
-					<span class="block">Tokyo International Airport</span>
-					<span class="block">1-1-1 Narita</span>
-					<span class="block">Chiba 275-0001</span>
-					<span class="block">JAPAN</span>
-				</address>
-			</div>
-		</Col>
+			  </div>
+			</Col>
+		  ))}
 	</Row>
 </Section>

@@ -1,7 +1,7 @@
 ---
-// Blog Page
+// Work Page
 // ------------
-// Description: The blog page is a page that displays all the blog posts.
+// Description: The work page is a page that displays all the work projects.
 
 // Components
 // - Layout
@@ -17,11 +17,11 @@ import Blog from '../../components/blocks/blog/PostsSlider.astro'
 import { getCollection } from 'astro:content'
 
 export async function getStaticPaths({ paginate }: any) {
-	const allPosts = await getCollection('work', ({ id }) => {
+	const allWorkProjects = await getCollection('work', ({ id }) => {
 		return id
 	})
 	// Generate pages from our array of blog, with 6 to a page
-	return paginate(allPosts, { pageSize: 6 })
+	return paginate(allWorkProjects, { pageSize: 6 })
 }
 // All paginated data is passed on the "page" prop
 const { page } = Astro.props as any

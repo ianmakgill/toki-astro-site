@@ -1,4 +1,11 @@
 ---
+// Posts Slider
+// ------------
+// Description: A slider for blog posts
+// Properties:
+// - data: The data of the blog posts
+// - pagination: The pagination of the blog posts
+
 import { Swiper, SwiperWrapper, SwiperSlide } from 'astro-swiper'
 
 // Components
@@ -16,7 +23,7 @@ import { postSubtitle } from '../../scripts/postScripts.ts'
 // - Collection
 import { getCollection } from 'astro:content'
 const allWorkProjects = await getCollection('blog', ({ id }) => id)
-
+// Sort blog posts by publication date (newest first)
 const sortedBlogPosts = allWorkProjects.sort((a, b) => {
 	return new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
 })
