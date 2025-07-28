@@ -161,12 +161,23 @@ For more details, see [Keystatic's documentation](https://keystatic.com/docs/int
 
 ## Want more themes?
 
+### Foxi Pro
+
 Check out **Foxi Pro**, our premium Astro website template with fully responsive, customizable Tailwind CSS components.
 
 ![foxi-pro](https://oxygenna-themes.b-cdn.net/foxi-pro-astro/foxi-pro.png)
 
 [![Get Foxi Pro](https://oxygenna-themes.b-cdn.net/foxi-pro-astro/primary-button-get-foxi-pro.svg)](https://astro.build/themes/details/foxi-pro/)
 [![View live Demo](https://oxygenna-themes.b-cdn.net/foxi-pro-astro/secondary-button-foxi-pro-demo.svg)](https://foxi-pro.netlify.app)
+
+### Milo
+
+Check out **Milo**, a clean and modern resume template for Astro, built with Tailwind CSS, perfect for showcasing your professional profile online.
+
+![milo-theme](https://oxygenna-themes.b-cdn.net/milo-astro/milo-theme-promo.png)
+
+[![Get Milo](https://oxygenna-themes.b-cdn.net/milo-astro/primary-button-get-milo.svg)](https://astro.build/themes/details/milo/)
+[![View live Demo](https://oxygenna-themes.b-cdn.net/milo-astro/secondary-button-milo-demo.svg)](https://milo-theme.netlify.app/)
 
 ## License
 
