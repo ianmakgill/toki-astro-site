@@ -2,6 +2,10 @@
 
 A standout agency template with striking design, blazing speed, built for modern agencies and creatives
 
+![toki](https://oxygenna-themes.b-cdn.net/toki-astro/promo/toki.png)
+
+[![View live Demo](https://oxygenna-themes.b-cdn.net/toki-astro/promo/demo-button.svg)](https://toki-theme.netlify.app/)
+
 ## Introduction
 
 ### About
