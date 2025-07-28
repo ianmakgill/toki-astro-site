@@ -4,7 +4,7 @@ A standout agency template with striking design, blazing speed, built for modern
 
 ![toki](https://oxygenna-themes.b-cdn.net/toki-astro/promo/toki.png)
 
-[![View live Demo](https://oxygenna-themes.b-cdn.net/toki-astro/promo/demo-button.svg)](https://toki-theme.netlify.app/)
+[![View live Demo](https://oxygenna-themes.b-cdn.net/toki-astro/promo/demo-button.svg)](https://toki-theme.netlify.app/) [![Page Speed Insights (100%)](https://oxygenna-themes.b-cdn.net/toki-astro/promo/button-pagespeed.svg)](https://pagespeed.web.dev/analysis/https-toki-theme-netlify-app/3qen1cfq0t?form_factor=desktop)
 
 ## Introduction
 
