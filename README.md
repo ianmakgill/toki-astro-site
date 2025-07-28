@@ -114,9 +114,9 @@ The theme uses two main colors: primary and neutral. These colors are defined in
 
 To customize the colors, follow these steps:
 
-1. Open the `tailwind.config.js` file.
+1. Open the `global.css` file.
 2. Find the `theme` section within the file.
-3. Under `theme`, locate the `extend` property and then the `colors` object.
+3. Under `theme`, locate the `Colors`.
 4. Modify the color values for `primary` and `neutral` to suit your preferred color palette.
 
 You can use the [tailwind CSS colors](https://nodejs.org/en/download/) or create your [own palette](https://uicolors.app/create) .
@@ -125,15 +125,12 @@ You can use the [tailwind CSS colors](https://nodejs.org/en/download/) or create
 
 To customize the fonts used in your project, follow these steps:
 
-1. **Update the Tailwind CSS Configuration**
+1. **Add Your Custom Font Files**
+   Replace or add the desired font files in the public directory of your project.
 
-   Open the `tailwind.config.js` file. In the `theme` section, find the `extend` property and update the `fontFamily` object.
+2. **Update the Tailwind CSS Configuration**
 
-2. **Ensure Font Packages are Installed**
-
-   Verify that the necessary font packages are included in your `package.json` file and also imported in the `src/layouts/Layout.astro` file.
-
-You can add your own fonts by following [this guide](https://docs.astro.build/en/guides/fonts/#using-fontsource)
+   Open the `global.css` file. In the `@font-face` section, find the `font-family` property and update the `font-family` object.
 
 ### Dark/Light Mode
 
