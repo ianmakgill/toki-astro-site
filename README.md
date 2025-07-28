@@ -1,6 +1,6 @@
 # Toki Astro Theme
 
-Modern, minimal website template for creative agencies. Fully responsive, fast-loading, and perfect for showcasing your work with style.
+A standout agency template with striking design, blazing speed, built for modern agencies and creatives
 
 ## Introduction
 
