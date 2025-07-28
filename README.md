@@ -6,30 +6,22 @@ Modern, minimal website template for creative agencies. Fully responsive, fast-l
 
 ### About
 
-Toki is a sleek, modern website template built for creative agencies and studios. With bold typography, smooth animations, and a fully responsive layout, it offers an elegant way to showcase portfolios, services, and case studies. Designed for flexibility and performance, Toki includes dark/light mode, reusable components, and CMS-ready structure—making it easy to launch a high-impact, professional site.
+Toki is a premium Astro template built for creative agencies, studios, and freelancers who want to stand out. With a truly unique design and a flawless 100/100 Google PageSpeed score, Toki combines cutting-edge visuals with best-in-class performance. Whether you're launching a portfolio, agency site, or creative showcase, Toki is the perfect starting point—flexible, fast, and future-ready.
 
 ### Features
 
-- **Tailwind CSS Framework:** Built with Tailwind CSS for rapid UI development and a fully responsive design out of the box.
-- **Top Performance Scores:** Achieve perfect 100/100 scores on Google PageSpeed Insights.
-- **Dark & Light Mode Support:** Seamlessly switch between light and dark themes to match user preferences and system settings.
-- **Fully Responsive & Brand-Ready:** Optimized for all screen sizes, with flexible customization options to reflect your brand identity.
-- **SEO Optimized:** Built with SEO best practices in mind, including perfect PageSpeed performance scores for maximum visibility and ranking potential.
-- **12+ Pre-Built Pages:** Get started quickly with professionally designed pages including Home, About, Services, Contact, and more.
-- **Advanced Mega Menu:** Supports complex navigation needs with an intuitive and scalable menu layout.
-- **Content Management via JSON:** Easily update and manage site content using structured and maintainable JSON files.
-- **Blog & E-Guides Collections:** Feature your articles and resources in dedicated, organized content sections.
-- **Paginated Blog Layout:** Improve content discoverability with built-in pagination for blog and guide listings.
-- **Smooth Page Transitions:** Enhance user experience with subtle loading animations and transition effects.
-- **Clean Code Architecture:** Follows a clear and maintainable folder structure, ideal for developers and teams.
-- **Heroicons Integration:** Access a complete set of high-quality icons provided by the Tailwind Heroicons library.
-- **Modular UI Components:** Designed with reusability in mind—customize and extend UI blocks effortlessly.
-- **35+ Reusable Components:** Build polished layouts faster with a wide selection of versatile components.
-- **Built-in Analytics Support:** Easily integrate Google Analytics and Google Tag Manager to track performance and user behavior.
-- **Functional Contact Form:** Includes a fully integrated Web3Forms contact form for seamless submissions.
-- **Keystatic CMS Integration:** Manage content with ease using Keystatic—a modern, headless CMS solution.
-- **Sitemap Included:** Automatically generated sitemap to support SEO and improve indexing by search engines.
-- **Premium Discord Support:** Enjoy priority assistance and technical guidance through our dedicated Discord community.
+- **14 Pre-Built Pages (and more to come):** Launch your site quickly with a complete set of professionally designed pages ready to go.
+- **Perfect 100/100 PageSpeed Score:** Built for maximum performance and lightning-fast load times, Toki delivers a flawless Google PageSpeed score.
+- **Modular Block Sections:** All pages are built using flexible, reusable block sections—easily insert, rearrange, or extend with new content from our growing library.
+- **Reusable Components:** Save time and stay consistent with a full suite of customizable, reusable UI components.
+- **Built with Astro v5 & Tailwind CSS v4:** Enjoy the latest development features and speed with Astro’s cutting-edge framework and Tailwind's newest utility-first release.
+- **Keystatic CMS Integration:** Manage your content visually and inline with the Git-friendly Keystatic CMS—modern, flexible, and developer-approved.
+- **Light & Dark Mode:** Give users full control with a seamless toggle between light and dark themes.
+- **SEO Optimized:** Toki is built with clean, semantic HTML and optimized metadata to boost visibility and search engine ranking.
+- **Mega Menu Navigation:** Support complex navigation structures with a built-in, responsive mega menu—ideal for large sites.
+- **Content Collections:** Organize and manage your content with Astro’s powerful content collections system.
+- **Premium Support via Discord:** Gain access to our private Discord channel for direct support, updates, and guidance.
+- **Free Ongoing Updates:** Your purchase includes regular updates with new features, performance improvements, and refinements.
 
 ## Getting Started
 
