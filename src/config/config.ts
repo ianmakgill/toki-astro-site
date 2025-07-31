@@ -22,14 +22,14 @@ export interface Config {
 }
 
 export const configData: Config = {
-	siteTitle: 'Astro Starter. Tailwind CSS Astro Starter Kit by Oxygenna',
+	siteTitle: 'Toki - Agency Theme Built with Astro by Oxygenna',
 	siteDescription:
-		'Astro Starter is a design and development agency that specializes in creating beautiful and functional websites.',
+		'Toki is a standout agency template with striking design, blazing speed, built for modern agencies and creatives',
 	ogImage: '/og.jpg',
 	logo: {
 		src: '/logo-light.webp',
 		srcDark: '/logo-dark.webp',
-		alt: 'Astro Starter. logo'
+		alt: 'Toki logo'
 	},
 	canonical: true,
 	noindex: false,
