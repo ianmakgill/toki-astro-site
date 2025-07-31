@@ -83,7 +83,7 @@ const wrapperProps = orientation === 'horizontal' ? { class: 'card__content' } :
 					{ [`card__media--parallax`]: mediaEffect === 'parallax' }
 				]}
 			>
-				<Image src={image} alt={title} width={600} height={800} />
+				<Image src={image} alt={title} inferSize />
 			</div>
 		)
 	}
